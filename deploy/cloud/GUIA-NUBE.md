@@ -18,7 +18,7 @@ pero sirve en cualquier Ubuntu/Debian con Docker. Las condiciones del plan gratu
 Conéctate por SSH y ejecuta:
 
 ```bash
-git clone https://github.com/osnielperezsegura-cloud/youtube-automation-agent.git
+git clone --branch claude/awesome-babbage-khrlvm https://github.com/osnielperezsegura-cloud/youtube-automation-agent.git
 cd youtube-automation-agent
 sudo GEMINI_API_KEY="tu-clave-de-gemini" bash deploy/cloud/install.sh
 ```
@@ -30,7 +30,7 @@ Guarda la `API_KEY` que muestra al final (también queda en `/opt/youtube-automa
 La autorización necesita un navegador, así que se hace en tu computadora y luego se copia al servidor:
 
 ```bash
-git clone https://github.com/osnielperezsegura-cloud/youtube-automation-agent.git
+git clone --branch claude/awesome-babbage-khrlvm https://github.com/osnielperezsegura-cloud/youtube-automation-agent.git
 cd youtube-automation-agent && npm ci && npm run walkthrough
 ```
 Ingresa el Client ID y el Client Secret, e inicia sesión con la cuenta dueña del canal. Se crean

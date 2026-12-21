@@ -6,7 +6,7 @@
 set -euo pipefail
 
 REPO_URL="${REPO_URL:-https://github.com/osnielperezsegura-cloud/youtube-automation-agent.git}"
-BRANCH="${BRANCH:-master}"
+BRANCH="${BRANCH:-claude/awesome-babbage-khrlvm}"
 APP_DIR="${APP_DIR:-/opt/youtube-automation-agent}"
 CHANNEL_NAME="${CHANNEL_NAME:-Mensajes de Dios para tu día a día}"
 
