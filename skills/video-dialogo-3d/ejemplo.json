@@ -1,0 +1,35 @@
+{
+  "out": "video.mp4",
+  "background": "room.jpg",
+  "scenes": [
+    {
+      "duration": 2.9,
+      "title": ["¡No me sirve", "NADA!"],
+      "actors": [{"image": "elena.jpg", "height": 1000, "shake": true}],
+      "falling": {"count": 46}
+    },
+    {
+      "voice": "v1.mp3",
+      "actors": [{"image": "elena.jpg", "height": 1120, "bottom": 1420, "talking": true, "shake": true}],
+      "bubbles": [{"text": "¡Es que yo\nestoy mal!", "highlight": ["mal"], "size": 56, "y": 190}]
+    },
+    {
+      "voice": "v2.mp3",
+      "note": "Medidas de ejemplo",
+      "actors": [
+        {"image": "elena.jpg", "x": 585, "height": 450, "bottom": 1270, "enter": true},
+        {"image": "mirror.jpg", "x": 245, "height": 520, "bottom": 1200, "talking": true, "enter": true}
+      ],
+      "cards": [
+        {"color": [64, 105, 190], "label": "M", "value": "72 cm", "value_at": 3.45},
+        {"color": [60, 70, 95], "label": "M", "value": "76 cm", "value_at": 3.75},
+        {"color": [110, 150, 200], "label": "M", "value": "81 cm", "value_at": 4.05}
+      ],
+      "bubbles": [
+        {"text": "Tú no.", "y": 620, "bg": [230, 100, 60], "color": [25, 15, 40], "tail": false, "size": 60},
+        {"text": "Mira: tres pantalones\ntalla M,", "at": 0.8, "highlight": ["M"], "highlight_color": [255, 255, 255], "y": 620, "bg": [230, 100, 60], "color": [25, 15, 40], "tail": false, "size": 44},
+        {"text": "tres medidas\ndistintas.", "at": 3.4, "highlight": ["medidas", "distintas"], "highlight_color": [255, 255, 255], "y": 620, "bg": [230, 100, 60], "color": [25, 15, 40], "tail": false, "size": 52}
+      ]
+    }
+  ]
+}
