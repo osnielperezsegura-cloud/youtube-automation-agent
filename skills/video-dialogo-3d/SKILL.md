@@ -13,6 +13,16 @@ description: Estilo por defecto del usuario para todo video nuevo. Videos vertic
 - Globos con las palabras clave resaltadas. Cuarto nocturno, luz calida.
 - Cifras de ejemplo: indicarlo en pantalla.
 
+## Personajes fijos: Elena y Jesus
+Usarlos en los proximos videos, salvo que el usuario pida otros.
+- Elena: joven adulta, pelo negro largo y rizado, aros dorados, chaqueta vaquera, camiseta negra "Young" con corona, vaqueros rotos. Voz ElevenLabs: Daniela `6Bch4F53YLySTOSunqQQ`.
+- Jesus: pelo castano ondulado, barba, tunica crema, manto rojo, cinturon de cuerda. Sereno y con humor respetuoso, sin burla. Voz: Alejandro `dsq1JFp1QF3Mq1emwRpA`. Modelo `eleven_v4`.
+- La imagen (`duo.png`), fondos y voces NO estan aqui (repositorio publico): pedir al usuario el paquete `kit-elena-jesus.zip`. No subirlos.
+- Codigo en `personajes/`: `duo.py` (cara, boca, parpadeo, enojo, manos) y `film.py` (video completo de ejemplo, 1080x1920). Copiar `film.py` y cambiar textos, planos y tiempos:
+  `python3 duo.py CARPETA`, `python3 film.py CARPETA test`, revisar `t1..t3.png`, y luego `python3 film.py CARPETA full`.
+- Necesita ademas `opencv-python-headless`.
+- Imagenes nuevas: pedir "3D CGI render, NOT a drawing, no outlines" (en Gamma, `type: photo`; con `scene` salieron dibujos 2D).
+
 ## Flujo
 1. Escribir el guion en una tabla (tiempo, quien, texto, en pantalla) y pedir aprobacion.
 2. Imagenes: las da el usuario o se generan. Antes de gastar creditos, decir el costo y esperar el si.
