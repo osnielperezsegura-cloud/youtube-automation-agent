@@ -1,6 +1,6 @@
 ---
 name: video-dialogo-3d
-description: Estilo por defecto del usuario para todo video nuevo. Videos verticales de dialogo entre personajes de aspecto 3D (imagenes fijas animadas por codigo) con globos de texto, titulo, objetos que caen y tarjetas comparativas.
+description: Estilo del usuario para Reels de Instagram (no para YouTube salvo que lo pida). Videos verticales de dialogo entre personajes de aspecto 3D (imagenes fijas animadas por codigo) con globos de texto, titulo, objetos que caen y tarjetas comparativas.
 ---
 
 # Video de dialogo 3D
