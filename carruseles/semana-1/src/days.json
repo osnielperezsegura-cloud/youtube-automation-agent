@@ -1,0 +1,507 @@
+[
+ {
+  "date": "12-25",
+  "tag": "FELIZ NAVIDAD",
+  "hook": [
+   "EL MEJOR",
+   "REGALO NO"
+  ],
+  "hi": [
+   "ESTÁ BAJO",
+   "EL ÁRBOL"
+  ],
+  "chips": [
+   "esperanza",
+   "un Salvador",
+   "amor",
+   "paz",
+   "compañía"
+  ],
+  "slides": [
+   {
+    "pre": "Esta Navidad recibe",
+    "feeling": "ESPERANZA",
+    "icon": "estrella",
+    "tint": "#FFB347",
+    "verse": "Porque un niño nos es nacido, hijo nos es dado, y el principado sobre su hombro.",
+    "ref": "Isaías 9:6",
+    "action": "Dios cumple lo que promete."
+   },
+   {
+    "pre": "Esta Navidad recibe",
+    "feeling": "UN SALVADOR",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "Que os ha nacido hoy, en la ciudad de David, un Salvador, que es CRISTO el Señor.",
+    "ref": "Lucas 2:11",
+    "action": "La noticia es para ti también."
+   },
+   {
+    "pre": "Esta Navidad recibe",
+    "feeling": "AMOR",
+    "icon": "corazonvivo",
+    "tint": "#FF6B8B",
+    "verse": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito.",
+    "ref": "Juan 3:16",
+    "action": "Eres amado, hoy y siempre."
+   },
+   {
+    "pre": "Esta Navidad recibe",
+    "feeling": "PAZ",
+    "icon": "luna",
+    "tint": "#9B6BFF",
+    "verse": "¡Gloria a Dios en las alturas, y en la tierra paz, buena voluntad para con los hombres!",
+    "ref": "Lucas 2:14",
+    "action": "Regala paz en tu casa hoy."
+   },
+   {
+    "pre": "Esta Navidad recibe",
+    "feeling": "COMPAÑÍA",
+    "icon": "estrella",
+    "tint": "#3FC1C9",
+    "verse": "Y llamarás su nombre Emanuel, que traducido es: Dios con nosotros.",
+    "ref": "Mateo 1:23",
+    "action": "Aunque falte alguien en la mesa, no estás solo."
+   }
+  ],
+  "end": [
+   "Feliz",
+   "Navidad"
+  ],
+  "send": "a alguien que quieres esta Navidad",
+  "caption": "🎄 El mejor regalo no está bajo el árbol. Desliza y recíbelo.\n\n¿Cuál necesitas más hoy? Escríbelo abajo y envíaselo a alguien que quieres.\n\n#Navidad #Jesús #FeEnDios"
+ },
+ {
+  "date": "12-26",
+  "tag": "GUÁRDALO PARA DESPUÉS",
+  "hook": [
+   "ABRE ESTO",
+   "CUANDO YA"
+  ],
+  "hi": [
+   "NO PUEDAS",
+   "MÁS"
+  ],
+  "chips": [
+   "miedo",
+   "cansancio",
+   "ansiedad",
+   "tristeza",
+   "sin rumbo"
+  ],
+  "slides": [
+   {
+    "feeling": "MIEDO",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo.",
+    "ref": "Isaías 41:10",
+    "action": "Respira y repite: «No estoy solo en esto».",
+    "pre": "Cuando sientas"
+   },
+   {
+    "feeling": "CANSANCIO",
+    "icon": "luna",
+    "tint": "#9B6BFF",
+    "verse": "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.",
+    "ref": "Mateo 11:28",
+    "action": "Hoy no tienes que resolverlo todo.",
+    "pre": "Cuando sientas"
+   },
+   {
+    "feeling": "ANSIEDAD",
+    "icon": "nube",
+    "tint": "#3FC1C9",
+    "verse": "Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.",
+    "ref": "1 Pedro 5:7",
+    "action": "Dile en voz alta lo que te preocupa.",
+    "pre": "Cuando sientas"
+   },
+   {
+    "feeling": "TRISTEZA",
+    "icon": "corazon",
+    "tint": "#FF6B8B",
+    "verse": "Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.",
+    "ref": "Salmos 34:18",
+    "action": "Llorar no es falta de fe. Él está cerca.",
+    "pre": "Cuando sientas"
+   },
+   {
+    "feeling": "QUE NO SABES\nQUÉ HACER",
+    "size": 70,
+    "icon": "camino",
+    "tint": "#FFB347",
+    "verse": "Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia.",
+    "ref": "Proverbios 3:5",
+    "action": "Da solo el siguiente paso. Él guía el camino.",
+    "pre": "Cuando sientas"
+   }
+  ],
+  "end": [
+   "No estás",
+   "solo ni sola"
+  ],
+  "send": "a alguien que hoy no puede más",
+  "caption": "Guarda esto para el día que ya no puedas más 🤍\n\n¿Cuál necesitabas hoy? Te leo.\n\n#FeEnDios #Versículos #Esperanza"
+ },
+ {
+  "date": "12-27",
+  "tag": "PARA ESTA NOCHE",
+  "hook": [
+   "ANTES DE",
+   "DORMIR"
+  ],
+  "hi": [
+   "ENTREGA",
+   "ESTO"
+  ],
+  "chips": [
+   "el miedo",
+   "las cargas",
+   "el control",
+   "tus errores",
+   "el mañana"
+  ],
+  "slides": [
+   {
+    "pre": "Antes de dormir",
+    "feeling": "SUELTA\nEL MIEDO",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me haces vivir confiado.",
+    "ref": "Salmos 4:8",
+    "action": "Respira hondo tres veces."
+   },
+   {
+    "pre": "Antes de dormir",
+    "feeling": "ENTREGA\nTUS CARGAS",
+    "icon": "nube",
+    "tint": "#3FC1C9",
+    "verse": "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.",
+    "ref": "Filipenses 4:6",
+    "action": "Dile una preocupación y una gratitud."
+   },
+   {
+    "pre": "Antes de dormir",
+    "feeling": "DEJA\nEL CONTROL",
+    "icon": "luna",
+    "tint": "#9B6BFF",
+    "verse": "He aquí, no se adormecerá ni dormirá el que guarda a Israel.",
+    "ref": "Salmos 121:4",
+    "action": "Él vela. Tú puedes descansar."
+   },
+   {
+    "pre": "Antes de dormir",
+    "feeling": "CONFIESA\nTUS ERRORES",
+    "icon": "corazonvivo",
+    "tint": "#FF6B8B",
+    "verse": "Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados.",
+    "ref": "1 Juan 1:9",
+    "action": "No te acuestes cargando culpa."
+   },
+   {
+    "pre": "Antes de dormir",
+    "feeling": "ESPERA\nLA MAÑANA",
+    "icon": "estrella",
+    "tint": "#FFB347",
+    "verse": "Nuevas son cada mañana; grande es tu fidelidad.",
+    "ref": "Lamentaciones 3:23",
+    "action": "Mañana hay misericordia nueva."
+   }
+  ],
+  "end": [
+   "Descansa",
+   "en paz"
+  ],
+  "send": "a alguien que no puede dormir",
+  "caption": "Antes de cerrar los ojos, entrega esto 🌙\n\nEscribe AMÉN y envíaselo a alguien que necesita descansar.\n\n#OraciónDeLaNoche #FeEnDios #Paz"
+ },
+ {
+  "date": "12-28",
+  "tag": "SI ESTÁS ESPERANDO",
+  "hook": [
+   "CUANDO DIOS",
+   "PARECE"
+  ],
+  "hi": [
+   "EN",
+   "SILENCIO"
+  ],
+  "chips": [
+   "quietud",
+   "fuerzas",
+   "plan",
+   "propósito",
+   "valor"
+  ],
+  "slides": [
+   {
+    "pre": "En el silencio",
+    "feeling": "AQUIÉTATE",
+    "icon": "luna",
+    "tint": "#9B6BFF",
+    "verse": "Estad quietos, y conoced que yo soy Dios.",
+    "ref": "Salmos 46:10",
+    "action": "Silencio no es ausencia."
+   },
+   {
+    "pre": "En el silencio",
+    "feeling": "RENUEVA\nFUERZAS",
+    "icon": "camino",
+    "tint": "#FFB347",
+    "verse": "Pero los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas.",
+    "ref": "Isaías 40:31",
+    "action": "Esperar también es avanzar."
+   },
+   {
+    "pre": "En el silencio",
+    "feeling": "HAY UN PLAN",
+    "icon": "estrella",
+    "tint": "#5B8CFF",
+    "verse": "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal.",
+    "ref": "Jeremías 29:11",
+    "action": "Lo que no ves, Él ya lo ve."
+   },
+   {
+    "pre": "En el silencio",
+    "feeling": "TODO SIRVE",
+    "icon": "nube",
+    "tint": "#3FC1C9",
+    "verse": "Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien.",
+    "ref": "Romanos 8:28",
+    "action": "Incluso lo que hoy duele."
+   },
+   {
+    "pre": "En el silencio",
+    "feeling": "AGUARDA",
+    "icon": "corazonvivo",
+    "tint": "#FF6B8B",
+    "verse": "Aguarda a Jehová; esfuérzate, y aliéntese tu corazón; sí, espera a Jehová.",
+    "ref": "Salmos 27:14",
+    "action": "Sigue orando un día más."
+   }
+  ],
+  "end": [
+   "Él sigue",
+   "obrando"
+  ],
+  "send": "a alguien que espera una respuesta",
+  "caption": "¿Sientes que Dios no responde? Desliza 🙏\n\n¿Cuánto llevas esperando? Cuéntamelo.\n\n#EsperaEnDios #FeEnDios #Oración"
+ },
+ {
+  "date": "12-29",
+  "tag": "ANTES DE QUE TERMINE EL AÑO",
+  "hook": [
+   "NO TE LLEVES",
+   "ESTO AL"
+  ],
+  "hi": [
+   "AÑO",
+   "NUEVO"
+  ],
+  "chips": [
+   "el pasado",
+   "la culpa",
+   "el rencor",
+   "la preocupación",
+   "comparación"
+  ],
+  "slides": [
+   {
+    "pre": "Este año suelta",
+    "feeling": "EL PASADO",
+    "icon": "camino",
+    "tint": "#FFB347",
+    "verse": "No os acordéis de las cosas pasadas, ni traigáis a memoria las cosas antiguas.",
+    "ref": "Isaías 43:18",
+    "action": "Aprende de ello y sigue."
+   },
+   {
+    "pre": "Este año suelta",
+    "feeling": "LA CULPA",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús.",
+    "ref": "Romanos 8:1",
+    "action": "Recibe el perdón."
+   },
+   {
+    "pre": "Este año suelta",
+    "feeling": "EL RENCOR",
+    "icon": "corazon",
+    "tint": "#FF6B8B",
+    "verse": "Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros.",
+    "ref": "Efesios 4:32",
+    "action": "Perdonar te libera a ti."
+   },
+   {
+    "pre": "Este año suelta",
+    "feeling": "LA\nPREOCUPACIÓN",
+    "icon": "nube",
+    "tint": "#3FC1C9",
+    "verse": "Así que, no os afanéis por el día de mañana, porque el día de mañana traerá su afán.",
+    "ref": "Mateo 6:34",
+    "action": "Vive el día de hoy."
+   },
+   {
+    "pre": "Este año suelta",
+    "feeling": "LA\nCOMPARACIÓN",
+    "icon": "estrella",
+    "tint": "#9B6BFF",
+    "verse": "Así que, cada uno someta a prueba su propia obra.",
+    "ref": "Gálatas 6:4",
+    "action": "Tu camino es tuyo."
+   }
+  ],
+  "end": [
+   "Empieza",
+   "ligero"
+  ],
+  "send": "a alguien que necesita soltar",
+  "caption": "Hay cosas que no deben cruzar contigo al año nuevo ✨\n\n¿Cuál vas a soltar? Escríbelo.\n\n#AñoNuevo #FeEnDios #Perdón"
+ },
+ {
+  "date": "12-30",
+  "tag": "HISTORIAS REALES DE LA BIBLIA",
+  "hook": [
+   "ELLOS TAMBIÉN",
+   "QUISIERON"
+  ],
+  "hi": [
+   "RENDIRSE",
+   "O CAER"
+  ],
+  "chips": [
+   "Elías",
+   "David",
+   "Job",
+   "Pedro",
+   "Moisés"
+  ],
+  "slides": [
+   {
+    "pre": "Agotado, escuchó",
+    "feeling": "ELÍAS",
+    "icon": "camino",
+    "tint": "#FFB347",
+    "verse": "Levántate y come, porque largo camino te resta.",
+    "ref": "1 Reyes 19:7",
+    "action": "A veces primero toca descansar."
+   },
+   {
+    "pre": "Abatido, escribió",
+    "feeling": "DAVID",
+    "icon": "nube",
+    "tint": "#3FC1C9",
+    "verse": "¿Por qué te abates, oh alma mía? Espera en Dios; porque aún he de alabarle.",
+    "ref": "Salmos 42:11",
+    "action": "Háblale a tu alma."
+   },
+   {
+    "pre": "Sin nada, declaró",
+    "feeling": "JOB",
+    "icon": "corazon",
+    "tint": "#FF6B8B",
+    "verse": "Yo sé que mi Redentor vive.",
+    "ref": "Job 19:25",
+    "action": "Se puede creer con dolor."
+   },
+   {
+    "pre": "Antes de caer, oyó",
+    "feeling": "PEDRO",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "Yo he rogado por ti, que tu fe no falte.",
+    "ref": "Lucas 22:32",
+    "action": "Caer no es el final."
+   },
+   {
+    "pre": "Cargado, recibió",
+    "feeling": "MOISÉS",
+    "icon": "estrella",
+    "tint": "#9B6BFF",
+    "verse": "Mi presencia irá contigo, y te daré descanso.",
+    "ref": "Éxodo 33:14",
+    "action": "No tienes que ir solo."
+   }
+  ],
+  "end": [
+   "Tú también",
+   "puedes seguir"
+  ],
+  "send": "a alguien que está por rendirse",
+  "caption": "Los grandes de la Biblia también tuvieron días muy oscuros 🤍\n\n¿Con cuál te identificas?\n\n#HistoriasBíblicas #FeEnDios #NoTeRindas"
+ },
+ {
+  "date": "12-31",
+  "tag": "GUÁRDALO PARA TODO EL AÑO",
+  "hook": [
+   "EMPIEZA 2027",
+   "CON ESTAS"
+  ],
+  "hi": [
+   "5",
+   "PROMESAS"
+  ],
+  "chips": [
+   "lo nuevo",
+   "dirección",
+   "valor",
+   "compañía",
+   "fuerza"
+  ],
+  "slides": [
+   {
+    "pre": "Para 2027",
+    "feeling": "LO NUEVO",
+    "icon": "estrella",
+    "tint": "#FFB347",
+    "verse": "He aquí que yo hago cosa nueva; pronto saldrá a luz.",
+    "ref": "Isaías 43:19",
+    "action": "Dale espacio a lo nuevo."
+   },
+   {
+    "pre": "Para 2027",
+    "feeling": "DIRECCIÓN",
+    "icon": "camino",
+    "tint": "#3FC1C9",
+    "verse": "Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.",
+    "ref": "Proverbios 16:3",
+    "action": "Pon tus metas en sus manos."
+   },
+   {
+    "pre": "Para 2027",
+    "feeling": "VALOR",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "Esfuérzate y sé valiente; no temas ni desmayes.",
+    "ref": "Josué 1:9",
+    "action": "Da el paso que has pospuesto."
+   },
+   {
+    "pre": "Para 2027",
+    "feeling": "COMPAÑÍA",
+    "icon": "luna",
+    "tint": "#9B6BFF",
+    "verse": "Y Jehová va delante de ti; él estará contigo, no te dejará, ni te desamparará.",
+    "ref": "Deuteronomio 31:8",
+    "action": "Él ya está en tu mañana."
+   },
+   {
+    "pre": "Para 2027",
+    "feeling": "FUERZA",
+    "icon": "corazonvivo",
+    "tint": "#FF6B8B",
+    "verse": "Todo lo puedo en Cristo que me fortalece.",
+    "ref": "Filipenses 4:13",
+    "action": "No es con tus solas fuerzas."
+   }
+  ],
+  "end": [
+   "Feliz",
+   "Año Nuevo"
+  ],
+  "send": "a alguien con quien quieres empezar el año",
+  "caption": "Guarda estas 5 promesas para todo 2027 🙌\n\n¿Cuál es la tuya? Escríbela.\n\n#FelizAñoNuevo #PromesasDeDios #FeEnDios"
+ }
+]

@@ -4,7 +4,7 @@ import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/900.css';
 import '@fontsource/playfair-display/500-italic.css';
-import data from './slides.json';
+import days from './days.json';
 
 const W = 1080, H = 1350, FPS = 30, DUR = 180;
 const GOLD = '#FFD36E', CREAM = '#FFF6E6';
@@ -38,10 +38,10 @@ const Bg = ({tint}) => {
 // Hilo dorado: sale por la derecha y entra por la izquierda a la misma altura (continuidad al deslizar).
 const Thread = ({index, total}) => {
   const f = useCurrentFrame();
-  const y = 1150;
-  const d = index === 0 ? `M 90 ${y} C 400 ${y - 90}, 700 ${y + 90}, 1080 ${y}`
-    : index === total - 1 ? `M 0 ${y} C 200 ${y - 80}, 400 ${y + 70}, 540 ${y}`
-    : `M 0 ${y} C 320 ${y - 90}, 760 ${y + 90}, 1080 ${y}`;
+  const y = 1212;
+  const d = index === 0 ? `M 90 ${y} C 400 ${y - 45}, 700 ${y + 45}, 1080 ${y}`
+    : index === total - 1 ? `M 0 ${y} C 200 ${y - 40}, 400 ${y + 35}, 540 ${y}`
+    : `M 0 ${y} C 320 ${y - 45}, 760 ${y + 45}, 1080 ${y}`;
   const p = interpolate(f, [4, 50], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const dot = (f % 60) / 60;
   return (
@@ -75,6 +75,13 @@ const Icon = ({name}) => {
         <path d="M120 200 C40 150 25 105 45 70 C68 35 108 45 120 80 C132 45 172 35 195 70 C215 105 200 150 120 200 Z" {...s} />
         <path d="M120 85 L105 115 L132 135 L115 165" {...s} strokeWidth="7" />
       </g>}
+      {name === 'estrella' && <g transform={`translate(120 120) scale(${1 + 0.08 * Math.sin(t)}) translate(-120 -120)`}>
+        <path d="M120 20 L138 100 L220 120 L138 140 L120 220 L102 140 L20 120 L102 100 Z" {...s} />
+        {[[55, 55], [185, 55], [55, 185], [185, 185]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="7" fill={GOLD} opacity={0.3 + 0.7 * Math.abs(Math.sin(t + i))} />)}
+      </g>}
+      {name === 'corazonvivo' && <g transform={`translate(120 120) scale(${1 + 0.09 * Math.max(0, Math.sin(t * 2))}) translate(-120 -120)`}>
+        <path d="M120 200 C40 150 25 105 45 70 C68 35 108 45 120 80 C132 45 172 35 195 70 C215 105 200 150 120 200 Z" {...s} />
+      </g>}
       {name === 'camino' && <g>
         <path d="M45 215 L100 90 M195 215 L140 90" {...s} />
         <path d="M120 215 V95" {...s} strokeDasharray="22 26" strokeDashoffset={f * 1.6} />
@@ -96,14 +103,14 @@ const Swipe = () => {
   );
 };
 
-const Cover = () => {
+const Cover = ({d}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{alignItems: 'center', textAlign: 'center', paddingTop: 120, color: CREAM, fontFamily: sans}}>
-      <div style={{background: GOLD, color: '#1A1440', font: `900 34px ${sans}`, padding: '14px 34px', borderRadius: 40, letterSpacing: 3, transform: `scale(${1 + 0.04 * Math.sin((f / 45) * Math.PI * 2)})`}}>GUÁRDALO PARA DESPUÉS</div>
-      <div style={{font: `900 118px/1.04 ${sans}`, marginTop: 50}}>ABRE ESTO<br />CUANDO YA<br /><span style={{color: GOLD}}>NO PUEDAS<br />MÁS</span></div>
+      <div style={{background: GOLD, color: '#1A1440', font: `900 34px ${sans}`, padding: '14px 34px', borderRadius: 40, letterSpacing: 3, transform: `scale(${1 + 0.04 * Math.sin((f / 45) * Math.PI * 2)})`}}>{d.tag}</div>
+      <div style={{font: `900 ${Math.min(118, Math.floor(1350 / Math.max(...[...d.hook, ...d.hi].map((l) => l.length))))}px/1.06 ${sans}`, marginTop: 50}}>{d.hook.map((l) => <div key={l}>{l}</div>)}{d.hi.map((l) => <div key={l} style={{color: GOLD}}>{l}</div>)}</div>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18, width: 900, marginTop: 55}}>
-        {['miedo', 'cansancio', 'ansiedad', 'tristeza', 'sin rumbo'].map((c, i) => {
+        {d.chips.map((c, i) => {
           const on = Math.floor(f / 36) % 5 === i;
           return <div key={c} style={{font: `700 36px ${sans}`, padding: '14px 32px', borderRadius: 40, border: `3px solid ${GOLD}`, background: on ? GOLD : 'rgba(255,255,255,.06)', color: on ? '#1A1440' : CREAM, transform: `scale(${on ? 1.09 : 1})`}}>{c}</div>;
         })}
@@ -114,45 +121,46 @@ const Cover = () => {
 
 const Verse = ({s}) => (
   <AbsoluteFill style={{alignItems: 'center', textAlign: 'center', padding: '130px 80px 0', color: CREAM, fontFamily: sans}}>
-    <Rise delay={0} y={20} style={{font: `700 40px ${sans}`, opacity: 0.9}}>Cuando sientas</Rise>
-    <Rise delay={5} style={{font: `900 ${s.size || 112}px/1.1 ${sans}`, color: GOLD, whiteSpace: 'pre-line'}}>{s.feeling}</Rise>
-    <Rise delay={12} style={{marginTop: 25, height: 270}}><Icon name={s.icon} /></Rise>
+    <Rise delay={0} y={20} style={{font: `700 40px ${sans}`, opacity: 0.9}}>{s.pre}</Rise>
+    <Rise delay={5} style={{font: `900 ${s.size || Math.min(112, Math.floor(1250 / Math.max(...s.feeling.split('\n').map((l) => l.length))))}px/1.1 ${sans}`, color: GOLD, whiteSpace: 'pre-line'}}>{s.feeling}</Rise>
+    <Rise delay={12} style={{marginTop: 25, height: s.feeling.includes('\n') ? 200 : 270}}><div style={{transform: `scale(${s.feeling.includes('\n') ? 0.74 : 1})`, transformOrigin: 'top center'}}><Icon name={s.icon} /></div></Rise>
     <Rise delay={22} style={{marginTop: 40, background: CREAM, color: '#1A1440', borderRadius: 36, padding: '42px 48px', width: 920, boxSizing: 'border-box', boxShadow: '0 25px 60px rgba(0,0,0,.45)'}}>
-      <div style={{font: "italic 500 48px/1.32 'Playfair Display', serif"}}>«{s.verse}»</div>
+      <div style={{font: `italic 500 ${s.verse.length > 100 ? 40 : 48}px/1.32 'Playfair Display', serif`}}>«{s.verse}»</div>
       <div style={{font: `900 32px ${sans}`, color: '#8A5A00', marginTop: 20}}>{s.ref}</div>
     </Rise>
     <Rise delay={45} style={{font: `700 38px/1.35 ${sans}`, marginTop: 34, width: 880}}>{s.action}</Rise>
   </AbsoluteFill>
 );
 
-const Cta = () => {
+const Cta = ({d}) => {
   const f = useCurrentFrame();
-  const item = (d, icon, title, sub) => (
-    <Rise delay={d} style={{display: 'flex', alignItems: 'center', gap: 30, width: 860, background: 'rgba(255,255,255,.09)', border: '2px solid rgba(255,211,110,.5)', borderRadius: 30, padding: '24px 36px', marginTop: 24, textAlign: 'left'}}>
-      <svg width="60" height="60" viewBox="0 0 60 60" style={{transform: `scale(${1 + 0.12 * Math.max(0, Math.sin(((f - d) / 30) * Math.PI))})`}}><path d={icon} fill="none" stroke={GOLD} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" /></svg>
+  const item = (at, icon, title, sub) => (
+    <Rise delay={at} style={{display: 'flex', alignItems: 'center', gap: 30, width: 860, background: 'rgba(255,255,255,.09)', border: '2px solid rgba(255,211,110,.5)', borderRadius: 30, padding: '24px 36px', marginTop: 24, textAlign: 'left'}}>
+      <svg width="60" height="60" viewBox="0 0 60 60" style={{transform: `scale(${1 + 0.12 * Math.max(0, Math.sin(((f - at) / 30) * Math.PI))})`}}><path d={icon} fill="none" stroke={GOLD} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" /></svg>
       <div><div style={{font: `900 40px ${sans}`}}>{title}</div><div style={{font: `500 30px ${sans}`, opacity: 0.85, marginTop: 4}}>{sub}</div></div>
     </Rise>
   );
   return (
     <AbsoluteFill style={{alignItems: 'center', textAlign: 'center', paddingTop: 130, color: CREAM, fontFamily: sans}}>
-      <Rise delay={0} style={{font: `900 92px/1.1 ${sans}`}}>No estás<br /><span style={{color: GOLD}}>solo ni sola</span></Rise>
+      <Rise delay={0} style={{font: `900 92px/1.1 ${sans}`}}>{d.end[0]}<br /><span style={{color: GOLD}}>{d.end[1]}</span></Rise>
       <div style={{height: 40}} />
       {item(12, 'M14 6 H46 V54 L30 40 L14 54 Z', 'Guárdalo', 'para el día que lo necesites')}
-      {item(20, 'M6 28 L54 8 L40 52 L28 34 Z M28 34 L54 8', 'Envíalo', 'a alguien que hoy no puede más')}
-      {item(28, 'M8 10 H52 V42 H28 L14 52 V42 H8 Z', 'Comenta AMÉN', '¿cuál necesitabas hoy?')}
+      {item(20, 'M6 28 L54 8 L40 52 L28 34 Z M28 34 L54 8', 'Envíalo', d.send)}
+      {item(28, 'M8 10 H52 V42 H28 L14 52 V42 H8 Z', 'Comenta AMÉN', '¿cuál es para ti hoy?')}
       <Rise delay={45} style={{font: `700 38px ${sans}`, marginTop: 45, color: GOLD}}>Sígueme · @osnielps</Rise>
     </AbsoluteFill>
   );
 };
 
-const Slide = ({index}) => {
-  const total = data.length + 2;
-  const s = data[index - 1];
+const Slide = ({day, index}) => {
+  const d = days[day];
+  const total = d.slides.length + 2;
+  const s = d.slides[index - 1];
   return (
     <AbsoluteFill>
       <Bg tint={s ? s.tint : '#FFB347'} />
       <Thread index={index} total={total} />
-      {index === 0 ? <Cover /> : index === total - 1 ? <Cta /> : <Verse s={s} />}
+      {index === 0 ? <Cover d={d} /> : index === total - 1 ? <Cta d={d} /> : <Verse s={s} />}
       <div style={{position: 'absolute', top: 45, right: 60, font: `700 30px ${sans}`, color: CREAM, opacity: 0.75}}>{index + 1}/{total}</div>
       <div style={{position: 'absolute', left: 70, bottom: 66, font: `700 30px ${sans}`, color: CREAM, opacity: 0.75}}>@osnielps</div>
       {index < total - 1 && <Swipe />}
@@ -162,8 +170,8 @@ const Slide = ({index}) => {
 
 registerRoot(() => (
   <>
-    {Array.from({length: data.length + 2}, (_, i) => (
-      <Composition key={i} id={`slide-${i + 1}`} component={Slide} defaultProps={{index: i}} width={W} height={H} fps={FPS} durationInFrames={DUR} />
-    ))}
+    {days.flatMap((d, day) => Array.from({length: d.slides.length + 2}, (_, i) => (
+      <Composition key={`${d.date}-${i}`} id={`${d.date}-slide-${i + 1}`} component={Slide} defaultProps={{day, index: i}} width={W} height={H} fps={FPS} durationInFrames={DUR} />
+    )))}
   </>
 ));

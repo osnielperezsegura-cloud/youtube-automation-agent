@@ -1,7 +1,0 @@
-[
- {"feeling":"MIEDO","icon":"escudo","tint":"#5B8CFF","verse":"No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo.","ref":"Isaías 41:10","action":"Respira y repite: «No estoy solo en esto»."},
- {"feeling":"CANSANCIO","icon":"luna","tint":"#9B6BFF","verse":"Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.","ref":"Mateo 11:28","action":"Hoy no tienes que resolverlo todo."},
- {"feeling":"ANSIEDAD","icon":"nube","tint":"#3FC1C9","verse":"Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.","ref":"1 Pedro 5:7","action":"Dile en voz alta lo que te preocupa."},
- {"feeling":"TRISTEZA","icon":"corazon","tint":"#FF6B8B","verse":"Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.","ref":"Salmos 34:18","action":"Llorar no es falta de fe. Él está cerca."},
- {"feeling":"QUE NO SABES\nQUÉ HACER","size":70,"icon":"camino","tint":"#FFB347","verse":"Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia.","ref":"Proverbios 3:5","action":"Da solo el siguiente paso. Él guía el camino."}
-]
