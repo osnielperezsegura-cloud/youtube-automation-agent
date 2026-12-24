@@ -1,6 +1,6 @@
 ---
 name: video-dialogo-3d
-description: Estilo por defecto del usuario para todo video nuevo. Videos verticales de dialogo entre personajes de aspecto 3D (imagenes fijas animadas por codigo) con globos de texto, titulo, objetos que caen y tarjetas comparativas.
+description: Estilo del usuario para Reels de Instagram (no para YouTube salvo que lo pida). Videos verticales de dialogo entre personajes de aspecto 3D (imagenes fijas animadas por codigo) con globos de texto, titulo, objetos que caen y tarjetas comparativas.
 ---
 
 # Video de dialogo 3D
@@ -17,6 +17,7 @@ description: Estilo por defecto del usuario para todo video nuevo. Videos vertic
 Usarlos en los proximos videos, salvo que el usuario pida otros.
 - Elena: joven adulta, pelo negro largo y rizado, aros dorados, chaqueta vaquera, camiseta negra "Young" con corona, vaqueros rotos. Voz ElevenLabs: Daniela `6Bch4F53YLySTOSunqQQ`.
 - Jesus: pelo castano ondulado, barba, tunica crema, manto rojo, cinturon de cuerda. Sereno y con humor respetuoso, sin burla. Voz: Alejandro `dsq1JFp1QF3Mq1emwRpA`. Modelo `eleven_v4`.
+- DISENO FIJO, NO CAMBIAR: no regenerar, redibujar ni retocar caras, pelo, ropa o colores. Usar siempre la imagen oficial `duo.png` (1086x1448, fondo blanco); solo se anima. Copia guardada en el artefacto privado "Elena y Jesús: referencia visual" (buscar con list_artifacts). Extras del diseno: Elena tiene ojos color miel y pulseras.
 - La imagen (`duo.png`), fondos y voces NO estan aqui (repositorio publico): pedir al usuario el paquete `kit-elena-jesus.zip`. No subirlos.
 - Codigo en `personajes/`: `duo.py` (cara, boca, parpadeo, enojo, manos) y `film.py` (video completo de ejemplo, 1080x1920). Copiar `film.py` y cambiar textos, planos y tiempos:
   `python3 duo.py CARPETA`, `python3 film.py CARPETA test`, revisar `t1..t3.png`, y luego `python3 film.py CARPETA full`.
