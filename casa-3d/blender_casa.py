@@ -2,6 +2,7 @@
 Uso (pip install bpy pillow):
   python blender_casa.py blend            guarda salida/casa.blend
   python blender_casa.py foto 30 45.5     fotogramas de prueba en esos segundos
+  python blender_casa.py redes 77 26      fotos 1080x1350 para Facebook
   python blender_casa.py video [i n]      renderiza la parte i de n en salida/f/
 """
 import bpy, math, os, sys
@@ -216,6 +217,9 @@ if __name__ == '__main__':
         esc.frame_set(int(cuadro(18.5))); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(SAL, 'casa.blend'), compress=True)
     elif modo == 'foto':
         for s in sys.argv[2:]: dibujar(esc, int(cuadro(float(s))), os.path.join(SAL, f't_{s}.jpg'))
+    elif modo == 'redes':   # fotos 4:5 para Facebook
+        esc.render.resolution_x, esc.render.resolution_y = 1080, 1350; esc.cycles.samples = 24
+        for n, s in enumerate(sys.argv[2:], 1): dibujar(esc, int(cuadro(float(s))), os.path.join(SAL, f'foto-{n}.jpg'))
     elif modo == 'video':
         i, n = map(int, sys.argv[2:4]) if len(sys.argv) > 3 else (0, 1)
         for f in range(1 + i, esc.frame_end + 1, n):
