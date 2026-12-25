@@ -2,7 +2,7 @@
 # Instalador del agente de YouTube en un servidor Ubuntu/Debian (por ejemplo Oracle Cloud Always Free).
 # Uso:  curl -fsSL <url-raw-de-este-archivo> | sudo bash
 #       o:  sudo bash install.sh
-# Variables opcionales: REPO_URL, BRANCH, APP_DIR, GEMINI_API_KEY, CHANNEL_NAME
+# Variables opcionales: REPO_URL, BRANCH, APP_DIR, GEMINI_API_KEY, CHANNEL_NAME, FREELLMAPI (1 = instalar)
 set -euo pipefail
 
 REPO_URL="${REPO_URL:-https://github.com/osnielperezsegura-cloud/youtube-automation-agent.git}"
@@ -63,6 +63,24 @@ else
   echo "   .env ya existe; no se modifica."
 fi
 mkdir -p data config logs uploads
+
+# Opcional: FreeLLMAPI. Solo lo instala; no cambia el proveedor de IA del agente.
+if [ "${FREELLMAPI:-0}" = "1" ]; then
+  if ! grep -q '^  freellmapi:' docker-compose.yml; then
+    echo "La rama $BRANCH no incluye FreeLLMAPI. Vuelve a ejecutar indicando la rama correcta en BRANCH." >&2
+    exit 1
+  fi
+  [ -z "$(tail -c1 .env)" ] || echo >> .env
+  # La clave cifra las claves de proveedores guardadas: se genera una sola vez.
+  if ! grep -q '^FREELLMAPI_ENCRYPTION_KEY=.' .env; then
+    echo "FREELLMAPI_ENCRYPTION_KEY=$(openssl rand -hex 32)" >> .env
+  fi
+  if ! grep -q '^COMPOSE_PROFILES=' .env; then
+    echo "COMPOSE_PROFILES=freellm" >> .env
+  elif ! grep -Eq '^COMPOSE_PROFILES=(.*,)?freellm(,|$)' .env; then
+    sed -i -E 's/^COMPOSE_PROFILES=(.+)$/COMPOSE_PROFILES=\1,freellm/; s/^COMPOSE_PROFILES=$/COMPOSE_PROFILES=freellm/' .env
+  fi
+fi
 
 echo "==> 5/5 Construyendo y arrancando (tarda varios minutos la primera vez)"
 docker compose up -d --build

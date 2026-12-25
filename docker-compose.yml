@@ -23,6 +23,9 @@ services:
       - PIXABAY_API_KEY=${PIXABAY_API_KEY:-}
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-}
       - OLLAMA_MODEL=${OLLAMA_MODEL:-}
+      - LOCAL_LLM_BASE_URL=${LOCAL_LLM_BASE_URL:-}
+      - LOCAL_LLM_MODEL=${LOCAL_LLM_MODEL:-}
+      - LOCAL_LLM_API_KEY=${LOCAL_LLM_API_KEY:-}
       - KOKORO_TTS_URL=${KOKORO_TTS_URL:-}
       - VIDEO_PROVIDER=${VIDEO_PROVIDER:-slideshow}
       - VIDEO_MOTION_EFFECT=${VIDEO_MOTION_EFFECT:-kenburns}
@@ -44,5 +47,21 @@ services:
     volumes:
       - ollama_models:/root/.ollama
 
+  # Optional FreeLLMAPI router (third-party, free LLM tiers): `docker compose --profile freellm up -d`
+  # The agent reaches it at http://freellmapi:3001/v1; the dashboard is published on host loopback only.
+  freellmapi:
+    image: ${FREELLMAPI_IMAGE:-ghcr.io/tashfeenahmed/freellmapi:latest}
+    profiles: ["freellm"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - ENCRYPTION_KEY=${FREELLMAPI_ENCRYPTION_KEY:-}
+    volumes:
+      - freellmapi-data:/app/server/data
+
 volumes:
   ollama_models:
+  freellmapi-data:

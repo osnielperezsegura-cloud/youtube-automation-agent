@@ -56,6 +56,42 @@ el estilo y la revisión manual.
 2. Crea un video de prueba corto y revísalo en **Pipeline**.
 3. Mantén la **aprobación manual** activada hasta que confíes en la calidad. Un video solo se programa cuando pulsas **Approve & schedule**.
 
+## Opcional: FreeLLMAPI (planes gratuitos de varios proveedores)
+[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) es un proyecto de terceros que reúne los planes gratuitos de
+varios proveedores de IA en una sola API. Su autor lo describe como experimental, no para producción, y las condiciones
+de cada proveedor siguen aplicando. Instalarlo no cambia el proveedor que usa el agente.
+
+1. En el servidor, instálalo (mientras esta opción no esté en la rama principal, hay que indicar la rama). Desde la carpeta
+   que clonaste en el Paso 2:
+
+   ```bash
+   git fetch origin claude/festive-shannon-5h3f7b
+   git checkout claude/festive-shannon-5h3f7b
+   sudo FREELLMAPI=1 BRANCH=claude/festive-shannon-5h3f7b bash deploy/cloud/install.sh
+   ```
+
+   Usa el mismo `BRANCH=...` en las siguientes actualizaciones; sin él, el instalador vuelve a la rama anterior.
+2. Desde tu computadora, abre el túnel a los dos paneles:
+
+   ```bash
+   ssh -i tu-llave.pem -L 3456:127.0.0.1:3456 -L 3001:127.0.0.1:3001 usuario@IP_DEL_SERVIDOR
+   ```
+3. Entra a http://localhost:3001 y crea tu cuenta. Si pide un código de configuración, búscalo en el servidor con
+   `cd /opt/youtube-automation-agent && sudo docker compose logs freellmapi`.
+4. En **Keys**, agrega las claves de tus proveedores y copia la **clave unificada**.
+5. Para que el agente lo use, agrega al archivo `/opt/youtube-automation-agent/.env`:
+
+   ```
+   LOCAL_LLM_BASE_URL=http://freellmapi:3001/v1
+   LOCAL_LLM_API_KEY=tu-clave-unificada
+   LOCAL_LLM_MODEL=auto
+   ```
+   y aplica el cambio con `cd /opt/youtube-automation-agent && sudo docker compose up -d`.
+
+Con `LOCAL_LLM_BASE_URL` definido, el agente usa FreeLLMAPI para los textos en lugar de Gemini. Tienen prioridad sobre él
+las claves de OpenAI, OpenRouter y otros proveedores de `.env`, y el proveedor guardado en `config/credentials.json`.
+Para volver atrás, borra esas tres líneas y ejecuta de nuevo `sudo docker compose up -d`.
+
 ## Mantenimiento
 - Estado: `sudo docker compose -f /opt/youtube-automation-agent/docker-compose.yml ps`
 - Registros: `sudo docker compose -f /opt/youtube-automation-agent/docker-compose.yml logs -f`
