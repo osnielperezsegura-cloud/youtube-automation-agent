@@ -37,11 +37,11 @@ Usarlos en los proximos videos, salvo que el usuario pida otros.
 Requisitos: ffmpeg, Python 3, Pillow, numpy.
 Antes de publicar: revisar que el plan de la herramienta de voces/imagenes permita ese uso.
 
-## Produccion en Blender (metodo por defecto)
-- Los personajes completos (cuerpo, pelo, ropa, expresiones) se modelan en Blender; ya no hacen falta imagenes de IA ni `duo.png`.
-- El codigo (`base.py`, `chars.py`, `cast.py`, `film.py`, `edit.py`) NO esta aqui (repositorio publico): pedir al usuario `kit-blender-elena-jesus.zip`. No subirlo.
-- Instalar en un venv: `pip install bpy numpy opencv-python-headless pillow`. Malla base y expresiones: MPFB2 (datos CC0). Ajustar las rutas al principio de los archivos.
+## Produccion (metodo por defecto)
+- Personajes: retratos frontales originales de Elena y Jesus (1024x1024, fondo gris) animados por codigo: boca, parpadeo, cejas, sonrisa, mirada y giro de cabeza. El usuario rechazo los personajes modelados desde cero en Blender ("parecen de un nino de 5 anos"): no repetirlo.
+- Blender (`bpy`, Cycles): escenario y objetos (piedras, carteles, ropa, etc.). Objetos con fondo transparente; escenario con imagen fija desenfocada detras de los personajes.
+- Planos: primeros planos grandes, luz de contorno, fondo con profundidad, titulos Anton blanco y amarillo con borde oscuro algo inclinados, subtitulos por frases cortas.
+- Retratos, voces y codigo de personajes NO estan aqui (repositorio publico): estan en la biblioteca y las sesiones del usuario. No subirlos.
 - Voces gratis: Piper `es_MX-claude-high` (Elena) y `es_MX-ald-medium` (Jesus). ElevenLabs solo si el usuario aprueba el gasto.
-- Orden: voces, `film.py test CARPETA ANCHO MUESTRAS HILOS t1,t2`, miniatura de todo el movimiento, render en segundo plano (2 procesos de 2 hilos), `edit.py full`.
-- Sin GPU: unos 25-35 s por cuadro a 648x1152 y 8 muestras con dos procesos a la vez. El render se puede reanudar.
-- Reels: 10 a 16 s, titulo grande desde el cuadro 0, transformacion visible y llamada a compartir al final. Textos fuera del 20 % inferior.
+- Orden: voces, objetos y escenario en Blender, fotogramas de prueba comparados con el ultimo Reel aprobado, render completo, revision de imagen y audio.
+- Reels: 10 a 16 s, 1080x1920, titulo grande desde el cuadro 0, transformacion visible y llamada a compartir al final. Textos importantes por encima del 15 % inferior.
