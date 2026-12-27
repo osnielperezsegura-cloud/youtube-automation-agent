@@ -151,7 +151,7 @@ def number_cracks(t, pos, b):
     warp = t.n('ShaderNodeVectorMath', {0: pos, 1: t.n('ShaderNodeTexNoise', {'Scale': 1.3, 'Vector': pos}).outputs['Color']}, operation='ADD').outputs[0]
     edge = t.n('ShaderNodeTexVoronoi', {'Vector': warp, 'Scale': .75}, feature='DISTANCE_TO_EDGE').outputs['Distance']
     t.set(b.inputs['Emission Color'], (1, .06, .004, 1))
-    t.set(b.inputs['Emission Strength'], t.math('MULTIPLY', t.range(edge, 0, .022, 1, 0), 4))
+    t.set(b.inputs['Emission Strength'], t.math('MULTIPLY', t.range(edge, 0, .007, 1, 0), 1.6))
 
 
 def gold_glow(t, pos, b):

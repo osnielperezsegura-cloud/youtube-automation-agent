@@ -132,7 +132,7 @@ for i, (x, y) in enumerate([(-78, -5), (-85, 25), (-70, 45), (95, 40), (90, -15)
     W.mountain((x, y), 18, 22 if x < 0 else 10, rock if x < 0 else cliff, 40 + i)
 W.grass(blade, flower)
 
-stone = W.pbr('piedra_2026', (.008, .008, .01), (.07, .055, .055), .7, .45, 1.0, 3, fog=False, extra=W.number_cracks)
+stone = W.pbr('piedra_2026', (.22, .2, .21), (.55, .47, .44), .7, .5, .35, 3, fog=False, extra=W.number_cracks)
 gold = W.pbr('oro', (1.0, .5, .08), (.55, .26, .02), 1.4, .18, .35, 5, metal=1.0, fog=False, extra=W.gold_glow)
 mesh26 = W.number_mesh('2026', 1.0, .11, stone)
 mesh27 = W.number_mesh('2027', 1.0, .11, gold)
@@ -208,7 +208,7 @@ def camera_state(f):
     fstop = 0
     if s == 0:
         e = ease(t)
-        pos, look, lens = lerp((1.5, -46, 16), (-2.5, -30, 11), e), lerp((0, 16, 1), (-4, 16, 1.5), e), 32
+        pos, look, lens = lerp((1.0, -48, 16), (-.8, -35, 12), e), lerp((0, 16, 1), (-1, 16, 1.5), e), 32
     elif s == 1:
         pos = lerp((-25, -13, 1.3), (-27.5, -11, 2.0), ease(t)) + shake * .08
         look, lens = lerp((-30.5, 6, 3.6), (-29.5, 6, 2.6), ease(t)), 30
