@@ -1,0 +1,7 @@
+Origen: https://github.com/EL4CTEO/blender-skills commit d26a1324ab74b5e1b952b1f7d5e776231d3aae8e
+
+Sesiones en la nube (sin ejecutable de Blender; requiere Python 3.13):
+  python3.13 -m pip install bpy==5.3.1
+  export BLENDER_EXE="$PWD/tools/blender"
+  python3.13 .claude/skills/blender-core/scripts/run_in_blender.py --tool env_report
+En un equipo con Blender 5.2/5.3 instalado no hace falta nada de lo anterior.

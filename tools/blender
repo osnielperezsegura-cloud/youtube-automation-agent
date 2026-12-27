@@ -1,0 +1,52 @@
+#!/usr/bin/env python3.13
+"""Lanzador `blender` sobre el modulo bpy (pip install bpy==5.3.1), para entornos sin el ejecutable.
+
+Cubre solo lo que usa run_in_blender.py: -b, --factory-startup, archivo .blend,
+--python-exit-code, --python-expr, -P/--python y los argumentos tras `--`.
+"""
+import runpy
+import sys
+import traceback
+
+import bpy
+
+argv = sys.argv[1:]
+head = argv[: argv.index("--")] if "--" in argv else argv
+exit_code, factory, blend, jobs = 0, False, None, []
+i = 0
+while i < len(head):
+    a = head[i]
+    if a in ("-b", "--background"):
+        pass
+    elif a == "--factory-startup":
+        factory = True
+    elif a == "--python-exit-code":
+        i += 1
+        exit_code = int(head[i])
+    elif a in ("--python-expr", "-P", "--python"):
+        i += 1
+        jobs.append((a == "--python-expr", head[i]))
+    elif a.startswith("-"):
+        sys.exit(f"tools/blender: opcion no soportada: {a}")
+    else:
+        blend = a
+    i += 1
+
+if blend:
+    bpy.ops.wm.open_mainfile(filepath=blend)
+else:
+    bpy.ops.wm.read_factory_settings() if factory else bpy.ops.wm.read_homefile()
+
+# Los scripts leen sus argumentos en sys.argv despues de `--`, igual que con Blender.
+sys.argv = ["blender", *argv]
+for is_expr, job in jobs:
+    try:
+        if is_expr:
+            exec(job, {"__name__": "__main__"})
+        else:
+            runpy.run_path(job, run_name="__main__")
+    except SystemExit:
+        raise
+    except BaseException:
+        traceback.print_exc()
+        sys.exit(exit_code)
