@@ -39,7 +39,7 @@ Estado: borrador pendiente de aprobación. Sin voces ni imágenes todavía.
 | 27 | Narradora | ¿Viste las puertas? La primera: guardar el enojo noche tras noche. No se ponga el sol sobre vuestro enojo. Efesios cuatro, veintiséis. | 4 |
 | 28 | Narradora | La segunda: querer cobrarse con su mano. Mía es la venganza, yo pagaré, dice el Señor. Romanos doce, diecinueve. | 11 |
 | 29 | Narradora | La tercera: dejar a Dios para después. Buscad a Jehová mientras puede ser hallado. Isaías cincuenta y cinco, seis. | 8 |
-| 30 | Jesús | Venid a mí todos los que estáis cargados, y yo os haré descansar. ¿A quién te falta perdonar? | 20 |
+| 30 | Jesús | Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar. ¿A quién te falta perdonar? | 20 |
 | 31 | Narradora | Escribe: quiero perdonar. Y comparte esto con quien todavía carga esa herida. | 24 |
 
 Nota: perdonar no obliga a volver a confiar ni a renunciar a la justicia; la línea 23 lo dice.
