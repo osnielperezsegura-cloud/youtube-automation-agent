@@ -1,6 +1,6 @@
 # Video "2026 -> 2027" (Blender)
 
-20 s, 1080x1920, 30 fps. Trabajo en curso: falta el render final.
+20 s, 1080x1920, 30 fps. Render final hecho: 1080×1920, 30 fps, 20 s (16 muestras).
 
 ## Credito obligatorio (ponerlo en la descripcion al publicar)
 Modelo de caballo: "Final Character" de IdinhaEVolta, licencia CC BY 4.0,
