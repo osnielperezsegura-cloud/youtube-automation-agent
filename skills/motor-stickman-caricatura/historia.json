@@ -1,0 +1,143 @@
+{
+ "salida": "noe-estilo.mp4",
+ "duracion": 60,
+ "voz": "es-US-AlonsoNeural",
+ "velocidad": "+19%",
+ "tono": "-6Hz",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "¡El cielo se iba a romper, y yo tenía que estar listo!",
+   "pausa": 0.3,
+   "gestos": {
+    "CIELO": "sky",
+    "YO": "chest",
+    "LISTO": "fist"
+   }
+  },
+  {
+   "id": "mal",
+   "texto": "La tierra estaba llena de violencia, pero yo caminaba con Dios.",
+   "pausa": 0.35,
+   "gestos": {
+    "TIERRA": "open",
+    "VIOLENCIA": "no",
+    "PERO": "chest",
+    "DIOS": "sky"
+   }
+  },
+  {
+   "id": "orden",
+   "texto": "Dios me dijo: Noé, construye un arca.",
+   "pausa": 0.3,
+   "gestos": {
+    "DIOS": "sky",
+    "NOÉ": "chest",
+    "CONSTRUYE": "point",
+    "ARCA": "open"
+   }
+  },
+  {
+   "id": "madera",
+   "texto": "De madera de gofer, con tres pisos y una sola puerta.",
+   "pausa": 0.35,
+   "gestos": {
+    "MADERA": "show",
+    "TRES": "three",
+    "PUERTA": "point"
+   }
+  },
+  {
+   "id": "obedece",
+   "texto": "E hice todo, exactamente como Dios me mandó.",
+   "pausa": 0.35,
+   "gestos": {
+    "EXACTAMENTE": "fist",
+    "MANDÓ": "sky"
+   }
+  },
+  {
+   "id": "suban",
+   "texto": "¡Vamos, suban todos! ¡De dos en dos!",
+   "pausa": 0.3,
+   "gestos": {
+    "VAMOS": "wave",
+    "SUBAN": "point",
+    "DE": "two"
+   }
+  },
+  {
+   "id": "animales",
+   "texto": "Leones. Jirafas. Elefantes. Cebras. Y ciervos.",
+   "pausa": 0.45,
+   "gestos": {
+    "LEONES": "point",
+    "JIRAFAS": "sky",
+    "ELEFANTES": "open",
+    "CEBRAS": "show",
+    "CIERVOS": "point"
+   }
+  },
+  {
+   "id": "lluvia",
+   "texto": "Y entonces, llovió cuarenta días y cuarenta noches.",
+   "pausa": 0.45,
+   "gestos": {
+    "ENTONCES": "open",
+    "CUARENTA": "sky",
+    "NOCHES": "open"
+   }
+  },
+  {
+   "id": "flota",
+   "texto": "El agua cubrió la tierra, ¡pero el arca flotó!",
+   "pausa": 0.35,
+   "gestos": {
+    "AGUA": "open",
+    "PERO": "fist",
+    "FLOTÓ": "both"
+   }
+  },
+  {
+   "id": "ararat",
+   "texto": "Meses después, reposamos sobre los montes de Ararat.",
+   "pausa": 0.4,
+   "gestos": {
+    "MESES": "explain",
+    "MONTES": "point",
+    "ARARAT": "open"
+   }
+  },
+  {
+   "id": "paloma",
+   "texto": "¡Miren! La paloma trae una rama de olivo.",
+   "pausa": 0.4,
+   "gestos": {
+    "MIREN": "sky",
+    "RAMA": "both"
+   }
+  },
+  {
+   "id": "promesa",
+   "texto": "Dios puso un arcoíris como promesa. Él siempre cumple.",
+   "pausa": 0.45,
+   "gestos": {
+    "DIOS": "chest",
+    "ARCOÍRIS": "sky",
+    "PROMESA": "explain",
+    "ÉL": "fist",
+    "CUMPLE": "chest"
+   }
+  },
+  {
+   "id": "pregunta",
+   "texto": "¿Confiarías en Dios, aunque el cielo todavía esté despejado?",
+   "pausa": 0,
+   "gestos": {
+    "CONFIARÍAS": "explain",
+    "AUNQUE": "sky",
+    "DESPEJADO": "open"
+   }
+  }
+ ]
+}
