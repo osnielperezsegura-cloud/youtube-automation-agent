@@ -36,6 +36,13 @@ Si edge-tts da error SSL detras de un proxy, agregar el certificado del proxy al
 - Motion graphics agresivos siempre y cuidar la iluminacion.
 - Horizontal, 1 minuto, salvo que pida otra cosa.
 
+## Reglas de guion (pidio el usuario)
+- Empezar directo en el tema, sin saludo ni introduccion.
+- Despues del gancho, hacer una promesa que se cumpla al final.
+- Lo que se nombra aparece en pantalla.
+- No cerrar una interrogante sin antes abrir otra.
+- Los datos deben ser verificables: comprobarlos en la fuente, mostrar la cita y distinguir dato de aplicacion.
+
 ## Revisar antes de entregar
 - Que la cara del que habla no quede fuera del encuadre ni tapada por textos.
 - No usar `ctx.filter` sobre muchos trazos (el render se vuelve muy lento): dibujar en una capa y filtrar la capa.
