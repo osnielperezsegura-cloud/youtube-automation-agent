@@ -2,7 +2,7 @@
 
 Todos los videos nuevos se hacen con este estilo de animacion (personajes 3D, globos, ropa u objetos que caen, tarjetas): seguir `skills/video-dialogo-3d/SKILL.md`. Usar otro estilo solo si el usuario lo pide.
 
-Elena y Jesus: hacer sus videos con el motor `skills/video-dialogo-3d/motor/` (leer su `LEEME.md`). Su imagen oficial solo se anima, nunca se redibuja ni se retoca. Imagen, voces y fondos privados no se suben al repositorio.
+Elena y Jesus: lo mas importante es la estructura del guion. Empezar siempre por `skills/video-dialogo-3d/guiones/` (leer su `LEEME.md`): estructura, titulo, miniatura y `guion.py revisar`. La imagen se hace con el motor `skills/video-dialogo-3d/motor/` (leer su `LEEME.md`). Su imagen oficial solo se anima, nunca se redibuja ni se retoca. Imagen, voces y fondos privados no se suben al repositorio.
 
 Personaje Tom: no modificar su diseño. Seguir `personajes/tom/FICHA.md` y dibujarlo con `personajes/tom/tom.js`.
 

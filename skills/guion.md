@@ -44,6 +44,8 @@ El espectador no debe notar que el video se acaba.
 - En el motor de Stickman: `SUSCRIBE=(parte,'palabra',n)` en `historia.py`; `SUSCRIBE_OP=dict(txt='SIGUEME',hecho='SIGUIENDO')` cambia el texto (tambien `x`, `y`, `tam`), con tildes. El motor de Elena y Jesus usa las mismas opciones. En otros estilos, imitar `cartelSub` de `motor.js`.
 
 ## Historias de Elena y Jesus
+Estructuras por pasos, plantilla y revisor: `skills/video-dialogo-3d/guiones/`. Lo de abajo es el resumen comun.
+
 Mismas reglas, con dialogo entre personajes en lugar de narracion en segunda persona.
 1. Gancho: una situacion extraordinaria y un dilema de Elena, visibles en los primeros segundos.
 2. Eleccion: dos caminos claros y opuestos. Elena decide, muchas veces mal al principio.

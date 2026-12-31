@@ -1,0 +1,89 @@
+{
+ "dilema": {
+  "nombre": "El dilema que crece",
+  "usar": "Una decision con precio: perdonar, decir la verdad, prestar, irse o quedarse. Es la formula de Stickman llevada a dialogo.",
+  "motor": "Elena elige mal al principio y cada escena le cobra un poco mas.",
+  "duracion": [45, 180],
+  "titulos": ["¿Y si pudieras [borrar / cambiar / recuperar] ...?", "¿[Perdonarías / Dirías la verdad] si te costara ...?", "¿Qué harías si ... y solo tú lo supieras?"],
+  "miniatura": {"idea": "La decision a medio tomar: la mano sobre el objeto. Un lado conserva, el otro pierde.", "textos": "¿LA ARRANCO? / SÍ | NO"},
+  "pasos": [
+   ["gancho", 0, 10, "Algo extraordinario ya paso. Elena lo cuenta alarmada, sin saludar ni presentar.", "elena", "abre"],
+   ["regla", 10, 22, "Una sola regla, dicha en una frase y descubierta con una pregunta de Jesus.", "ambos", "abre"],
+   ["eleccion", 22, 32, "Elena elige el camino facil. Parece que funciona.", "elena", "abre"],
+   ["escalada", 32, 50, "La misma regla cobra algo mayor. Cada perdida importa mas que la anterior.", "ambos", "abre y cierra"],
+   ["relacion", 50, 62, "Se descubre a quien puede perder. Un golpe, no una explicacion.", "elena", "abre y cierra"],
+   ["humor", 62, 70, "Respiro corto: Elena intenta una salida absurda y Jesus responde con calma.", "ambos", ""],
+   ["climax", 70, 84, "Jesus hace UNA pregunta que usa algo ya mostrado. Elena calla y elige.", "jesus", "cierra la del titulo"],
+   ["respuesta", 84, 92, "Se ve la consecuencia buena. Aqui, y solo aqui, la ensenanza en una frase y el versiculo en tarjeta.", "ambos", "cierra"],
+   ["final_abierto", 92, 100, "Un hecho nuevo. Corte en la frase mas fuerte.", "ambos", "abre el misterio"]
+  ]
+ },
+ "queja": {
+  "nombre": "La queja graciosa",
+  "usar": "Reels cortos de humor sobre algo cotidiano: la ropa, el trafico, el telefono, los rituales. Es el tono que mejor resultado dio en la cuenta.",
+  "motor": "Elena exagera, Jesus lo demuestra con un objeto y la exageracion se le vuelve en contra.",
+  "duracion": [15, 60],
+  "titulos": ["¿Por qué [nada me queda / todo me sale mal]?", "¿Y si el problema no fuera [la ropa / el trafico]?", "¿De verdad necesitas [comer 12 uvas]?"],
+  "miniatura": {"idea": "Elena enfadada frente a UN objeto exagerado (enorme o en montana); Jesus tranquilo al lado.", "textos": "TALLA M | ¿TALLA M? / 1 | 27"},
+  "pasos": [
+   ["gancho", 0, 16, "La queja, exagerada y con un objeto en la mano o cayendo.", "elena", "abre"],
+   ["reto", 16, 32, "Jesus no la corrige: le propone comprobarlo.", "jesus", "abre"],
+   ["prueba", 32, 56, "La prueba sale al reves de lo que Elena decia. Tres pasos rapidos, el tercero rompe el patron.", "ambos", "cierra"],
+   ["excusa", 56, 68, "Elena se defiende con una excusa todavia mas absurda. Es el chiste mayor.", "elena", "abre"],
+   ["giro", 68, 86, "Una pregunta corta de Jesus cambia de que trataba la queja: no era la ropa, era como se mira.", "jesus", "cierra la del titulo"],
+   ["final_abierto", 86, 100, "El objeto hace o muestra algo que nadie esperaba. Corte.", "ambos", "abre el misterio"]
+  ]
+ },
+ "objeto": {
+  "nombre": "El objeto que no deberia estar ahi",
+  "usar": "Intriga: una carta, una llave, una foto, una llamada, una silla vacia.",
+  "motor": "Cada respuesta sobre el objeto trae una pregunta peor. El objeto cambia de significado una vez.",
+  "duracion": [20, 180],
+  "titulos": ["¿Abrirías una carta que ...?", "¿Quién dejó [esto] en ...?", "¿Y si [el objeto] tuviera tu nombre?"],
+  "miniatura": {"idea": "El objeto grande e iluminado con el detalle imposible bien visible, y la cara de susto de Elena.", "textos": "PARA: ELENA / HOY | 1998"},
+  "pasos": [
+   ["gancho", 0, 12, "Elena encuentra el objeto. Tiene un detalle que solo ella podria conocer.", "elena", "abre"],
+   ["resistencia", 12, 24, "No quiere abrirlo, usarlo o contestar. Se ve de que tiene miedo.", "ambos", "abre"],
+   ["primera_pista", 24, 40, "Lo toca y descubre algo que cierra la primera duda y abre otra.", "elena", "abre y cierra"],
+   ["pista_falsa", 40, 54, "Elena saca una conclusion equivocada y actua. Humor o tension.", "elena", "abre"],
+   ["cambio", 54, 70, "Un detalle ya mostrado significa otra cosa.", "ambos", "abre y cierra"],
+   ["climax", 70, 84, "Jesus pregunta que hara ahora que lo sabe. Elena elige.", "jesus", "cierra la del titulo"],
+   ["respuesta", 84, 92, "El objeto cumple su funcion. Ensenanza en una frase, dentro de la escena.", "ambos", "cierra"],
+   ["final_abierto", 92, 100, "Queda algo dentro, detras o firmado. Corte.", "elena", "abre el misterio"]
+  ]
+ },
+ "caminos": {
+  "nombre": "Los dos caminos",
+  "usar": "Preguntas de tipo que pasaria si...: contestar o ignorar, gastar o guardar, quedarse o irse.",
+  "motor": "Se vive primero el camino facil y luego el dificil, con la MISMA escena. La diferencia cuenta la historia.",
+  "duracion": [40, 180],
+  "titulos": ["¿[Contestar] o [ignorar]?", "¿Y si eligieras lo contrario?", "¿Qué pasaría si dijeras que sí?"],
+  "miniatura": {"idea": "Pantalla partida: la misma Elena con dos resultados. Dos colores opuestos.", "textos": "SÍ | NO / GASTAR | GUARDAR"},
+  "pasos": [
+   ["gancho", 0, 10, "Las dos opciones delante y poco tiempo para decidir.", "elena", "abre"],
+   ["camino_facil", 10, 32, "Elena lo toma. Gana algo enseguida y se rompe un detalle pequeno.", "ambos", "abre"],
+   ["precio", 32, 46, "El detalle pequeno era el importante.", "elena", "abre y cierra"],
+   ["vuelta", 46, 56, "Jesus la devuelve al momento de elegir con una pregunta. Misma frase o gesto del gancho.", "jesus", "abre"],
+   ["camino_dificil", 56, 76, "Misma escena, otra eleccion. Al principio sale peor.", "ambos", "cierra"],
+   ["climax", 76, 88, "Puede abandonar. Sigue, y se ve que cambia en ella, no en los demas.", "elena", "cierra la del titulo"],
+   ["final_abierto", 88, 100, "Aparece un tercer camino que nadie habia visto. Corte.", "ambos", "abre el misterio"]
+  ]
+ },
+ "espera": {
+  "nombre": "La cuenta atras",
+  "usar": "Emocion: ansiedad, una noticia, una despedida, una reconciliacion. Pocos golpes y silencios.",
+  "motor": "Una hora limite visible. Lo que Elena teme no es lo que de verdad la espera.",
+  "duracion": [30, 180],
+  "titulos": ["¿Y si solo te quedaran [10 minutos] para ...?", "¿Llamarías a [tu padre] si fuera la última vez?", "¿Qué dirías si ...?"],
+  "miniatura": {"idea": "Un reloj o una pantalla de telefono muy grande junto a la cara de Elena.", "textos": "5:59 / 1 LLAMADA"},
+  "pasos": [
+   ["gancho", 0, 12, "Una hora limite y algo que Elena no se atreve a hacer.", "elena", "abre"],
+   ["huida", 12, 30, "Se distrae o pone excusas. El reloj avanza. Una excusa graciosa.", "elena", "abre"],
+   ["confesion", 30, 48, "Dice de que tiene miedo de verdad. Jesus escucha y no da consejo todavia.", "ambos", "abre y cierra"],
+   ["compania", 48, 64, "Jesus no promete que saldra bien: le muestra que no esta sola, con un recuerdo o un objeto ya visto.", "jesus", ""],
+   ["climax", 64, 82, "Ultimo minuto. Elena lo hace, con miedo.", "elena", "cierra la del titulo"],
+   ["respuesta", 82, 91, "Pasa algo distinto de lo que temia. Ensenanza en una frase.", "ambos", "cierra"],
+   ["final_abierto", 91, 100, "La otra persona dice algo que Elena no sabia. Corte.", "elena", "abre el misterio"]
+  ]
+ }
+}

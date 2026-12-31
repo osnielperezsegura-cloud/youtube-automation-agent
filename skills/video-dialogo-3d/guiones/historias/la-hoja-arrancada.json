@@ -1,0 +1,227 @@
+{
+ "estructura": "dilema",
+ "segundos": 60,
+ "titulo": "¿Y si pudieras borrar un mal recuerdo?",
+ "titulos": [
+  "¿Y si pudieras borrar un mal recuerdo?",
+  "¿Olvidarías a quien te falló?",
+  "¿Qué perderías si borraras tu peor día?"
+ ],
+ "secreto": "hospital Sara ayer pulsera madre",
+ "miniatura": {
+  "texto": "¿LA ARRANCO?",
+  "idea": "Elena asustada junto a una hoja de su diario a medio arrancar.",
+  "contraste": "mitad de la hoja con vida y color, mitad gris y vacía"
+ },
+ "preguntas": {
+  "A": "¿Por qué desapareció la pulsera?",
+  "B": "¿Se puede borrar el daño sin perder nada más?",
+  "C": "¿Qué perderá ahora?",
+  "D": "¿Sara todavía la recuerda?",
+  "E": "¿Podrá recuperar a Sara?",
+  "F": "¿Qué borró Elena ayer?"
+ },
+ "pregunta_titulo": "B",
+ "misterio": {
+  "pregunta": "F",
+  "respuesta": "La promesa de visitar a su madre ese domingo. Arrancó la hoja porque le daba miedo la conversación que tenían pendiente (propuesta)."
+ },
+ "pistas": [
+  {
+   "que": "la pulsera",
+   "siembra": 1,
+   "paga": 15
+  },
+  {
+   "que": "Sara estaba en todas las hojas",
+   "siembra": 9,
+   "paga": 13
+  }
+ ],
+ "cartel": 7,
+ "versiculo": {
+  "cita": "Colosenses 3:13",
+  "texto": "...y perdonándoos unos a otros",
+  "version": "RVR1960",
+  "comprobado": true,
+  "linea": 16
+ },
+ "motor": "piper",
+ "pausa": 0.28,
+ "lineas": [
+  {
+   "paso": "gancho",
+   "quien": "elena",
+   "texto": "¡Jesús! Arranqué una hoja de mi diario... ¡y mi pulsera desapareció!",
+   "pantalla": "La hoja cae despacio. La pulsera se borra de su muñeca.",
+   "abre": [
+    "A"
+   ],
+   "cierra": []
+  },
+  {
+   "paso": "regla",
+   "quien": "jesus",
+   "texto": "¿Qué decía esa hoja?",
+   "pantalla": "Plano de Jesús. El diario abierto entre los dos.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "regla",
+   "quien": "elena",
+   "texto": "El día que Sara me falló. Quería borrarlo. ¿Eso es tan malo?",
+   "pantalla": "Tarjeta escrita a mano: «Sara me falló».",
+   "abre": [
+    "B"
+   ],
+   "cierra": []
+  },
+  {
+   "paso": "regla",
+   "quien": "jesus",
+   "texto": "¿Y quién te regaló la pulsera?",
+   "pantalla": "La pulsera, solo en silueta.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "regla",
+   "quien": "elena",
+   "texto": "Sara. Ese mismo día.",
+   "pantalla": "La silueta encaja en la hoja arrancada.",
+   "abre": [],
+   "cierra": [
+    "A"
+   ]
+  },
+  {
+   "paso": "eleccion",
+   "quien": "elena",
+   "texto": "Bueno. ¡Pero ya no me duele! Voy a arrancar otra.",
+   "pantalla": "Sonríe y arranca de golpe. Vuelan las hojas.",
+   "abre": [
+    "C"
+   ],
+   "cierra": []
+  },
+  {
+   "paso": "escalada",
+   "quien": "elena",
+   "texto": "¡Mis fotos! ¡La receta de mi abuela! ¿Por qué se borra todo?",
+   "pantalla": "Fotos que caen y se quedan en blanco.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "escalada",
+   "quien": "jesus",
+   "texto": "¿Quién estaba contigo en esas hojas?",
+   "pantalla": "Silencio. Se apagan los golpes.",
+   "abre": [
+    "D"
+   ],
+   "cierra": [],
+   "silencio": 1.2,
+   "pausa": 1.2
+  },
+  {
+   "paso": "relacion",
+   "quien": "elena",
+   "texto": "Sara. En todas. La voy a llamar.",
+   "pantalla": "Teléfono en primer plano: «Llamando a Sara».",
+   "abre": [],
+   "cierra": [
+    "C"
+   ]
+  },
+  {
+   "paso": "relacion",
+   "quien": "elena",
+   "texto": "Dice... «¿Qué Elena?»",
+   "pantalla": "La pantalla del teléfono: «Número desconocido».",
+   "abre": [
+    "E"
+   ],
+   "cierra": [
+    "D"
+   ],
+   "silencio": 1.0,
+   "pausa": 1.0
+  },
+  {
+   "paso": "humor",
+   "quien": "elena",
+   "texto": "¿No tendrás pegamento del cielo?",
+   "pantalla": "Cae un tubo de pegamento con alas.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "humor",
+   "quien": "jesus",
+   "texto": "Tengo una pregunta. Pega mejor.",
+   "pantalla": "Jesús le extiende la mano.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "climax",
+   "quien": "jesus",
+   "texto": "Si borras a quien te hirió, ¿quién se quedó contigo en el hospital?",
+   "pantalla": "La hoja se da la vuelta: detrás hay una pulsera de hospital.",
+   "abre": [],
+   "cierra": [],
+   "silencio": 1.5,
+   "pausa": 1.5
+  },
+  {
+   "paso": "climax",
+   "quien": "elena",
+   "texto": "Sara. No la quiero borrar. La quiero de vuelta. Con todo.",
+   "pantalla": "Elena pega la hoja. Vuelve el color.",
+   "abre": [],
+   "cierra": [
+    "B"
+   ]
+  },
+  {
+   "paso": "respuesta",
+   "quien": "elena",
+   "texto": "Sara, me dolió. Y te perdono.",
+   "pantalla": "La pulsera reaparece en su muñeca.",
+   "abre": [],
+   "cierra": [
+    "E"
+   ]
+  },
+  {
+   "paso": "respuesta",
+   "quien": "jesus",
+   "texto": "Perdonar no es arrancar la hoja. Es seguir escribiendo.",
+   "pantalla": "Tarjeta con el versículo.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "final_abierto",
+   "quien": "elena",
+   "texto": "Espera. Falta otra hoja. Y esta no la arranqué yo.",
+   "pantalla": "El borde roto de otra página, muy cerca.",
+   "abre": [
+    "F"
+   ],
+   "cierra": [],
+   "silencio": 0.6,
+   "pausa": 0.6
+  },
+  {
+   "paso": "final_abierto",
+   "quien": "jesus",
+   "texto": "Sí, Elena. Fue ayer.",
+   "pantalla": "Primer plano de Elena. Corte seco.",
+   "abre": [],
+   "cierra": []
+  }
+ ]
+}
