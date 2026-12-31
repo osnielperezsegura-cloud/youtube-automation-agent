@@ -1,15 +1,41 @@
-# Revision de retencion con agentes
+# Revision con agentes (obligatoria en todos los videos, largos y shorts, de cualquier estilo)
 
-Se hace dos veces: con el guion, antes de animar (lo barato de cambiar), y con el video, antes de publicar.
-Material: `python3 video-stickman/agresivo/revision.py CARPETA VIDEO.mp4`. Para el guion basta el texto.
+El usuario lo pidio como rutina fija: lanzar los agentes en cada paso sin volver a preguntar. Ningun video se publica sin pasarla.
 
-Tres agentes en paralelo, solo lectura y sin ver el informe de los otros:
-1. Espectador impaciente: donde se iria y por que; tambien como persona no creyente.
-2. Editor: ritmo, tomas largas, encuadres repetidos, textos ilegibles en movil.
-3. Guionista: que pregunta esta abierta en cada momento y donde se adivina la respuesta.
+## Pasos
+| Paso | Quien revisa | Que decide |
+|---|---|---|
+| 1. Idea y titulo | Espectador, guionista | Si la pregunta da curiosidad y si se puede cumplir |
+| 2. Guion (antes de la voz) | Espectador creyente, espectador no creyente, guionista, verificador | Donde se irian, que se repite, citas biblicas y datos exactos |
+| 3. Voz | Medicion automatica y oido del usuario | Texto exacto palabra por palabra, pausas, volumen |
+| 4. Escenas (antes de crear el video entero) | Editor, control de calidad | Encuadres, caras tapadas, textos cortados o mal escritos, variedad |
+| 5. Video terminado | Los seis papeles | Si se publica o se corrige |
+| 6. Titulo, miniatura y descripcion | Espectador, control de calidad | Si se entiende en pequeno, si no revela el giro, ortografia |
+| 7. Despues de publicar | Datos reales a las 48 h y a los 7 dias | En que acertaron y que regla cambia |
 
-Cada uno da 5 momentos de riesgo (minuto, motivo, gravedad, confianza, arreglo), 3 aciertos y un solo cambio. Pesa mas lo que senalan dos o tres.
-Es una prediccion: nunca inventar porcentajes. A las 48 h y a los 7 dias se compara con la retencion real y se corrige esta lista. Los agentes no oyen el audio.
+## Papeles
+- Espectador creyente y espectador no creyente: impacientes, en el movil, primera vez en el canal. Donde se irian y por que.
+- Editor: ritmo, tomas largas, encuadres repetidos, momentos planos o cargados, legibilidad en movil.
+- Guionista: que pregunta esta abierta en cada momento, donde se adivina, que esta en juego. Compara con `guion.md`.
+- Control de calidad: ortografia en pantalla, caras tapadas, textos cortados, diseno de personajes, negros o congelados.
+- Verificador: citas biblicas y datos; coherencia con los otros videos y con `misterios.md`.
+
+En paralelo, solo lectura, sin ver el informe de los demas y con todo el material. Cada uno responde en menos de 450 palabras: hasta 5 problemas (minuto, motivo comprobado, gravedad, confianza, arreglo), 3 aciertos y un solo cambio.
+
+Material: `python3 video-stickman/agresivo/revision.py CARPETA VIDEO.mp4`.
+
+## Que impide publicar
+- Cualquier error comprobado: falta de ortografia, cita biblica o dato incorrecto, cara tapada, texto cortado, voz desfasada, negro o congelado no buscado, personaje cambiado.
+- Un riesgo de abandono alto que senalen dos agentes o mas.
+
+Antes de corregir se comprueba el aviso: los agentes tambien se equivocan. Se corrige y se vuelve a revisar solo lo cambiado, hasta dos rondas. Si algo sigue sin resolverse, se le explica al usuario y decide el usuario.
+Superada la revision, se ensena al usuario un resumen corto (problemas, arreglos, lo pendiente) y se publica solo con su si. Si un paso no se pudo revisar, se dice.
+
+## Shorts
+Mismos pasos. Ademas: el primer cuadro ya muestra el conflicto, algo cambia en los 2 primeros segundos, no hay presentacion, nada importante bajo los botones de la app (abajo y a la derecha), y el final invita a repetir.
+
+## Limites
+Es una prediccion: nunca inventar porcentajes de retencion. Los agentes no oyen el audio, por eso el usuario escucha siempre antes de publicar.
 
 ## Reglas en prueba (salen de «El cuaderno», sin confirmar con datos)
 - Antes del segundo 20 se sabe que puede perder el protagonista y cuando.

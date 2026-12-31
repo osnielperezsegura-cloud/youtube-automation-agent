@@ -24,3 +24,9 @@ Guiones con historia (Tom/Stickman y Elena y Jesus, desde el siguiente a «La ll
 - Ese misterio se resuelve en otro video. Anotarlo en `skills/misterios.md` con su respuesta ya decidida, para no prometer algo sin solucion.
 - La suscripcion va solo como cartel mudo en pantalla (3 s, a mitad del video tras una sorpresa, en una esquina); nunca hablada ni al final.
 - Cada video se entiende sin haber visto los otros. La pregunta al espectador va en la descripcion y el comentario fijado.
+
+Revision con agentes (todos los videos, largos y shorts, de cualquier estilo): seguir `skills/revision-retencion.md`.
+- El usuario lo pidio como rutina fija: lanzar los agentes en cada paso (idea, guion, escenas, video terminado, titulo y miniatura) sin volver a preguntarlo.
+- No publicar con errores comprobados ni con un riesgo alto senalado por dos agentes o mas: corregir y volver a revisar.
+- Publicar solo despues de ensenar el resumen de la revision y de que el usuario diga que si.
+- A las 48 h y a los 7 dias, comparar con la retencion real y corregir las reglas.
