@@ -140,7 +140,7 @@ SC.esc8=(t,u)=>{sala(t,1400,.98+.05*u,()=>{gente('ab',1400,1330,1,{mood:'smile',
 SC.mic=(t,u,d)=>{sala(t,1420,1.3+.12*u/d,()=>{gente('ab',lp(1330,1430,sm(u/1)),1330,1,{...(u<1?paso(t,1.4,50,20):{}),mood:'smile',lx:.6,R:[130,-330,'open']});micro(1600,1330,1.05,540)})};
 const mudo=(t,u,z,o)=>{fd('salon',.25,1.5,1500,900);foco(960,1080,520,.4);cam(CX,CY,z+.05*u,0,()=>{gente('ab',900,1650,1.8,{m:'A',op:.55+.1*Math.sin(t*20),mood:'wow',lx:.4,...o},'#ffd98a');micro(1290,1500,1.75,560)});luces('tarde')};
 SC.bocaa=(t,u)=>mudo(t,u,1,{});
-SC.sale=(t,u)=>{publico(t,0,1.02+.04*u);for(let i=0;i<3;i++)txt('.',760+i*200,190,330,'#fff',slam(u-.25-i*.3))};
+SC.sale=(t,u)=>{publico(t,0,1.02+.04*u);for(let i=0;i<3;i++)en(760+i*200,130,slam(u-.25-i*.3),()=>cel(circ(0,0,40),'#fff','#cfc4e6',{dx:8,dy:-8,lw:12}))};
 SC.intenta=(t,u)=>mudo(t,u,1.12,{op:.9,tilt:.03*Math.sin(t*26),mood:'sad',R:[60,-400,'open']});
 SC.nada8=(t,u)=>{fd('salon',.5,1.4,1500,900);cam(CX,CY,1.04+.12*u,.02,()=>micro(960,1420,2.5,420));luces('lluvia');tit('NADA',250,330,AZU,t-WT(8,'nada',2),-.04,{x:480,max:640})};
 SC.perdio=(t,u)=>{sala(t,1400,1.35+.05*u,()=>{gente('ab',1400,1330,1,{mood:'sad',ly:.6,R:[30,-370,'open']});micro(1610,1330,1,520)},{gris:.4});tit('SIN VOZ',200,220,ROJ,t-WT(8,'voz'),-.04,{x:450,max:700})};

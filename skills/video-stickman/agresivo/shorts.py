@@ -5,6 +5,9 @@ H0,D0=sys.argv[2],os.path.abspath(sys.argv[1]); import hacer as h, numpy as np, 
 from concurrent.futures import ProcessPoolExecutor
 sp=importlib.util.spec_from_file_location('cfg',f'{h.AQUI}/historias/{H0}/shorts.py'); cfg=importlib.util.module_from_spec(sp); sp.loader.exec_module(cfg); SH=cfg.SHORTS
 O=D0+'/shorts'; os.makedirs(O,exist_ok=True); F,SR=30,48000
+for n,s in SH.items():
+    for a,b in s['tramos']:
+        for q in h.tomas: assert not (a<q['t']<a+.1 or b-.1<q['t']<b),f"{n}: el tramo {a}-{b} deja un fotograma suelto junto a la toma {q['id']} ({q['t']:.2f})"
 dur=lambda s:sum(b-a for a,b in s['tramos'])
 def pagina():
     P=O+'/index.html'; h.guion(); s=open(D0+'/film.js').read().replace('const tit=','let tit='); open(O+'/film.js','w').write(s+open(h.AQUI+'/vertical.js').read()); open(P,'w').write(open(D0+'/index.html').read())
@@ -29,7 +32,12 @@ def audio(n):
         t+=b; k+=1
     p(mu,dur(s)-1.5,sintes.riser(1.45),.4); vo=vo/np.abs(v).max(); e=np.convolve(np.abs(vo),np.ones(SR//6)/(SR//6),'same'); du=np.clip(e/.05,0,1); m=vo*.95+ef*(1-.35*du)*.62+mu[:L]*(1-.6*du)*.42; m=np.tanh(m*1.05); m*=.93/np.abs(m).max()
     with wave.open(f'{O}/{n}.b.wav','wb') as w: w.setparams((1,2,SR,0,'NONE','')); w.writeframes((m*32767).astype('<i2').tobytes())
-    subprocess.run(['ffmpeg','-v','error','-y','-i',f'{O}/{n}.b.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-ac','2',f'{O}/{n}.wav'],check=True)
+    # dos pasadas: se mide el volumen real y se ajusta a -14 LUFS, con limitador a -1,5 dB
+    mide=lambda f:float(subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr.split('Summary:')[1].split('I:')[1].split('LUFS')[0])
+    x=-14-mide(f'{O}/{n}.b.wav')
+    for _ in range(3):
+        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{O}/{n}.b.wav','-af',f'volume={x:.2f}dB,alimiter=limit=0.8:level=false','-ar','48000','-ac','2',f'{O}/{n}.wav'],check=True); q=mide(f'{O}/{n}.wav'); x+=-14-q
+        if abs(q+14)<.2: break
 def tramo(a):
     from playwright.sync_api import sync_playwright
     n,k,i0,i1=a
