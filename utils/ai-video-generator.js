@@ -7,6 +7,7 @@ const { promisify } = require('util');
 const axios = require('axios');
 const sharp = require('sharp');
 const { Logger } = require('./logger');
+const { isStickman, frameDurations } = require('./stickman-art');
 const { runFFmpeg, getMediaDuration, checkFFmpeg, ffmpegInstallHint } = require('./ffmpeg');
 const { MediaGenerationService } = require('./media-generation-service');
 const { StockBRollService } = require('./stock-broll-service');
@@ -644,6 +645,16 @@ class AIVideoGenerator {
     this.logger.info('Generating video from assets...');
     this.lastVideoResult = null;
     try {
+      // Stickman stories use their own drawings: no video providers or stock footage.
+      if (isStickman(script) && options.stickmanFrames?.length) {
+        const produced = await this.generateStickmanVideo(script, audioPath, outputPath, options);
+        this.lastVideoResult = {
+          requestedProvider: 'slideshow', actualProvider: 'slideshow', model: 'local-stickman',
+          mode: 'stickman', generatedSeconds: 0, tasks: [], scenes: []
+        };
+        return produced;
+      }
+
       if (this.mediaGeneration && options.productionId) {
         const generated = await this.mediaGeneration.generateClips({
           jobId: options.jobId || null,
@@ -790,7 +801,19 @@ class AIVideoGenerator {
     return outputPath;
   }
 
-  async renderMediaTimeline(segments, outputPath) {
+  async generateStickmanVideo(script, audioPath, outputPath, options) {
+    if (!(await checkFFmpeg())) throw new Error(ffmpegInstallHint());
+    const duration = await this.resolveSlideshowDuration(script, audioPath);
+    const durations = frameDurations(options.stickmanFrames, duration);
+    const segments = options.stickmanFrames.map((frame, index) => ({ type: 'image', path: frame.path, duration: durations[index] }));
+    const visualPath = outputPath.replace(/\.mp4$/i, '_visual.mp4');
+    await this.renderMediaTimeline(segments, visualPath, options.size);
+    await this.addAudioToVideo(visualPath, audioPath, outputPath, options);
+    await fs.unlink(visualPath).catch(() => {});
+    return outputPath;
+  }
+
+  async renderMediaTimeline(segments, outputPath, { width = 1920, height = 1080 } = {}) {
     const args = ['-y'];
     for (const segment of segments) {
       const duration = Number(segment.duration).toFixed(2);
@@ -800,7 +823,7 @@ class AIVideoGenerator {
       else args.push('-stream_loop', '-1', '-t', duration, '-i', segment.path);
     }
     const filters = segments.map((segment, index) =>
-      `[${index}:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:black,fps=30,format=yuv420p,trim=duration=${Number(segment.duration).toFixed(2)},setpts=PTS-STARTPTS[v${index}]`
+      `[${index}:v]scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2:black,fps=30,format=yuv420p,trim=duration=${Number(segment.duration).toFixed(2)},setpts=PTS-STARTPTS[v${index}]`
     );
     filters.push(`${segments.map((_, index) => `[v${index}]`).join('')}concat=n=${segments.length}:v=1:a=0[vout]`);
     args.push('-filter_complex', filters.join(';'), '-map', '[vout]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', outputPath);

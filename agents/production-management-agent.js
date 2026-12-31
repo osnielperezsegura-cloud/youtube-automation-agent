@@ -2,6 +2,8 @@ const path = require('path');
 const fs = require('fs').promises;
 const { Logger } = require('../utils/logger');
 const { AIVideoGenerator } = require('../utils/ai-video-generator');
+const { AITextService } = require('../utils/ai-text-service');
+const { renderStickmanFrames, renderScene, fallbackScene, narrationBeats, frameDurations, isStickman } = require('../utils/stickman-art');
 const { SceneRepairService } = require('../utils/scene-repair-service');
 
 class ProductionManagementAgent {
@@ -174,7 +176,8 @@ class ProductionManagementAgent {
     // Add main content
     if (script.mainContent && script.mainContent.sections) {
       script.mainContent.sections.forEach((section, index) => {
-        ttsText += `Section ${index + 1}: ${section.title}\n`;
+        // Stickman headings name the story beats; they are never read aloud.
+        if (!isStickman(script)) ttsText += `Section ${index + 1}: ${section.title}\n`;
         
         if (Array.isArray(section.content)) {
           section.content.forEach(line => {
@@ -219,7 +222,20 @@ class ProductionManagementAgent {
     return ttsText;
   }
 
+  stickmanSize() {
+    return process.env.VIDEO_ASPECT_RATIO === '9:16' ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 };
+  }
+
   async processThumbnail(thumbnail, script) {
+    if (isStickman(script)) {
+      const size = { width: 1280, height: 720 };
+      const thumbnailPath = path.join(this.dataRoot || path.join(__dirname, '..', 'data'), 'assets', `thumbnail_stickman_${Date.now()}.png`);
+      const scene = fallbackScene(8, 10);
+      scene.shot = 'close';
+      await renderScene(scene, thumbnailPath, size);
+      return { path: thumbnailPath, originalPath: thumbnail?.path, dimensions: size, fileSize: (await fs.stat(thumbnailPath)).size, generatedWith: 'local-stickman' };
+    }
+
     try {
       // Try to generate AI thumbnail first
       const thumbnailScript = thumbnail.script || script || { title: thumbnail.title || 'Untitled Video' };
@@ -311,6 +327,8 @@ class ProductionManagementAgent {
     
     try {
       const { script } = productionData;
+
+      if (isStickman(script)) return await this.generateStickmanContent(productionData);
       
       // Generate visual assets using DALL-E
       const visualPrompts = this.createVisualPromptsFromScript(script);
@@ -337,9 +355,31 @@ class ProductionManagementAgent {
       return visualAssets;
     } catch (error) {
       this.logger.error('AI video content generation failed:', error);
+      // A stickman story without drawings must fail, not turn into generic slides.
+      if (isStickman(productionData.script)) throw error;
       // Fallback to placeholder
       return await this.createVideoElements(productionData);
     }
+  }
+
+  async generateStickmanContent(productionData) {
+    const size = this.stickmanSize();
+    const frames = await renderStickmanFrames({
+      script: productionData.script,
+      aiTextService: new AITextService(this.credentials?.credentials || this.credentials || {}),
+      outputDir: path.join(this.dataRoot || path.join(__dirname, '..', 'data'), 'assets'),
+      prefix: `stickman_${productionData.id}`,
+      size,
+      logger: this.logger
+    });
+    // One key drawing per script part, matching the scenes used for review and repair.
+    const visualAssets = frames.filter((frame, index) => frame.group !== frames[index - 1]?.group).map(frame => frame.path);
+    productionData.assets.video = {
+      visualAssets, stickmanFrames: frames, size, duration: productionData.estimatedDuration,
+      format: 'mp4', resolution: `${size.width}x${size.height}`, fps: 30, generatedWith: 'local-stickman'
+    };
+    productionData.timeline.videoGenerated = new Date().toISOString();
+    return visualAssets;
   }
 
   async createVideoElements(productionData) {
@@ -527,6 +567,19 @@ class ProductionManagementAgent {
       }
     };
     
+    if (isStickman(script)) {
+      // Caption the exact narration, timed like the drawings.
+      const beats = narrationBeats(script);
+      const audioPath = productionData.assets.audio?.path;
+      const total = await this.aiVideoGenerator.getMediaDuration(audioPath)
+        .catch(() => this.aiVideoGenerator.calculateScriptDuration(script));
+      frameDurations(beats, total).forEach((duration, index) => {
+        processText(beats[index].text, currentTime, duration);
+        currentTime += duration;
+      });
+      return srt;
+    }
+
     // Hook
     if (script.hook && script.hook.text) {
       processText(script.hook.text, currentTime, 5);
@@ -600,7 +653,9 @@ class ProductionManagementAgent {
           productionId: productionData.id,
           estimatedDuration: productionData.estimatedDuration,
           captionStyle: productionData.captionStyle,
-          motionEffect: productionData.motionEffect
+          motionEffect: productionData.motionEffect,
+          stickmanFrames: productionData.assets.video.stickmanFrames,
+          size: productionData.assets.video.size
         }
       );
 
@@ -617,7 +672,7 @@ class ProductionManagementAgent {
         fileSize: stats.size,
         duration: productionData.estimatedDuration,
         generatedWith: 'AI',
-        resolution: '1920x1080',
+        resolution: productionData.assets.video.resolution || '1920x1080',
         format: 'mp4',
         provider: this.aiVideoGenerator.lastVideoResult || { actualProvider: 'slideshow', model: 'local-ffmpeg' }
       };

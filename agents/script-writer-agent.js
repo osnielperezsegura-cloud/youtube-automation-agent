@@ -184,7 +184,9 @@ Avoid fabricated statistics, unsupported claims, and fake urgency. List every ex
           totalDuration: this.calculateSectionsDuration(sections)
         },
         conclusion: template.guidance ? null : await this.generateConclusion(strategy),
-        callToAction: this.normalizeAICTA(parsed.cta, strategy),
+        callToAction: template.guidance
+          ? { type: 'call_to_action', subscribe: String(parsed.cta?.subscribe || parsed.cta?.text || (typeof parsed.cta === 'string' ? parsed.cta : '')), like: '', comment: '', nextVideo: '', duration: '5 seconds' }
+          : this.normalizeAICTA(parsed.cta, strategy),
         duration: this.estimateDuration({ sections }),
         tone: template.tone,
         pacing: template.pacing,

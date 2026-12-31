@@ -61,6 +61,9 @@ function scriptScenes(script = {}) {
       prompt: `${scriptText}. Clean closing visual with open composition, no captions or on-screen text.`
     });
   }
+  if (String(script.metadata?.strategy?.contentType || '').toLowerCase() === 'stickman') {
+    for (const scene of scenes) scene.prompt = `Simple 2D stick-figure drawing, black lines on an off-white background, one focal point, no text. ${scene.scriptText}`;
+  }
   return scenes.length ? scenes : [{ label: script.title || 'Video', scriptText: script.fullScript || '', prompt: script.title || 'Video scene' }];
 }
 
