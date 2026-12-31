@@ -19,6 +19,27 @@ Usar solo si el usuario pide Stickman. Si no dice la duracion o el formato (vert
 9. Climax: la regla inicial resuelve un peligro o decision.
 10. Cierre circular: vuelve un detalle del inicio con otro significado.
 
+## Preguntas abiertas (regla fija)
+Nunca cerrar una pregunta sin haber abierto antes otra. El espectador siempre espera al menos una respuesta.
+- Orden en cada paso: abrir la pregunta nueva y despues responder la anterior.
+- La primera se abre en el gancho. La pregunta central (que elegira el protagonista) sigue abierta hasta el climax.
+- Se abren con hechos e imagenes (una marca, un objeto perdido, una hora limite), no con frases como "quedate hasta el final".
+- Toda pregunta se responde con algo ya mostrado. Solo la ultima queda abierta: la contesta el espectador en comentarios.
+- Maximo tres abiertas a la vez, para no confundir.
+- En la tabla del guion, anadir dos columnas: "abre" y "cierra". Si una fila cierra sin que antes se haya abierto otra, se reescribe.
+
+Ejemplo de cadena:
+
+| Paso | Abre | Cierra |
+|---|---|---|
+| Gancho | De quien es el billete del charco? | - |
+| Regla y demostracion | En que lo gastara? | - |
+| Escalada | Que busca el anciano en el suelo? | - |
+| Relacion | Llegara al ultimo autobus? | Que buscaba: su pasaje |
+| Misterio | Se lo devolvera, a costa de las zapatillas? | De quien es: la misma estrella |
+| Climax | Que le queda a Tom? | En que lo gasta y si Julio llega |
+| Cierre | Tu que habrias hecho? (queda abierta) | Que le queda: la estrella y la sonrisa |
+
 ## Voz narrativa
 - Segunda persona y presente ("levantas el pie").
 - Frases cortas para golpes y sorpresas, largas para contexto.
@@ -37,6 +58,7 @@ Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacio
 ## Control de calidad
 - El gancho se entiende sin explicacion y la demostracion llega pronto.
 - Cada escena suma una consecuencia, pista o emocion.
+- Ninguna pregunta se cierra sin otra ya abierta; al final solo queda la del espectador.
 - El giro tiene pistas previas y el climax usa elementos ya mostrados.
 - El final recompensa la espera sin explicar de mas.
 
@@ -69,6 +91,6 @@ Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacio
 - Antes de entregar: hoja de revision por toma, y comprobar que ningun texto tapa una cara ni sale cortado.
 
 ## Flujo
-1. Guion en tabla (tiempo, quien, texto, en pantalla) y pedir aprobacion.
+1. Guion en tabla (tiempo, quien, texto, en pantalla, abre, cierra) y pedir aprobacion.
 2. Antes de gastar creditos en imagenes o voz, decir el costo y esperar el si.
 3. Revisar fotogramas y audio antes de entregar.

@@ -58,6 +58,7 @@ class ScriptWriterAgent {
 8. Countdown: a number, deadline or destination.
 9. Climax: the original rule solves a danger or decision.
 10. Circular ending: a detail from the start returns with a new meaning.
+Open loops: keep at least one question open in the viewer's mind at all times. Never answer an open question before opening the next one: plant the new question in the same section, before the answer. The first question opens in the hook. The main question (what the protagonist will choose) stays open until the climax. Every question gets an answer from something shown earlier; only the last one is left open, for the viewer to answer. Raise questions through facts and images, not by saying "stay until the end".
 Narrate in second person and present tense, mixing short and long sentences, with brief dialogue and drawable verbs.
 Every "content" line is spoken aloud exactly as written: no stage directions, visual notes, greetings or recaps.
 Write in the language of the topic.`
