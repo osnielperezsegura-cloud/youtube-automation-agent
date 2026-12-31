@@ -29,11 +29,17 @@ def datos():
     json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM,sub=SUB),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
     guion()
     print('duracion',round(END,1),'tomas',len(tomas),'golpes',len(golpes))
+def piezas(h):
+    # hist.BASE: historia de la que se reutilizan escenarios y ayudas (sin su tabla de encuadres AJ)
+    q=lambda x,f:h(f'historias/{x}/{f}') if os.path.exists(f'{AQUI}/historias/{x}/{f}') else ''
+    B=getattr(hist,'BASE',None); mio=q(HIST,'tomas.js')
+    if not B: return q(HIST,'arte.js')+mio
+    aj,resto=mio.split('\n',1); return aj+'\n'+q(B,'arte.js')+q(B,'tomas.js').split('\n',1)[1]+q(HIST,'arte.js')+resto
 def guion():
     tom=subprocess.run(['node',AQUI+'/../../../personajes/tom/pose.js','fuente'],capture_output=True,text=True,check=True).stdout
     h=lambda f:open(AQUI+'/'+f).read()
     # arte.js define g y T; tom.js oficial va despues y todo se ejecuta como un solo guion
-    a=h('arte.js'); k=a.index('\n',a.index('var g=')); open(D+'/film.js','w').write(f'window.ANCHO={hist.ANCHO};window.ALTO={hist.ALTO};\n'+a[:k+1]+tom+'\n'+a[k+1:]+h('motor.js')+''.join(h(f'historias/{HIST}/{f}') for f in ('arte.js','tomas.js') if os.path.exists(f'{AQUI}/historias/{HIST}/{f}')))
+    a=h('arte.js'); k=a.index('\n',a.index('var g=')); open(D+'/film.js','w').write(f'window.ANCHO={hist.ANCHO};window.ALTO={hist.ALTO};\n'+a[:k+1]+tom+'\n'+a[k+1:]+h('motor.js')+piezas(h))
     open(D+'/index.html','w').write('<meta charset=utf-8><body style="margin:0"><canvas id=c width='+str(hist.ANCHO)+' height='+str(hist.ALTO)+'></canvas><script src=film.js></script>')
 def sonido(v):
     fx=np.zeros(M+3*SR); mu=np.zeros(M+3*SR); sintes.R=np.random.default_rng(4)
