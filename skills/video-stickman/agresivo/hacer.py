@@ -27,12 +27,14 @@ def datos():
                 j=int(q/F*SR); rms=np.sqrt(np.mean(v[max(0,j-600):j+900]**2)+1e-12); op=float(np.clip((rms/ref-.05)*2.2,0,1)); x=L[min(len(L)-1,int(max(0,q/F-a)/max(z-a,.01)*len(L)))]; mouth[q]=[x,0 if x=='M' else round(max(.18 if op>.02 else 0,op),2)]
     words=[[w,a,z,i] for i,p in enumerate(P) for a,z,w in p['pal']]
     json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM,sub=SUB),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
+    guion()
+    print('duracion',round(END,1),'tomas',len(tomas),'golpes',len(golpes))
+def guion():
     tom=subprocess.run(['node',AQUI+'/../../../personajes/tom/pose.js','fuente'],capture_output=True,text=True,check=True).stdout
     h=lambda f:open(AQUI+'/'+f).read()
     # arte.js define g y T; tom.js oficial va despues y todo se ejecuta como un solo guion
     a=h('arte.js'); k=a.index('\n',a.index('var g=')); open(D+'/film.js','w').write(f'window.ANCHO={hist.ANCHO};window.ALTO={hist.ALTO};\n'+a[:k+1]+tom+'\n'+a[k+1:]+h('motor.js')+''.join(h(f'historias/{HIST}/{f}') for f in ('arte.js','tomas.js') if os.path.exists(f'{AQUI}/historias/{HIST}/{f}')))
     open(D+'/index.html','w').write('<meta charset=utf-8><body style="margin:0"><canvas id=c width='+str(hist.ANCHO)+' height='+str(hist.ALTO)+'></canvas><script src=film.js></script>')
-    print('duracion',round(END,1),'tomas',len(tomas),'golpes',len(golpes))
 def sonido(v):
     fx=np.zeros(M+3*SR); mu=np.zeros(M+3*SR); sintes.R=np.random.default_rng(4)
     X={s['id']:s['t'] for s in tomas}
@@ -56,6 +58,7 @@ def tramo(a):
 if __name__=='__main__':
     o=sys.argv[3]
     if o=='datos': datos()
+    elif o=='guion': guion()
     elif o=='test':
         from playwright.sync_api import sync_playwright
         import time
