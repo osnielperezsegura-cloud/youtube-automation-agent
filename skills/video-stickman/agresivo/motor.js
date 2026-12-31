@@ -55,4 +55,9 @@ window.draw=t=>{const{tomas,END,golpes}=P0;T=t+1;let i=0;for(let k=1;k<tomas.len
   if(h<.42&&!s.calma){const col=['255,255,255','255,216,20','255,70,80','60,220,255'][hn%4];if(h<.15){const k=1-h/.15,v=copia();g.save();g.globalCompositeOperation='screen';g.globalAlpha=.28*k;g.drawImage(v,30*k,0);g.drawImage(v,-30*k,0);g.restore();for(let n=0;n<7;n++){const y=rnd(n+hn*7+Math.floor(t*30))*(H-60);g.drawImage(v,0,y,W,20+50*rnd(n+3),(rnd(n+hn+Math.floor(t*30))-.5)*170*k,y,W,20+50*rnd(n+3))}}speed(t,col,CX,HOR?CY:860,1-h/.42);trozos(CX,HOR?CY:820,h,16)}
   if(i)(TR[s.tr]||TR.corte)(u,t,i%2?1:-1);if(i&&u<.1&&s.tr!=='corte'&&s.tr!=='iris'){g.fillStyle=`rgba(255,255,255,${.5*(1-u/.1)})`;g.fillRect(0,0,W,H)}
   g.save();g.globalAlpha=.35+.5*beat;g.strokeStyle='#ffd814';g.lineWidth=12;for(const[x,y,a,b]of[[30,30,1,1],[W-30,30,-1,1],[30,H-30,1,-1],[W-30,H-30,-1,-1]]){g.beginPath();const L=90+40*beat;g.moveTo(x+a*L,y);g.lineTo(x,y);g.lineTo(x,y+b*L);g.stroke()}g.restore();
-  if(window.HUD)HUD(t,s.id);subtitulos(t);if(t>END-.3){g.fillStyle=`rgba(0,0,0,${cl((t-END+.3)/.3)})`;g.fillRect(0,0,W,H)}};
+  if(window.HUD)HUD(t,s.id);if(P0.sub)cartelSub(t-P0.sub.t,P0.sub);subtitulos(t);if(t>END-.3){g.fillStyle=`rgba(0,0,0,${cl((t-END+.3)/.3)})`;g.fillRect(0,0,W,H)}};
+// Cartel mudo de suscripcion: entra, un dedo lo pulsa, cambia a "hecho" y se va (3 s). P0.sub={t,x,y,txt,hecho}
+const cartelSub=(u,o)=>{if(u<0||u>3)return;const p=pop(u)*(1-sm((u-2.7)/.3)),h=u>1.15,q=cl((u-.55)/.55),b=u>1.02&&u<1.2?.93:1,A=h?['#8a90a8','#4c5268']:['#ff3b3b','#a80f1c'];if(p<=0)return;
+  en(o.x??(HOR?245:W/2),o.y??(HOR?955:1300),p*b*(HOR?.8:1),()=>{cel(box(-250,-66,500,132,66),A[0],A[1],{dx:16,dy:-14,lw:12,lite:'rgba(255,255,255,.6)'});di(h?o.hecho||'SUSCRITO':o.txt||'SUSCRÍBETE',0,4,o.tam||78,'#fff');
+    if(h)for(let i=0;i<10;i++){const a=i*.628,k=cl((u-1.15)/.5);g.globalAlpha=1-k;g.fillStyle=i%2?'#ffd814':'#fff';g.fill(circ(Math.cos(a)*(250+90*k),Math.sin(a)*(66+90*k),12*(1-k)))}g.globalAlpha=1;
+    if(q>0&&u<2)en(lp(400,236,out(q)),lp(190,84,out(q)),1.5*(1-sm((u-1.6)/.3)),()=>hand(0,0,'point',-1.9))},-.03)};

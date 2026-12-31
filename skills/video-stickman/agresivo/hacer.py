@@ -10,6 +10,7 @@ J=json.load(open(D+'/tiempos.json')); P=J['partes']; END=J['total']; n=int(END*F
 lim=lambda s:re.sub(r'[^a-záéíóúñü0-9]','',s.lower())
 def pal(p,w,k=1): return [q for q in P[p]['pal'] if lim(q[2])==w][k-1]
 def T(p,w,k=1): return pal(p,w,k)[0]
+SUB=dict(getattr(hist,'SUSCRIBE_OP',{}),t=T(*hist.SUSCRIBE)) if getattr(hist,'SUSCRIBE',None) else None  # SUSCRIBE=(parte,palabra,n): cartel mudo de 3 s
 tomas=[]
 for id,p,w,k,tr,ca in TOMAS:
     t=0 if not tomas else P[-1]['pal'][-1][1]+.45 if w=='FIN' else P[p]['ini']-.1 if w is None else T(p,w,k)-.1
@@ -25,7 +26,7 @@ def datos():
             for q in range(round(a*F),min(n,round(z*F)+1)):
                 j=int(q/F*SR); rms=np.sqrt(np.mean(v[max(0,j-600):j+900]**2)+1e-12); op=float(np.clip((rms/ref-.05)*2.2,0,1)); x=L[min(len(L)-1,int(max(0,q/F-a)/max(z-a,.01)*len(L)))]; mouth[q]=[x,0 if x=='M' else round(max(.18 if op>.02 else 0,op),2)]
     words=[[w,a,z,i] for i,p in enumerate(P) for a,z,w in p['pal']]
-    json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
+    json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM,sub=SUB),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
     tom=subprocess.run(['node',AQUI+'/../../../personajes/tom/pose.js','fuente'],capture_output=True,text=True,check=True).stdout
     h=lambda f:open(AQUI+'/'+f).read()
     # arte.js define g y T; tom.js oficial va despues y todo se ejecuta como un solo guion
@@ -37,6 +38,7 @@ def sonido(v):
     X={s['id']:s['t'] for s in tomas}
     if hasattr(hist,'voz'): v=hist.voz(v,T,pal)
     hist.sonido(dict(X=X,T=T,END=END,tomas=tomas,golpes=golpes,fx=fx,mu=mu,fin=lambda i:([s['t'] for s in tomas]+[END])[[s['id'] for s in tomas].index(i)+1]),{k:x for k,x in vars(sintes).items() if not k.startswith('__')})
+    if SUB: sintes.pon(fx,SUB['t'],sintes.pop(),.3); sintes.pon(fx,SUB['t']+1.12,sintes.pling(1319,1.),.16)
     v=v/np.abs(v).max(); e=np.convolve(np.abs(v),np.ones(SR//6)/(SR//6),'same'); duck=np.clip(e/.05,0,1); m=v*.95+fx[:M]*(1-.35*duck)*.62+mu[:M]*(1-.6*duck)*.42
     m*=np.minimum(1,(M-np.arange(M))/(.6*SR)); m=np.tanh(m*1.05); m*=.93/np.abs(m).max()
     with wave.open(D+'/bruto.wav','wb') as w: w.setparams((1,2,SR,0,'NONE','')); w.writeframes((m*32767).astype('<i2').tobytes())

@@ -36,6 +36,13 @@ El espectador no debe notar que el video se acaba.
 - Cada video se entiende solo; quien vio el anterior recibe ademas la respuesta.
 - La pregunta para comentarios va en la descripcion y el comentario fijado; el enlace al otro video, en la pantalla final o en el comentario cuando exista.
 
+## Cartel de suscripcion (regla fija)
+- Solo un cartel en pantalla. Nunca se dice en voz alta ni interrumpe la historia.
+- Dura 3 s y sale una vez por video, entre el 30 y el 60 % de la duracion, justo despues de una sorpresa o un momento divertido. Nunca al final (avisaria del cierre) ni en un momento emotivo.
+- Pequeno y en una esquina: no tapa caras, subtitulos ni titulos. En vertical, por encima de los botones de la app.
+- YouTube: "SUSCRIBETE". Instagram: "SIGUEME".
+- En el motor de Stickman: `SUSCRIBE=(parte,'palabra',n)` en `historia.py`; `SUSCRIBE_OP=dict(txt='SIGUEME',hecho='SIGUIENDO')` cambia el texto (tambien `x`, `y`, `tam`), con tildes. En otros estilos, imitar `cartelSub` de `motor.js`.
+
 ## Historias de Elena y Jesus
 Mismas reglas, con dialogo entre personajes en lugar de narracion en segunda persona.
 1. Gancho: una situacion extraordinaria y un dilema de Elena, visibles en los primeros segundos.

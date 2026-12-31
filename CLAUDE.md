@@ -22,4 +22,5 @@ Guiones con historia (Tom/Stickman y Elena y Jesus, desde el siguiente a «La ll
 - No avisar de que llega el final: sin moraleja, resumen, despedida, musica de cierre, confeti ni «escribelo abajo» en pantalla.
 - Primero se responde la pregunta del titulo; despues, en los ultimos segundos, un hecho nuevo abre un misterio y el video corta en el punto mas alto.
 - Ese misterio se resuelve en otro video. Anotarlo en `skills/misterios.md` con su respuesta ya decidida, para no prometer algo sin solucion.
+- La suscripcion va solo como cartel mudo en pantalla (3 s, a mitad del video tras una sorpresa, en una esquina); nunca hablada ni al final.
 - Cada video se entiende sin haber visto los otros. La pregunta al espectador va en la descripcion y el comentario fijado.
