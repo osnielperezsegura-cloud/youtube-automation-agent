@@ -36,3 +36,6 @@ Usarlos en los proximos videos, salvo que el usuario pida otros.
 
 Requisitos: ffmpeg, Python 3, Pillow, numpy.
 Antes de publicar: revisar que el plan de la herramienta de voces/imagenes permita ese uso.
+
+## Regla fija
+Motion graphics agresivos, subtitulos interactivos y graficos con luz y profundidad siempre que sea posible (detalle en `CLAUDE.md`). Referencia: `skills/video-stickman/agresivo/motor.js`.

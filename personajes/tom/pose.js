@@ -38,10 +38,11 @@ let src = fs.readFileSync(path.join(__dirname, 'tom.js'), 'utf8');
 src = cambia(src, "tube('M-42 -190 Q-55 -110 -64 -28',30);tube('M42 -190 Q56 -110 64 -28',30);", "for(const d of o.piernas||['M-42 -190 Q-55 -110 -64 -28','M42 -190 Q56 -110 64 -28'])tube(d,30);");
 src = cambia(src, 'for(const[x,s]of[[-66,-1],[66,1]]){g.save();g.translate(x,-14);', 'for(const[x,s,y=-14]of o.pies||[[-66,-1],[66,1]]){g.save();g.translate(x,y);');
 const shoe = src.match(/cel\(P\('M-30 -26 C0 -40.*?'#fff'\);(?=g\.restore)/)[0];
-const api = new Function('g', 'Path2D', `let T=0;${src}
+const fuente = `${src}
 const _bill=bill;bill=function(x,y,a,s=1){_bill(x,y,a,s);g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);g.translate(72,-24);
   const v=[...Array(6)].map((_,k)=>(k?'L':'M')+(17*Math.sin(k*4*Math.PI/5)).toFixed(2)+' '+(-17*Math.cos(k*4*Math.PI/5)).toFixed(2)).join(' ');stroke(v,4.5,'#fa8c0d');g.restore()};
-function pierna(l){tube('M-8 '+(-l)+' L0 -14',30);${shoe}}
+function pierna(l){tube('M-8 '+(-l)+' L0 -14',30);${shoe}}`;
+const api = new Function('g', 'Path2D', `let T=0;${fuente}
 return (fn,args,t)=>{T=t;({tom,head,hand,bill,pierna})[fn](...args)}`)(g, Path2D);
 function trazos(fn, args, T = 1) { ops = []; api(fn, args, T); return ops; }
 /** Mismo dibujo como fragmento SVG (origen en los pies). */
@@ -63,5 +64,6 @@ function svg(fn, args, T = 1) {
   }
   return out + '</g>'.repeat(abre);
 }
-module.exports = { trazos, svg };
-if (require.main === module) require('readline').createInterface({ input: process.stdin }).on('line', l => { const q = JSON.parse(l); process.stdout.write(JSON.stringify(trazos(q.fn, q.args, q.T)) + '\n'); });
+module.exports = { trazos, svg, fuente };
+if (require.main === module && process.argv[2] === 'fuente') process.stdout.write(fuente); // para usar en una pagina: requiere g y T globales
+else if (require.main === module) require('readline').createInterface({ input: process.stdin }).on('line', l => { const q = JSON.parse(l); process.stdout.write(JSON.stringify(trazos(q.fn, q.args, q.T)) + '\n'); });

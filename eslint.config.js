@@ -22,7 +22,7 @@ module.exports = [
       'data/stock-cache/**',
       'data/workspaces/**',
       // Browser canvas model; relies on page globals and must stay untouched.
-      'personajes/tom/tom.js'
+      'personajes/tom/tom.js', 'skills/video-stickman/agresivo/*.js'
     ]
   },
   js.configs.recommended,

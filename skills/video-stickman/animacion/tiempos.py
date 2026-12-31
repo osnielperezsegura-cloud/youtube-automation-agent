@@ -1,5 +1,7 @@
 # Acorta los silencios largos de la voz y calcula los tiempos de cada palabra.
-import json,subprocess,re,numpy as np
+# Opcional: python3 tiempos.py PAUSA PAUSA_LARGA ENTRE COLA (centesimas, centesimas, segundos, segundos)
+import sys,json,subprocess,re,numpy as np
+A=sys.argv[1:]; PA,PL,EN,CO=(int(A[0]),int(A[1]),float(A[2]),float(A[3])) if len(A)==4 else (46,62,.38,1.6)
 SR=48000
 d=json.load(open('voz.json')); out=[]; t0=0.25; pistas=[]
 for i,(txt,ws) in enumerate(zip(d['textos'],d['palabras'])):
@@ -7,7 +9,7 @@ for i,(txt,ws) in enumerate(zip(d['textos'],d['palabras'])):
     env=np.abs(a); hop=SR//100
     rms=np.array([env[k:k+hop].mean() for k in range(0,len(a),hop)]); voz=rms>0.006
     keep=np.ones(len(rms),bool); run=0
-    maxs=62 if i in(6,8,9) else 46
+    maxs=PL if i in(6,8,9) else PA
     k=0
     while k<len(voz):
         if voz[k]: k+=1; continue
@@ -27,8 +29,8 @@ for i,(txt,ws) in enumerate(zip(d['textos'],d['palabras'])):
             f=lambda x:pos[min(len(pos)-1,int(x*100))]
             pal.append([round(t0+f(s),3),round(t0+f(s+du),3),toks[q]]); q+=1
     assert q==len(toks),(i,q,len(toks))
-    dur=len(b)/SR; out.append({'ini':t0,'fin':t0+dur,'pal':pal}); pistas.append((t0,b)); t0+=dur+0.38
-total=t0+1.6
+    dur=len(b)/SR; out.append({'ini':t0,'fin':t0+dur,'pal':pal}); pistas.append((t0,b)); t0+=dur+EN
+total=t0+CO
 mix=np.zeros(int(total*SR),np.float32)
 for s,b in pistas: p=int(s*SR); mix[p:p+len(b)]+=b
 mix.tofile('voz.f32'); json.dump({'total':total,'partes':out},open('tiempos.json','w'),ensure_ascii=False)
