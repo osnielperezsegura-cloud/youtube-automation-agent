@@ -1,7 +1,7 @@
 """Muñecos y objetos Stickman dibujados por codigo (pycairo).
 Blanco y negro, trazo grueso, color solo en lo importante."""
-import math, cairo
-INK=(.07,.07,.08); W=(1,1,1); G1=(.93,.93,.94); G2=(.82,.82,.84); G3=(.6,.6,.63); G4=(.36,.36,.39)
+import math, cairo, oficial
+INK=(.165,.078,.031); W=(1,1,1); G1=(.935,.925,.955); G2=(.82,.8,.86); G3=(.6,.58,.66); G4=(.3,.3,.36); PIEL=(1,.992,.973); SOMBRA=(.788,.761,.847)
 ROJO=(.88,.1,.12); AMA=(1,.82,.12); AZUL=(.24,.6,.95); VERDE=(.72,.86,.62); MAD=(.93,.74,.48); CAFE=(.6,.45,.33); ESTR=(.98,.55,.05)
 FUENTE='Comic Neue'
 def lerp(a,b,k): return a+(b-a)*k
@@ -96,15 +96,18 @@ def estrella(c,x,y,r,prog=1,w=None,col=ESTR,rot=0):
             f=n-k; p.append((lerp(v[k][0],v[k+1][0],f),lerp(v[k][1],v[k+1][1],f))); break
     linea(c,p,w or max(3,r*.2),col)
 def billete(c,x,y,w,rot=0,estr=True,brillo=0):
-    k=w/400
-    with Caja(c,x,y,k,rot):
-        rect(c,-200,-88,400,176,8,VERDE,9); rect(c,-180,-70,360,140,4,None,4,(.3,.5,.28))
-        elip(c,0,0,52,60,(.88,.94,.8),5,(.3,.5,.28)); elip(c,0,-12,20,24,(.5,.66,.45),0); elip(c,0,42,36,20,(.5,.66,.45),0)
-        texto(c,'20',-138,-24,48,(.15,.35,.15)); texto(c,'20',138,58,48,(.15,.35,.15)); texto(c,'20',-138,58,30,(.3,.5,.28))
-        if brillo: elip(c,140,-36,46+6*math.sin(brillo*8),46+6*math.sin(brillo*8),(1,.96,.7),0)
-        if estr: estrella(c,140,-34,27,1,7)
-def figura(c,x,y,s=1,flip=1,quien='tom',mira=(0,0),ceja=0,boca='seria',ojo=1,mi=None,md=None,pi=None,pd=None,cad=-205,inc=0,cab=0,mojado=False,encima=None):
+    """Billete del modelo oficial (tom.js) con la estrella de la historia."""
+    with Caja(c,x,y,w/210,rot):
+        oficial.oficial(c,'bill',0,0,0)
+        if brillo:
+            r=27+3*math.sin(brillo*8); elip(c,72,-24,r,r,(1,.96,.7),0); estrella(c,72,-24,17,1,4.5)
+def bola(c,x,y,rx,ry,fill,sombra,w=9):
+    """Volumen suave igual al de Tom: sombra abajo a la izquierda."""
+    c.save(); elip(c,x,y,rx,ry,None,0); c.new_path(); c.save(); c.translate(x,y); c.scale(rx,ry); c.arc(0,0,1,0,7); c.restore(); c.clip()
+    elip(c,x,y,rx,ry,sombra,0); elip(c,x+rx*.2,y-ry*.16,rx,ry,fill,0); c.restore(); elip(c,x,y,rx,ry,None,w)
+def figura(c,x,y,s=1,flip=1,quien='tom',mira=(0,0),ceja=0,boca='seria',ojo=1,mi=None,md=None,pi=None,pd=None,cad=-205,inc=0,cab=0,mojado=False,encima=None,**extra):
     """mi/md: manos; pi/pd: pies; cad: altura de cadera (pies en 0). encima(c): objeto bajo la mano cercana."""
+    if quien=='tom': return oficial.tom(c,x,y,s,mira,boca,mi,md,pi,pd,cad,inc,cab,**extra)
     tom=quien!='julio'; ropa=W if tom else CAFE
     with Caja(c,x,y,s,0,flip):
         H=(0,cad); N=(inc,cad-168); mi=mi or (-88+inc*.6,cad+8); md=md or (88+inc*.6,cad+8); pi=pi or (-42,0); pd=pd or (42,0)
@@ -132,7 +135,7 @@ def figura(c,x,y,s=1,flip=1,quien='tom',mira=(0,0),ceja=0,boca='seria',ojo=1,mi=
         if encima: encima(c)
         brazo(50,md,-1)
         with Caja(c,N[0]+inc*.25,N[1]-108,1,cab):
-            elip(c,0,0,115,112,W,9); cara(c,mira,ceja,boca,ojo)
+            bola(c,0,0,115,112,PIEL,SOMBRA); cara(c,mira,ceja,boca,ojo)
             if quien=='otro': pass
             elif tom:
                 P=[(px*115,py*112) for px,py in PELO]; poli(c,P,W,9)
@@ -234,12 +237,8 @@ def reloj(c,x,y,r,h,m):
 def lluvia(c,t,k=1):
     for i in range(int(70*k)):
         x=(i*197.3)%1180-40; y=((i*331.7)+t*1900*(.8+.4*((i*13)%10)/10))%2000-60; linea(c,[(x,y),(x-10,y+46)],5,(.55,.78,.97))
-def mano(c,x,y,s=1,abre=0,flip=1):
-    """Mano grande: abre 0 puño, 1 palma abierta hacia arriba."""
-    with Caja(c,x,y,s,0,flip):
-        tubo(c,[(-520,190),(-120,60)],110,W,10)
-        elip(c,0,20,130,lerp(105,62,abre),W,10)
-        for k in range(4):
-            a=lerp(0,1,abre); bx=lerp(70,95,a)+k*lerp(-34,0,a); by=lerp(-40,-10,a)+k*lerp(6,14,a)
-            tubo(c,[(bx-50*(1-a),by+20),(lerp(bx+10,bx+130-k*8,a),lerp(by+62,by+4+k*10,a))],38,W,8)
-        tubo(c,[(-60,-20),(lerp(20,-20,abre),lerp(-20,-120,abre))],44,W,9)
+def mano(c,x,y,s=1,abre=0,manga=(.169,.173,.22)):
+    """Primer plano de la mano oficial: abre 0 puno, 1 abierta."""
+    with Caja(c,x,y,s):
+        tubo(c,[(-560,200),(0,0)],112,PIEL,16); tubo(c,[(-560,200),(-190,68)],150,manga,16)
+        c.scale(4.06,4.06); oficial.oficial(c,'hand',0,0,'open' if abre>.35 else 'fist',-.12)

@@ -20,7 +20,9 @@ module.exports = [
       'data/exports/**',
       'data/localizations/**',
       'data/stock-cache/**',
-      'data/workspaces/**'
+      'data/workspaces/**',
+      // Browser canvas model; relies on page globals and must stay untouched.
+      'personajes/tom/tom.js'
     ]
   },
   js.configs.recommended,

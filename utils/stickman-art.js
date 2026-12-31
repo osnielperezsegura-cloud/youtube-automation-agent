@@ -3,6 +3,7 @@
 const fs = require('fs').promises;
 const path = require('path');
 const sharp = require('sharp');
+const tomModel = require('../personajes/tom/pose');
 
 const POSES = {
   // [elbow, hand] per arm and [knee, foot] per leg, relative to neck (arms) and hip (legs).
@@ -56,7 +57,39 @@ const PROP_ART = {
   mountain: () => shape('M-190 0 L-40 -200 L40 -100 L90 -160 L190 0 Z', '#cbd5d9')
 };
 
+// The hero is Tom. His design comes only from personajes/tom/tom.js (see FICHA.md); here we choose pose and expression.
+const TOM_MOOD = { happy: 'smile', sad: 'sad', surprised: 'wow', scared: 'sad', neutral: 'doubt' };
+const TOM_POSE = {
+  stand: {},
+  walk: { R: [135, -250, 'fist'], L: [-135, -230, 'fist'], legs: [[-75, 0], [60, 0]] },
+  run: { R: [150, -330, 'fist'], L: [-150, -270, 'fist'], legs: [[-115, -45], [95, 0]] },
+  jump: { R: [185, -440, 'open'], L: [-185, -440, 'open'], legs: [[-60, -10], [70, -25]], lift: 60 },
+  sit: { legs: [[70, 0], [115, 0]], drop: 76 },
+  point: { R: [225, -390, 'point'] },
+  reach: { R: [205, -330, 'open'] },
+  carry: { R: [70, -290, 'fist'], L: [-70, -290, 'fist'] },
+  cheer: { R: [200, -450, 'open'], L: [-200, -450, 'open'] },
+  sad: { nod: 14 }
+};
+
+function tom({ x, y, scale, pose, mood, facing }) {
+  const { R, L = [-118, -205, 'fist'], legs, drop = 0, lift = 0, nod = 0 } = TOM_POSE[pose] || {};
+  const options = { mood: TOM_MOOD[mood] || 'smile', bill: false, L, nod, lx: facing === 'left' ? -0.7 : 0.7 };
+  if (R) options.R = R;
+  if (legs) {
+    options.pies = legs.map(([fx, fy]) => [fx, 1, fy - drop - 14]);
+    options.piernas = legs.map(([fx, fy], index) => {
+      const hip = index ? 30 : -30;
+      const bend = drop ? `${fx} -222` : `${(hip + fx) / 2 + 20} ${-112 + fy * 0.6}`;
+      return `M${hip} -190 Q${bend} ${fx - 2} ${fy - drop - 28}`;
+    });
+  }
+  const size = scale * 0.38;
+  return `<g transform="translate(${x} ${y - (lift - drop) * size}) scale(${size})">${tomModel.svg('tom', [options])}</g>`;
+}
+
 function person({ x, y, scale, pose, mood, who, facing }) {
+  if (who === 'hero') return tom({ x, y, scale, pose, mood, facing });
   const art = POSES[pose] || POSES.stand;
   const neck = pose === 'sad' ? [12, -88] : [0, -90];
   const hip = [0, 0];
@@ -179,7 +212,7 @@ const LOOKS = {
   color: `Bright 2D cartoon illustration, thick black outlines, soft cel shading, saturated colors, detailed but softly blurred background. ${CHARACTERS}`,
   ink: `Black and white 2D cartoon illustration, bold black ink outlines, flat white fills, simple light-gray background. Only the one to three objects that matter most to the story are in full color; everything else stays black, white and gray. ${CHARACTERS}`
 };
-const HERO = 'The protagonist has spiky white hair, a white hoodie and a black backpack.';
+const HERO = 'The protagonist is TOM, 20, a 2D stick figure with volume (2.5D): big round white head, messy spiky white hair always with the same silhouette, large eyes with black pupils and two highlights, thick black eyebrows, no nose, no ears, no beard, thin white limbs with simple hands, dark gray hoodie (#4a4b5a) with a V neck and white drawstrings over a white shirt, dark shorts (#3d4257), plain dark gray sneakers with white soles, black backpack. Thick dark outlines (#2a1408), soft shading. Never change his face, hair, colors, proportions or clothes.';
 
 function imagePrompt(beat, scene, hasReference) {
   const look = LOOKS[String(process.env.STICKMAN_LOOK || 'color').toLowerCase()] || LOOKS.color;

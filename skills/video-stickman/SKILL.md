@@ -43,8 +43,10 @@ Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacio
 ## Produccion
 - Dibujos y video por codigo (`utils/stickman-art.js`), sin creditos. IA de imagenes solo si el usuario la pide (`STICKMAN_ART=ai`).
 - Lo prioritario es el guion y la narracion: no cambiar su estructura ni su gramatica al producir.
+- Tom es fijo en todas las generaciones: `personajes/tom/FICHA.md` (diseno, paleta, expresiones, gestos, bocas, siempre/nunca). Se dibuja solo ejecutando `personajes/tom/tom.js`; `personajes/tom/pose.js` lo lleva a Cairo y SVG. El motor (`utils/stickman-art.js`) ya usa ese modelo para el protagonista.
 - Video animado cuadro a cuadro: `animacion/` (ejemplo completo: Tom y los 20 dolares, vertical 1080x1920).
   - `stick.py`: munecos y objetos reutilizables (Tom, anciano, zapatos, billete, charco, carteles, tienda con persiana, autobus, reloj, lluvia, nubes).
+  - `oficial.py`: Tom oficial en pycairo (requiere node). `figura(..., 'tom', ...)` ya lo usa; nunca dibujarlo de otra forma.
   - `film_tom.py`: escenas `b0`-`b9`, una por paso de la formula. Para otra historia, copiarlo y cambiar solo las escenas; cada accion se engancha a la palabra narrada con `T(paso, palabra)`.
   - Requisitos: `pip install edge-tts pycairo numpy`, ffmpeg y la fuente Comic Neue Bold.
   - Orden, en una carpeta de trabajo fuera del repo (A = ruta de `animacion/`): `python3 $A/voz.py`, `python3 $A/tiempos.py`, `python3 $A/sonido.py .`, `python3 $A/film_tom.py . t 1 5 10` (hoja de revision) y `python3 $A/film_tom.py . full`.

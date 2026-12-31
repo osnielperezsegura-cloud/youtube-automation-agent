@@ -3,6 +3,7 @@ CARPETA contiene tiempos.json y audio.wav (ver voz.py, tiempos.py, sonido.py).""
 import sys,json,math,re,subprocess,cairo
 from multiprocessing import Pool
 from stick import *
+import oficial
 AN,AL,FPS=1080,1920,30; D=sys.argv[1]; J=json.load(open(D+'/tiempos.json')); P=J['partes']; TOT=J['total']; S=1330
 lim=lambda s:re.sub(r'\W','',s.lower())
 def T(b,w,n=1,fin=False):
@@ -24,14 +25,18 @@ def zoom(c,k,x=540,y=960): c.translate(x,y); c.scale(k,k); c.translate(-x,-y)
 def dedo(c,txt,x,y,tam,k,rot=0,col=INK,b=22):
     if k>0:
         with Caja(c,x,y,k,rot): texto(c,txt,0,0,tam,col,b)
-def lluvia_o(c,t): pass
+def habla(b,t):
+    """Boca oficial (M A E O U) segun la palabra que suena."""
+    for a,z,w in P[b]['pal']:
+        if a<=t<z:
+            L=[q for q in lim(w)]; q=L[min(len(L)-1,int((t-a)/(z-a)*len(L)))]; q=dict(zip('áéíóú','aeiou')).get(q,q)
+            return {'a':('A',.85),'e':('E',.8),'i':('E',.6),'o':('O',.85),'u':('U',.8),'y':('E',.5)}.get(q,('M',.4))
 def pie_charco(c,t,ini,yo=0,gota=True):
     """Primer plano: pierna que pisa el charco y zapato roto que se llena."""
     ciudad(c,0,900); rect(c,-20,900,1120,1100,0,(.955,.955,.96),8)
     golpe=ini+.42; q=t-golpe
     charco(c,560,1390,430,t,(golpe,golpe+.35,golpe+1.6,golpe+2.6)); y=lerp(900,1390,ease((t-ini)/.42)) if q<0 else 1390+10*math.exp(-q*5)*math.sin(q*22)
-    x=lerp(300,540,ease((t-ini)/.42)); tubo(c,[(x-120,y-1500),(x-46,y-330)],150,W,11)
-    zapato(c,x,y,2.15,G2,agujero=True); salpica(c,x+60,1370,q/.8,13,1.15)
+    x=lerp(300,540,ease((t-ini)/.42)); oficial.pierna(c,x,y,2.15,1500,True); salpica(c,x+60,1370,q/.8,13,1.15)
     return golpe,x,y
 def b0(c,t):
     a=T(0,'el'); b=T(0,'y')
@@ -51,10 +56,9 @@ def b0(c,t):
         billete(c,540+14*math.sin(q*2),1000+16*math.sin(q*2.6),620*max(.01,pop(t,b+.15,.4)),-.12+.05*math.sin(q*1.9))
 def b1(c,t):
     q=t-CORTE[1]; zoom(c,1+.012*q,540,1000); ciudad(c,60,S); k=T(1,'alcanza')
-    alza=rampa(t,CORTE[1]+.1,CORTE[1]+.7); duda=t>k; h=(lerp(80,195,alza),lerp(-200,-335,alza)+6*math.sin(q*3))
-    figura(c,560,S,1.5,1,'tom',(.75,.3) if not duda else (-.3+.6*math.sin((t-k)*2.4),-.35),.0 if not duda else .55,'risa' if not duda else 'seria',par(t),mi=(-88,-190) if not duda else (-10,-262),md=h,encima=lambda c:billete(c,h[0]+50,h[1]-24,165,-.12))
-    cartel(c,215,1130,350,210,['Tom','20 años'],78,-.07,0,k=pop(t,T(1,'tom')-.05)); 
-    if t>T(1,'tom'): rect(c,196,1232,34,100,0,MAD,8)
+    alza=rampa(t,CORTE[1]+.1,CORTE[1]+.7); duda=t>k; h=(lerp(-125,-168,alza),lerp(-180,-240,alza)+4*math.sin(q*3))
+    figura(c,550,S,1.5,1,'tom',(-.6,.1) if not duda else (-.2+.7*math.sin((t-k)*2.4),-.2),0,'risa' if not duda else 'seria',mi=h,md=None if not duda else (52,-318),billete=True)
+    cartel(c,905,1385,310,180,['Tom','20 años'],68,-.05,0,k=pop(t,T(1,'tom')-.05)); 
     if duda:
         for n,(x,r) in enumerate(((190,-.2),(900,.2))): dedo(c,'?',x,640+12*math.sin(t*3+n),230,pop(t,k+.1+n*.18),r,INK,0)
     if t>T(1,'una'): dedo(c,'1 sola cosa',540,330,130,pop(t,T(1,'una')),-.04,ROJO)
@@ -65,7 +69,7 @@ def b2(c,t):
         figura(c,540,2010,2.6,1,'tom',(.5*k,lerp(.8,-.7,k)),-.3,'seria' if k<.7 else 'o',par(t),cab=lerp(.08,-.08,k))
     elif t<o-.1:
         q=t-a; zoom(c,1+.045*q,470,1000); ciudad(c,300,S+60); tienda(c,560,S+60,1.35)
-        figura(c,190,S+190,1.15,1,'tom',(.9,-.35),-.4,'risa',par(t),mi=(-30,-300),md=(80,-330))
+        figura(c,225,S+190,1.15,1,'tom',(.9,-.35),-.4,'risa',par(t),mi=(-30,-300),md=(80,-330))
     else:
         q=t-o; c.set_source_rgb(1,.99,.95); c.paint(); 
         for k in range(16):
@@ -79,20 +83,20 @@ def julio_busca(c,x,y,s,t,flip=1):
 def b3(c,t):
     p=T(3,'pero'); s=T(3,'su'); q=t-CORTE[3]
     if t<p:
-        cam=q*760; ciudad(c,cam,S); camina(c,470,S,1.35,t,2.6,105,quien='tom',mira=(.8,0),ceja=0,boca='risa',inc=34,ojo=1,md=(120,-330),mi=(-80,-260))
+        cam=q*760; ciudad(c,cam,S); camina(c,470,S,1.35,t,2.6,105,quien='tom',mira=(.8,0),ceja=0,boca='risa',inc=34,ojo=1,md=(128,-300+40*math.sin(t*16)),mi=(-128,-250-40*math.sin(t*16)))
         for k in range(4): y=620+k*150; x=(k*310-q*1700)%1300-150; linea(c,[(x,y),(x+170,y)],7,G3)
         tienda(c,1500-q*300,S,1.05)
     elif t<s-.05:
         z=t-p; zoom(c,1+.03*z,700,1200); ciudad(c,500,S); tienda(c,1050,S,.9)
-        fr=clamp(z/.35); figura(c,250+26*(1-math.exp(-z*6)),S,1.2,1,'tom',(.8,.35),-.3,'o',1.0,inc=-20*(1-ease(z/.6)),mi=(-100,-300+60*ease(z)),md=(96,-290+60*ease(z)))
+        fr=clamp(z/.35); figura(c,250+26*(1-math.exp(-z*6)),S,1.2,1,'tom',(.8,.35),-.3,'o',1.0,inc=-20*(1-ease(z/.6)),mi=(-128,-270+60*ease(z)),md=(128,-270+60*ease(z)),manos=('open','open'))
         julio_busca(c,700,S+70,1.2,t); cartel(c,915,S+30,235,180,['Por favor,','una ayuda'],43,.06,13)
     else:
         z=t-s; zoom(c,1+.05*z,650,1000); ciudad(c,900,1500); cartel(c,540,1010,840,600,['Por favor,','una ayuda'],160,-.03,50)
-        mano(c,170,1420,1.0,0); 
+        mano(c,170,1400,.8,0,CAFE)
 def b4(c,t):
     d=T(4,'das'); ch=T(4,'chof'); d2=T(4,'das',2); c2=T(4,'chof',2); h=T(4,'hasta'); q=t-CORTE[4]
     if t<d-.1:
-        ciudad(c,900,S+100); figura(c,540,S+120,1.35,1,'tom',(-.7,-.5),.2,'seria',par(t),mi=(-20,-262))
+        ciudad(c,900,S+100); figura(c,540,S+120,1.35,1,'tom',(-.7,-.5),.2,'seria',par(t),md=(52,-318))
         k=pop(t,CORTE[4]+.15,.35); nube(c,560,400,420,250,k,(420,640,470,740))
         if k>.9: figura(c,440,610,.47,1,'otro',(.6,.2),0,'sonrie',md=(125,-250)); figura(c,680,610,.47,-1,'julio',(.5,0),-.2,'sonrie',md=(125,-250)); texto(c,'Alguien más...',560,275,64)
     elif t<h-.08:
@@ -101,21 +105,27 @@ def b4(c,t):
             salpica(c,640,1370,(t-g)/.7,11,1.0)
         def sub(g): return -150*math.sin(clamp((t-g+.45)/.45)*math.pi)
         for x0,izq in((330,True),(650,False)):
-            y=1400+(sub(ch)+sub(c2))*(0 if izq else 1); tubo(c,[(x0-90,y-1700),(x0-30,y-240)],110,W,10); zapato(c,x0,y,1.6,G2,agujero=not izq)
+            y=1400+(sub(ch)+sub(c2))*(0 if izq else 1); oficial.pierna(c,x0,y,1.45,1700,not izq)
             if not izq: elip(c,x0+60,1420,190*clamp((t-ch)*4),24*clamp((t-ch)*4),AZUL,6)
         for g,x,r in((ch,360,-.12),(c2,720,.1)):
             if g<=t<g+1.25: dedo(c,'¡CHOF!',x,620,230,pop(t,g,.22),r,AZUL,30)
     else:
         z=t-h; zoom(c,1+.07*z,560,1200); c.set_source_rgb(.955,.955,.96); c.paint(); linea(c,[(0,1450),(1080,1450)],8)
-        zapato(c,520,1450,3.6,G2,agujero=True,juez=1 if (z%1.6)>.12 else .15); 
+        ox,oy,k=oficial.pierna(c,440,1450,3.3,1800,True); juez(c,ox,oy,k,1 if (z%1.6)>.12 else .12)
         dedo(c,'...',760,620,260,pop(t,T(4,'juzgando')),0,INK,0)
+def juez(c,ox,oy,k,ab):
+    with Caja(c,ox,oy,k):
+        for x,y,s in((18,-24,-1),(43,-20,1)):
+            elip(c,x,y,11,13*ab,W,2.2); elip(c,x-4,y-3*ab,4.6,6*ab,(.08,.04,.015),0); elip(c,x-5.5,y-6*ab,1.6,2.2*ab,W,0)
+            linea(c,[(x-12,y-14-s*4),(x+12,y-14+s*4)][::1] if s<0 else [(x-12,y-11),(x+12,y-19)],4)
+        curva(c,(24,2),(28,-4),(36,-4),(40,2),2.4)
 def sentado(c,x,y,s,flip,quien,t,**k): figura(c,x,y,s,flip,quien,cad=-96,pi=(66,0),pd=(120,0),**k)
 def banca(c,y): rect(c,-40,y-96*1.3,1160,170,0,G1,8); rect(c,-40,y+40,1160,900,0,(.955,.955,.96),8)
 def b5(c,t):
     j=T(5,'julio'); h=T(5,'hoy'); u=T(5,'y'); te=T(5,'tenía'); q=t-CORTE[5]
     if t<te-.1:
         zoom(c,1+.008*q); ciudad(c,1200,S-60); banca(c,S); ll=ease(q/.6)
-        sentado(c,lerp(100,250,ll),S-20*math.sin(ll*math.pi),1.3,1,'tom',t,mira=(.8,.1),ceja=-.4,boca='seria',ojo=par(t),mi=(40,-120),md=(90,-130))
+        sentado(c,lerp(100,250,ll),S-20*math.sin(ll*math.pi),1.3,1,'tom',t,mira=(.8,.1),ceja=-.4,boca='seria' if t<h else 'sonrie' if t<u else 'triste',ojo=par(t),mi=(-70,-120),md=(105,-125))
         sentado(c,800,S,1.3,-1,'julio',t,mira=(.5,.15) if t>j else (0,.8),ceja=-.6,boca='triste' if t<h else 'sonrie' if t<u else 'triste',ojo=par(t,1.3),mi=(40,-120),md=(90,-130))
         if t>j-.1 and t<h: dedo(c,'Julio',800,650,120,pop(t,j),-.05)
         if t>h:
@@ -148,8 +158,7 @@ def b6(c,t):
     e=T(6,'en'); m=T(6,'miras',2); l=T(6,'la')
     c.set_source_rgb(.965,.965,.97); c.paint()
     if t<m-.05:
-        q=t-CORTE[6]; k=rampa(t,e,e+1.0); zoom(c,1+1.0*k,lerp(540,900,k),lerp(960,790,k)); mano(c,240,1190,1.15,0); billete(c,560,960,800,-.04,brillo=t if t>e+.7 else 0); 
-        with Caja(c,240,1190,1.15): tubo(c,[(-60,-20),(110,-70)],46,W,9)
+        q=t-CORTE[6]; k=rampa(t,e,e+1.0); zoom(c,1+1.0*k,lerp(540,900,k),lerp(960,790,k)); billete(c,560,960,740,-.04,brillo=t if t>e+.7 else 0); mano(c,240,1210,.9,0)
     elif t<l-.05:
         z=t-m; zoom(c,1+.35*rampa(t,m+.2,l),800,800); cartel(c,540,960,860,620,['Por favor,','una ayuda'],165,-.03,54)
     else:
@@ -166,14 +175,14 @@ def b7(c,t):
 def b8(c,t):
     z1=T(8,'miras'); j=T(8,'miras',2); ab=T(8,'y'); cr=T(8,'creo'); lp=T(8,'la',2); su=T(8,'julio',2)
     if t<z1-.05:
-        q=t-CORTE[8]; c.set_source_rgb(.965,.965,.97); c.paint(); sh=4*math.sin(t*45)*rampa(t,CORTE[8]+.3,CORTE[8]+.7); zoom(c,1+.1*q); billete(c,650+sh,930,560*(1-.12*rampa(t,CORTE[8]+.2,CORTE[8]+.6)),-.1); mano(c,420+sh,1060,1.3,0)
+        q=t-CORTE[8]; c.set_source_rgb(.965,.965,.97); c.paint(); sh=4*math.sin(t*45)*rampa(t,CORTE[8]+.3,CORTE[8]+.7); zoom(c,1+.1*q); billete(c,640+sh,930,600*(1-.1*rampa(t,CORTE[8]+.2,CORTE[8]+.6)),-.1); mano(c,430+sh,1080,1.15,0)
     elif t<j-.05: zoom(c,1+.09*(t-z1)); c.set_source_rgb(1,.97,.88); c.paint(); rect(c,250,1240,580,900,0,W,10); zapato(c,520,1240,2.5,ROJO,brillo=True); h=lambda:0; rect(c,-20,-20,1120,420+160*(t-z1),0,G2,10); [linea(c,[(0,40+k*70),(1080,40+k*70)],5,G3) for k in range(5)]
     elif t<ab-.05: zoom(c,1+.09*(t-j)); ciudad(c,1500,1750); figura(c,540,2010,2.5,1,'julio',(-.2,.1),-1,'triste',par(t,.6))
     elif t<cr-.08:
-        q=t-ab; c.set_source_rgb(.965,.965,.97); c.paint(); k=rampa(t,T(8,'abres'),T(8,'mano')+.2); zoom(c,1+.05*q); mano(c,420,1080,1.35,k); billete(c,560,lerp(1000,985,k),lerp(380,520,k),lerp(-.3,-.05,k))
+        q=t-ab; c.set_source_rgb(.965,.965,.97); c.paint(); k=rampa(t,T(8,'abres'),T(8,'mano')+.2); zoom(c,1+.05*q); f=lambda:billete(c,lerp(620,600,k),lerp(950,880,k),lerp(540,600,k),lerp(-.1,-.04,k)); k>.35 or f(); mano(c,430,1080,1.15,k); k>.35 and f()
     elif t<lp-.08:
         q=t-cr; zoom(c,1+.02*q,540,1050); ciudad(c,1200,S); g=rampa(t,cr+.9,cr+1.7); hx=112
-        figura(c,290,S,1.3,1,'tom',(.8,0),-.35,'o' if q<1.5 and int(t*8)%2 else 'sonrie',par(t),md=(hx+20,-300),encima=None)
+        figura(c,290,S,1.3,1,'tom',(.8,0),-.35,'sonrie',habla=habla(8,t),md=(hx+20,-300))
         figura(c,800,S,1.3,-1,'julio',(.7,.2),-.2 if q<.8 else -.7,'o' if g<.8 else 'sonrie',1.0 if g<.8 else par(t),md=(lerp(88,145,g),lerp(-200,-300,g)),mi=(-88,-200) if g<.8 else (10,-300))
         billete(c,540,935,210,-.05,True,t if g>.5 else 0); mano_f(c,290+1.3*(hx+20),S-1.3*300)
     elif t<su-.08: z=t-lp; ciudad(c,1500,S+80); k=rampa(t,lp+.1,T(8,'cierra')+.25); sac=9*math.exp(-max(0,t-T(8,'cierra')-.25)*9)*(t>T(8,'cierra')+.25); tienda(c,540+sac,S+80,1.45,persiana=lerp(.5,1,k)); cartel(c,540,900,400,170,['CERRADO'],88,.04,0,W,ROJO,pop(t,T(8,'cierra')+.3))
@@ -181,10 +190,11 @@ def b8(c,t):
         z=t-su; k=rampa(t,su+.1,su+1.22); ciudad(c,2100,S+40); autobus(c,420,S+80,1.12,t,1)
         if k<1: camina(c,lerp(1010,795,k),lerp(S+90,S+20,k),1.02*(1-.12*k),t,2.2,45,flip=-1,quien='julio',mira=(.3,0),ceja=-.2,boca='sonrie')
         else: pass
-def mano_f(c,x,y): elip(c,x,y,30,30,W,8)
+def mano_f(c,x,y):
+    with Caja(c,x,y,1.09): oficial.oficial(c,'hand',0,0,'fist',0)
 def b9(c,t):
     p=T(9,'pisas'); a=T(9,'el'); pe=T(9,'pero'); e=T(9,'estrella'); y=T(9,'y'); so=T(9,'sonríes'); q=t-CORTE[9]
-    if t<p-.1: ciudad(c,60,S); figura(c,540,S,1.5,1,'tom',(0,-.8),-.3,'seria',par(t),mojado=True,cab=-.06); lluvia(c,t,clamp(q*2))
+    if t<p-.1: ciudad(c,60,S); figura(c,540,S,1.5,1,'tom',(.2,-.8),-.3,'triste',par(t),cab=-.06); lluvia(c,t,clamp(q*2))
     elif t<pe-.08:
         zoom(c,1+.02*(t-p)+rampa(t,a,a+1.4)*.14,700,1300); g,x,yy=pie_charco(c,t,p-.05)
         if t>a:
@@ -202,10 +212,10 @@ def b9(c,t):
         c.restore(); rect(c,110,360,860,1010,70,None,16); lluvia(c,t,.6)
     else:
         z=t-y; k=rampa(t,so-.25,so+.15); ciudad(c,60,1750); zoom(c,1+.012*z,540,900)
-        figura(c,540,2030,2.45,1,'tom',(.35*(1-k),-.2),-.2,'sonrie' if k>.4 else 'seria',-1 if so+1.3<t<so+1.9 else par(t) if k<1 or t>so+.4 else 1,mojado=True); lluvia(c,t,.6*(1-.6*k)) 
+        figura(c,540,2090,2.45,1,'tom',(.5*(1-k),-.2),-.2,'sonrie' if k>.4 else 'triste',cierra=so+1.3<t<so+1.7); lluvia(c,t,.6*(1-.6*k)) 
         f=pop(t,so+.55,.35)
         if f>0:
-            with Caja(c,540,330,f,-.03): rect(c,-450,-150,900,270,40,W,12); texto(c,'¿Tú qué',0,-30,112); texto(c,'habrías hecho?',0,85,112,ROJO)
+            with Caja(c,540,300,f,-.03): rect(c,-450,-150,900,270,40,W,12); texto(c,'¿Tú qué',0,-30,112); texto(c,'habrías hecho?',0,85,112,ROJO)
 ESC=[b0,b1,b2,b3,b4,b5,b6,b7,b8,b9]
 def grupos():
     G=[]
@@ -233,7 +243,7 @@ def subt(c,t):
             return
 def cuadro(t):
     s=cairo.ImageSurface(cairo.FORMAT_RGB24,AN,AL); c=cairo.Context(s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
-    i=max(k for k in range(10) if t>=CORTE[k]-1e-6); c.save(); ESC[i](c,t); c.restore(); subt(c,t); return s
+    oficial.reloj_t[0]=t+1; i=max(k for k in range(10) if t>=CORTE[k]-1e-6); c.save(); ESC[i](c,t); c.restore(); subt(c,t); return s
 def tramo(a):
     n,ini,fin=a; f=f'{D}/tramo{n:02d}.mp4'
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr0','-s',f'{AN}x{AL}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-threads','1','-pix_fmt','yuv420p',f],stdin=subprocess.PIPE)
