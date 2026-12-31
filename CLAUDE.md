@@ -14,5 +14,12 @@ Titulos y miniaturas (todos los videos):
 - Titulo: una pregunta, dilema o posibilidad que se quiera resolver, facil de imaginar («¿Y si pudieras...?»). Plantea la premisa, nunca cuenta el giro ni el final.
 - Miniatura: el conflicto principal en una sola idea visual, con contraste claro (antes/despues, poco/mucho, miedo/valor, dos cifras o dos palabras). Pocos personajes, objetos y texto; caras visibles.
 - Titulo y miniatura se complementan: no repiten la misma frase ni revelan el giro.
-- El video muestra pronto el conflicto prometido, aumenta las consecuencias y al final responde a la pregunta del titulo.
+- El video muestra pronto el conflicto prometido, aumenta las consecuencias y responde a la pregunta del titulo antes de abrir la interrogante final.
 - Es una hipotesis: comprobarla con CTR y retencion del canal.
+
+Guiones con historia (Tom/Stickman y Elena y Jesus, desde el siguiente a «La llamada»): seguir `skills/guion.md`.
+- Nunca cerrar una pregunta sin haber abierto antes otra.
+- No avisar de que llega el final: sin moraleja, resumen, despedida, musica de cierre, confeti ni «escribelo abajo» en pantalla.
+- Primero se responde la pregunta del titulo; despues, en los ultimos segundos, un hecho nuevo abre un misterio y el video corta en el punto mas alto.
+- Ese misterio se resuelve en otro video. Anotarlo en `skills/misterios.md` con su respuesta ya decidida, para no prometer algo sin solucion.
+- Cada video se entiende sin haber visto los otros. La pregunta al espectador va en la descripcion y el comentario fijado.

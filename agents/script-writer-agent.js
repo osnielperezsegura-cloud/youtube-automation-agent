@@ -43,7 +43,7 @@ class ScriptWriterAgent {
         pacing: 'dynamic'
       },
       stickman: {
-        structure: ['impossible_hook', 'extraordinary_rule', 'immediate_demonstration', 'escalation', 'humor_and_obstacles', 'emotional_bond', 'mystery', 'countdown', 'climax', 'circular_ending'],
+        structure: ['impossible_hook', 'extraordinary_rule', 'immediate_demonstration', 'escalation', 'humor_and_obstacles', 'emotional_bond', 'mystery', 'countdown', 'climax', 'open_ending'],
         tone: 'narrative',
         pacing: 'dynamic',
         maxTokens: 3500,
@@ -57,8 +57,9 @@ class ScriptWriterAgent {
 7. Mystery: a clue that changes the goal and prepares the twist.
 8. Countdown: a number, deadline or destination.
 9. Climax: the original rule solves a danger or decision.
-10. Circular ending: a detail from the start returns with a new meaning.
-Open loops: keep at least one question open in the viewer's mind at all times. Never answer an open question before opening the next one: plant the new question in the same section, before the answer. The first question opens in the hook. The main question (what the protagonist will choose) stays open until the climax. Every question gets an answer from something shown earlier; only the last one is left open, for the viewer to answer. Raise questions through facts and images, not by saying "stay until the end".
+10. Open ending: a detail from the start returns with a new meaning and reveals a new mystery that another video will solve.
+Open loops: keep at least one question open in the viewer's mind at all times. Never answer an open question before opening the next one: plant the new question in the same section, before the answer. The first question opens in the hook. The main question (what the protagonist will choose) stays open until the climax. Every question gets an answer from something shown earlier; only the last one is left open, for another video to answer. Raise questions through facts and images, not by saying "stay until the end".
+Unannounced ending: never signal that the video is ending. No moral, recap, farewell, "to be continued", call to action or direct question to the viewer. First answer the main question of the title, then use the last 5-10 seconds for one new, visible fact that opens a different mystery, and cut at the peak. This story must stand on its own; the new mystery is something extra, never a withheld answer.
 Narrate in second person and present tense, mixing short and long sentences, with brief dialogue and drawable verbs.
 Every "content" line is spoken aloud exactly as written: no stage directions, visual notes, greetings or recaps.
 Write in the language of the topic.`
@@ -158,7 +159,7 @@ Channel goal: ${strategy.channelGoal || 'help the viewer understand and act'}
 Channel value proposition: ${strategy.channelValueProposition || 'give the viewer practical value'}
 Editorial rationale: ${strategy.planRationale || 'fit the selected topic and audience'}
 Channel constraints: ${strategy.channelConstraints || 'none beyond the factual-safety rules below'}
-Preferred call to action: ${strategy.callToAction || 'invite the viewer to subscribe'}
+Preferred call to action: ${template.guidance ? 'none; return an empty string in "cta"' : strategy.callToAction || 'invite the viewer to subscribe'}
 Keywords: ${(strategy.keywords || []).join(', ')}
 ${template.guidance ? `\n${template.guidance}\n` : ''}Research sources: ${JSON.stringify(strategy.researchSources || [])}
 Avoid fabricated statistics, unsupported claims, and fake urgency. List every externally verifiable factual claim in claims. Use only exact URLs from Research sources; use an empty sourceUrls array when the supplied sources do not support a claim.`;
@@ -186,7 +187,7 @@ Avoid fabricated statistics, unsupported claims, and fake urgency. List every ex
         },
         conclusion: template.guidance ? null : await this.generateConclusion(strategy),
         callToAction: template.guidance
-          ? { type: 'call_to_action', subscribe: String(parsed.cta?.subscribe || parsed.cta?.text || (typeof parsed.cta === 'string' ? parsed.cta : '')), like: '', comment: '', nextVideo: '', duration: '5 seconds' }
+          ? { type: 'call_to_action', subscribe: '', like: '', comment: '', nextVideo: '', duration: '0 seconds' } // stories cut on an open mystery, with no spoken CTA
           : this.normalizeAICTA(parsed.cta, strategy),
         duration: this.estimateDuration({ sections }),
         tone: template.tone,
@@ -774,11 +775,13 @@ Avoid fabricated statistics, unsupported claims, and fake urgency. List every ex
     }
 
     // Call to Action
-    fullScript += `[${script.callToAction.duration}] CALL TO ACTION\n`;
-    fullScript += `${script.callToAction.subscribe}\n`;
-    fullScript += `${script.callToAction.like}\n`;
-    fullScript += `${script.callToAction.comment}\n`;
-    fullScript += `${script.callToAction.nextVideo}\n\n`;
+    if (script.callToAction.subscribe) {
+      fullScript += `[${script.callToAction.duration}] CALL TO ACTION\n`;
+      fullScript += `${script.callToAction.subscribe}\n`;
+      fullScript += `${script.callToAction.like}\n`;
+      fullScript += `${script.callToAction.comment}\n`;
+      fullScript += `${script.callToAction.nextVideo}\n\n`;
+    }
     
     // Metadata
     fullScript += '═'.repeat(50) + '\n';

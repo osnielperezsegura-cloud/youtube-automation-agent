@@ -8,7 +8,8 @@ description: Estilo por defecto del usuario para todo video nuevo. Videos vertic
 ## Estilo
 - 9:16 (720x1280, 30 fps), 30 a 60 s. Espanol.
 - Dialogo: una persona se queja o pregunta; una mascota responde y lo demuestra.
-- Estructura: gancho (0-3 s, titulo grande) - problema - solucion - desarrollo (bloques que repiten pregunta, numero y color, demostracion) - giro - llamada a la accion - remate que cierra el ciclo.
+- Estructura: gancho (0-3 s, titulo grande) - dilema - eleccion - consecuencias que crecen - giro - respuesta a la pregunta del titulo - misterio nuevo y corte.
+- Guion: seguir `skills/guion.md` (preguntas abiertas, final sin aviso y apartado "Historias de Elena y Jesus"). Sin llamada a la accion ni moraleja al final: van en la descripcion y el comentario fijado.
 - Personajes originales. No copiar personajes, arte ni musica de otros creadores.
 - Globos con las palabras clave resaltadas. Cuarto nocturno, luz calida.
 - Cifras de ejemplo: indicarlo en pantalla.
@@ -24,7 +25,7 @@ Usarlos en los proximos videos, salvo que el usuario pida otros.
 - Imagenes nuevas: pedir "3D CGI render, NOT a drawing, no outlines" (en Gamma, `type: photo`; con `scene` salieron dibujos 2D).
 
 ## Flujo
-1. Escribir el guion en una tabla (tiempo, quien, texto, en pantalla) y pedir aprobacion.
+1. Escribir el guion en una tabla (tiempo, quien, texto, en pantalla, abre, cierra), anotar el misterio final en `skills/misterios.md` y pedir aprobacion.
 2. Imagenes: las da el usuario o se generan. Antes de gastar creditos, decir el costo y esperar el si.
    - Personajes: 9:16, fondo transparente o verde liso (#00FF00, sin ropa verde), misma cara, ropa, luz y encuadre.
    - Por pose: boca abierta y boca cerrada (solo cambia la boca).

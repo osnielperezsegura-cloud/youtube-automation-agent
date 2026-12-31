@@ -17,28 +17,10 @@ Usar solo si el usuario pide Stickman. Si no dice la duracion o el formato (vert
 7. Misterio: una pista que cambia el objetivo.
 8. Cuenta atras o meta: cifra, plazo o destino.
 9. Climax: la regla inicial resuelve un peligro o decision.
-10. Cierre circular: vuelve un detalle del inicio con otro significado.
+10. Final abierto: vuelve un detalle del inicio con otro significado y destapa un misterio nuevo, que se resuelve en otro video.
 
-## Preguntas abiertas (regla fija)
-Nunca cerrar una pregunta sin haber abierto antes otra. El espectador siempre espera al menos una respuesta.
-- Orden en cada paso: abrir la pregunta nueva y despues responder la anterior.
-- La primera se abre en el gancho. La pregunta central (que elegira el protagonista) sigue abierta hasta el climax.
-- Se abren con hechos e imagenes (una marca, un objeto perdido, una hora limite), no con frases como "quedate hasta el final".
-- Toda pregunta se responde con algo ya mostrado. Solo la ultima queda abierta: la contesta el espectador en comentarios.
-- Maximo tres abiertas a la vez, para no confundir.
-- En la tabla del guion, anadir dos columnas: "abre" y "cierra". Si una fila cierra sin que antes se haya abierto otra, se reescribe.
-
-Ejemplo de cadena:
-
-| Paso | Abre | Cierra |
-|---|---|---|
-| Gancho | De quien es el billete del charco? | - |
-| Regla y demostracion | En que lo gastara? | - |
-| Escalada | Que busca el anciano en el suelo? | - |
-| Relacion | Llegara al ultimo autobus? | Que buscaba: su pasaje |
-| Misterio | Se lo devolvera, a costa de las zapatillas? | De quien es: la misma estrella |
-| Climax | Que le queda a Tom? | En que lo gasta y si Julio llega |
-| Cierre | Tu que habrias hecho? (queda abierta) | Que le queda: la estrella y la sonrisa |
+## Preguntas abiertas y final sin aviso (reglas fijas)
+Seguir `skills/guion.md`: ninguna pregunta se cierra sin otra ya abierta, el final no se anuncia y deja un misterio para otro video.
 
 ## Voz narrativa
 - Segunda persona y presente ("levantas el pie").
@@ -53,14 +35,14 @@ Ejemplo de cadena:
 - Personajes y escenas originales: reutilizar la estructura, no copiar videos ajenos.
 
 ## Plantilla
-Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacion, giro, meta, climax, recompensa, cierre circular.
+Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacion, giro, meta, climax, recompensa, misterio nuevo (y video que lo resuelve).
 
 ## Control de calidad
 - El gancho se entiende sin explicacion y la demostracion llega pronto.
 - Cada escena suma una consecuencia, pista o emocion.
-- Ninguna pregunta se cierra sin otra ya abierta; al final solo queda la del espectador.
+- Ninguna pregunta se cierra sin otra ya abierta; al final solo queda el misterio que resuelve otro video, ya anotado en `skills/misterios.md`.
 - El giro tiene pistas previas y el climax usa elementos ya mostrados.
-- El final recompensa la espera sin explicar de mas.
+- El final recompensa la espera, no avisa de que llega y corta con un misterio nuevo.
 
 ## Produccion
 - Dibujos y video por codigo (`utils/stickman-art.js`), sin creditos. IA de imagenes solo si el usuario la pide (`STICKMAN_ART=ai`).
