@@ -66,12 +66,13 @@ Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacio
 - Dibujos y video por codigo (`utils/stickman-art.js`), sin creditos. IA de imagenes solo si el usuario la pide (`STICKMAN_ART=ai`).
 - Lo prioritario es el guion y la narracion: no cambiar su estructura ni su gramatica al producir.
 - Tom es fijo en todas las generaciones: `personajes/tom/FICHA.md` (diseno, paleta, expresiones, gestos, bocas, siempre/nunca). Se dibuja solo ejecutando `personajes/tom/tom.js`; `personajes/tom/pose.js` lo lleva a Cairo y SVG. El motor (`utils/stickman-art.js`) ya usa ese modelo para el protagonista.
-- Version por defecto: `agresivo/` (vertical 1080x1920, canvas + Chromium). Cumple la regla de `CLAUDE.md`: motion graphics agresivos, subtitulos interactivos y graficos con luz.
+- Version por defecto: `agresivo/` (vertical 1080x1920 u horizontal 1920x1080, canvas + Chromium). Cumple la regla de `CLAUDE.md`: motion graphics agresivos, subtitulos interactivos y graficos con luz.
   - `arte.js`: dibujos reutilizables (calle con tres climas, tienda, autobus, Julio, objetos, textos con volumen, particulas). Tom sale de `personajes/tom/tom.js`.
   - `motor.js`: camara, transiciones, golpes, gestos por palabra y subtitulos (`CLAVE`, `TONO`, `ICO`: palabras clave, colores e iconos).
-  - `tomas.js`: una funcion `SC.nombre` por toma. `hacer.py`: `TOMAS` (toma, parte, palabra que la dispara, transicion, calma), `GOLPES` y sonido.
-  - Para otra historia, cambiar `tomas.js`, `TOMAS`, `GOLPES`, `CLAVE` y los efectos de `sonido()`.
-  - Orden, en una carpeta fuera del repo (A = `animacion/`, G = `agresivo/`): `python3 $A/voz.py`, `python3 $A/tiempos.py 30 42 .22 2.9`, `python3 $G/hacer.py . datos`, `python3 $G/hacer.py . test` (hoja de revision; acepta segundos) y `python3 $G/hacer.py . full` (`agresivo.mp4`).
+  - Cada historia vive en `agresivo/historias/NOMBRE/`: `tomas.js` (una funcion `SC.nombre` por toma; `CLAVE`, `ICO` y `window.HUD` opcional), `historia.py` (`ANCHO`, `ALTO`, `BPM`, `TOMAS`: toma, parte, palabra que la dispara, numero de aparicion, transicion, calma; `GOLPES`; `sonido()`; `voz()` opcional) y `arte.js` opcional con sus objetos y personajes.
+  - Para otra historia, copiar una carpeta y cambiarla: `tom20` es vertical y `llamada` es horizontal.
+  - Horizontal: Tom a un lado y los titulos u objetos al otro, porque un titulo centrado arriba le tapa la cara. Subtitulos en y 955: la barbilla debe quedar por encima de y 880. En sustos, boca abierta (con `wow` y boca cerrada parece que sonrie).
+  - Orden, en una carpeta fuera del repo (A = `animacion/`, G = `agresivo/`): `python3 $A/voz.py`, `python3 $A/tiempos.py 30 42 .22 2.9`, `python3 $G/hacer.py . HISTORIA datos`, `python3 $G/hacer.py . HISTORIA test` (hoja de revision; acepta segundos) y `python3 $G/hacer.py . HISTORIA full` (`agresivo.mp4`).
   - Requisitos: node, ffmpeg, Playwright para Python y las fuentes Lilita One y Permanent Marker (Google Fonts).
 - Version anterior, mas simple: `animacion/` (ejemplo completo: Tom y los 20 dolares, vertical 1080x1920).
   - `stick.py`: munecos y objetos reutilizables (Tom, anciano, zapatos, billete, charco, carteles, tienda con persiana, autobus, reloj, lluvia, nubes).
