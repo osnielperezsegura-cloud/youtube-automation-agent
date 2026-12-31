@@ -72,3 +72,5 @@ Ejemplo de cadena:
 | Climax: Jesus pregunta "cuanto vale lo que guardas?" | Que pasa si se queda sin nada? | La da |
 | Respuesta | Que hay dentro del sobre que deja el anciano? | Que pasa: alguien le devuelve el gesto |
 | Final abierto: en el sobre hay una foto de Elena de nina con un desconocido | Quien es? (se resuelve en otro video) | - |
+
+Antes de animar y antes de publicar: pasar la revision con agentes de `skills/revision-retencion.md`.
