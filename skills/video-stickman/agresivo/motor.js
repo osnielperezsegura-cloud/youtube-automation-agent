@@ -58,6 +58,6 @@ window.draw=t=>{const{tomas,END,golpes}=P0;T=t+1;let i=0;for(let k=1;k<tomas.len
   if(window.HUD)HUD(t,s.id);if(P0.sub)cartelSub(t-P0.sub.t,P0.sub);subtitulos(t);if(t>END-.3){g.fillStyle=`rgba(0,0,0,${cl((t-END+.3)/.3)})`;g.fillRect(0,0,W,H)}};
 // Cartel mudo de suscripcion: entra, un dedo lo pulsa, cambia a "hecho" y se va (3 s). P0.sub={t,x,y,txt,hecho}
 const cartelSub=(u,o)=>{if(u<0||u>3)return;const p=pop(u)*(1-sm((u-2.7)/.3)),h=u>1.15,q=cl((u-.55)/.55),b=u>1.02&&u<1.2?.93:1,A=h?['#8a90a8','#4c5268']:['#ff3b3b','#a80f1c'];if(p<=0)return;
-  en(o.x??(HOR?245:W/2),o.y??(HOR?955:1300),p*b*(HOR?.8:1),()=>{cel(box(-250,-66,500,132,66),A[0],A[1],{dx:16,dy:-14,lw:12,lite:'rgba(255,255,255,.6)'});di(h?o.hecho||'SUSCRITO':o.txt||'SUSCRÍBETE',0,4,o.tam||78,'#fff');
+  en(o.x??(HOR?245:W/2),o.y??(HOR?955:1215),p*b*(HOR?.8:1),()=>{cel(box(-250,-66,500,132,66),A[0],A[1],{dx:16,dy:-14,lw:12,lite:'rgba(255,255,255,.6)'});di(h?o.hecho||'SUSCRITO':o.txt||'SUSCRÍBETE',0,4,o.tam||78,'#fff');
     if(h)for(let i=0;i<10;i++){const a=i*.628,k=cl((u-1.15)/.5);g.globalAlpha=1-k;g.fillStyle=i%2?'#ffd814':'#fff';g.fill(circ(Math.cos(a)*(250+90*k),Math.sin(a)*(66+90*k),12*(1-k)))}g.globalAlpha=1;
     if(q>0&&u<2)en(lp(400,236,out(q)),lp(190,84,out(q)),1.5*(1-sm((u-1.6)/.3)),()=>hand(0,0,'point',-1.9))},-.03)};
