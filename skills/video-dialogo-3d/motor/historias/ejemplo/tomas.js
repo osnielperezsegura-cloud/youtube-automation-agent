@@ -1,0 +1,18 @@
+// El sobre: una funcion por toma, valida en vertical y horizontal. (t: segundo del video, u: desde el inicio de la toma, d: duracion)
+// libre(plano) da [x,y,ancho,alto] de la zona sin caras: todo lo que se anade va ahi.
+clave({objeto:'sobre nombre abrir abro',plata:'cuenta moneda',miedo:'miedo'});Object.assign(TONO,{objeto:['#ffc21a','#1a0d20'],miedo:['#7b3cff','#fff']});
+Object.assign(ICO,{objeto:()=>obj('sobre',0,0,150,-.1),plata:()=>obj('moneda',0,0,120,0)});
+const C='cuarto';
+SC.llega=(t,u,d)=>{const[x,y,w]=libre('dos'),v=t-WT(0,'sobre'),k=out(u/.55);toma(t,u,d,{fondo:C,plano:'dos',gira:.03,estado:{susto:v>0?.8*pop(v):0}});obj('sobre',lp(W*1.3,x,k),lp(-200,y+20,k)+10*Math.sin(t*3),w*.6,lp(2.4,-.07,k)+.05*Math.sin(t*2.6),{brillo:'rgba(255,215,120,.8)'})};
+SC.nombre=(t,u,d)=>{const[x,y,w]=libre('elena'),a=Math.min(w,760);toma(t,u,d,{fondo:C,plano:'elena',acerca:.12,estado:{susto:1}});tarjeta3(x,y,a,250,u+.1,{r:.03,dentro:()=>{di('Para:',-a*.32,-62,54,'#7a5a3a',MAR);escribe('ELENA',0,34,a*.2,u/.5,'#c21f36')}});for(const q of[-1,1])grito('!',x+q*a*(HOR?.3:.53),y+200,HOR?170:230,AMA,t-WT(0,'nombre'),q*.2)};
+SC.abrir=(t,u,d)=>{const[x,y,w]=libre('jesus');toma(t,u,d,{fondo:C,plano:'jesus'});grito('¿ABRIRLO?',x,y-40,210,AMA,t-WT(1,'abrir'),-.04,{max:w})};
+SC.cuenta=(t,u,d)=>{const[x,y,w]=libre('elena'),v=t-WT(2,'cuenta');toma(t,u,d,{fondo:C,plano:'elena',gira:-.03,estado:{pena:.8,susto:.3}});tarjeta3(x,y+10,Math.min(w,640),340,v+.12,{cab:'CUENTA',r:-.05+.02*Math.sin(t*30)*cl(1-v),dentro:()=>di('$ ???',0,60,150,'#c21f36',ANT)});sudor(...en3('elena',255,300),1.1,v)};
+SC.nimoneda=(t,u,d)=>{const[x,y,w]=libre('dos');toma(t,u,d,{fondo:'calle',plano:'dos',acerca:.1,estado:{enojo:.9*pop(u),jsusto:.7},detras:()=>llueve('moneda',u,9,{zona:'todo',tam:120})});llueve('moneda',u,10,{tam:150});enfado(...en3('dos',215,250),1.3,u-.15);grito('¡NI UNA!',x,y-60,270,ROJ,t-WT(2,'moneda'),-.05,{max:w})};
+SC.pesa=(t,u,d)=>toma(t,u,d,{fondo:C,plano:'jesus',acerca:.1,calma:1});
+SC.comparo=(t,u,d)=>{const[x,y,w]=libre('dos'),b=.16*sm((t-WT(3,'miedo'))/.5),a=w*.36;toma(t,u,d,{fondo:C,plano:'dos',calma:1,borroso:2});en(x,y-10,pop(u+.05),()=>{g.save();g.rotate(b);cel(box(-a-20,-14,2*a+40,28,14),'#ffd34a','#b9770c',{dx:0,dy:-8,lw:9});for(const q of[-1,1]){g.save();g.translate(q*a,0);g.rotate(-b);stroke('M0 0V70',7,'#ffe08a');if(q<0)obj('sobre',0,130,190,.02);else{cel(circ(0,150,84),'#8a5cff','#3b1a9a',{dx:18,dy:-18,lw:9});di('MIEDO',0,154,58,'#fff',ANT)}g.restore()}g.restore();cel(circ(0,0,30),'#fff1b0','#d99a1a',{dx:6,dy:-6,lw:8})})};
+SC.bien=(t,u,d)=>toma(t,u,d,{fondo:C,plano:'elena',acerca:.05,estado:{squint:.15}});
+SC.abro=(t,u,d)=>{const[x,y,w]=libre('dos'),s=1+.4*sm(u/d);toma(t,u,d,{fondo:C,plano:'dos',estado:{susto:.5}});obj('sobre',x+14*Math.sin(t*46)*cl(u/.3),y,w*.58*s*pop(u+.1),.04*Math.sin(t*38),{brillo:'rgba(255,235,160,1)'})};
+SC.nota=(t,u,d)=>{const[x,y,w]=libre('dos'),a=w*.97;toma(t,u,d,{fondo:C,plano:'dos',estado:{susto:.4}});tarjeta3(x,y+10,a,400,u+.1,{r:-.025,dentro:()=>escribe('Gracias por\nla moneda',0,0,a*.13,(u+.05)/.8)});obj('moneda',x+a*.43,y+190,190*pop(t-WT(5,'moneda')),.2*Math.sin(t*4),{brillo:'rgba(255,210,90,.8)'})};
+SC.quien=(t,u,d)=>{const[x,y,w]=libre('jesus');toma(t,u,d,{fondo:C,plano:'jesus',estado:{jsusto:.5}});grito('¿A QUIÉN?',x,y-40,220,AMA,t-WT(6,'quién'),-.04,{max:w})};
+SC.nadie=(t,u,d)=>{toma(t,u,d,{fondo:C,plano:'elena',acerca:.16,estado:{susto:.7,pena:.5}});gris(.55)};
+SC.todavia=(t,u,d)=>{const[x,y]=libre('ojos');toma(t,u,d,{fondo:C,plano:'ojos',acerca:.16,estado:{susto:1,pena:.4,eb:0}});gris(.4);obj('moneda',x,y-20+20*Math.sin(t*3),HOR?300:260,0,{sx:Math.cos(u*5),brillo:'rgba(255,200,80,1)'})};

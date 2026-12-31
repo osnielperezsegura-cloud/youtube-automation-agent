@@ -41,7 +41,7 @@ El espectador no debe notar que el video se acaba.
 - Dura 3 s y sale una vez por video, entre el 30 y el 60 % de la duracion, justo despues de una sorpresa o un momento divertido. Nunca al final (avisaria del cierre) ni en un momento emotivo.
 - Pequeno y en una esquina: no tapa caras, subtitulos ni titulos. En vertical, por encima de los botones de la app.
 - YouTube: "SUSCRIBETE". Instagram: "SIGUEME".
-- En el motor de Stickman: `SUSCRIBE=(parte,'palabra',n)` en `historia.py`; `SUSCRIBE_OP=dict(txt='SIGUEME',hecho='SIGUIENDO')` cambia el texto (tambien `x`, `y`, `tam`), con tildes. En otros estilos, imitar `cartelSub` de `motor.js`.
+- En el motor de Stickman: `SUSCRIBE=(parte,'palabra',n)` en `historia.py`; `SUSCRIBE_OP=dict(txt='SIGUEME',hecho='SIGUIENDO')` cambia el texto (tambien `x`, `y`, `tam`), con tildes. El motor de Elena y Jesus usa las mismas opciones. En otros estilos, imitar `cartelSub` de `motor.js`.
 
 ## Historias de Elena y Jesus
 Mismas reglas, con dialogo entre personajes en lugar de narracion en segunda persona.

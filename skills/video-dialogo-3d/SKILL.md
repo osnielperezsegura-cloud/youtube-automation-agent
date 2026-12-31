@@ -5,8 +5,11 @@ description: Estilo por defecto del usuario para todo video nuevo. Videos vertic
 
 # Video de dialogo 3D
 
+## Motor (usar siempre con Elena y Jesus)
+Seguir `motor/LEEME.md`. Vertical u horizontal, boca sincronizada, golpes en la palabra exacta, subtitulos interactivos y cartel mudo. `render.py` y `personajes/film.py` quedan para casos simples o de referencia.
+
 ## Estilo
-- 9:16 (720x1280, 30 fps), 30 a 60 s. Espanol.
+- 9:16 (1080x1920) en Instagram y Shorts, 16:9 (1920x1080) en YouTube; 30 fps. Espanol.
 - Dialogo: una persona se queja o pregunta; una mascota responde y lo demuestra.
 - Estructura: gancho (0-3 s, titulo grande) - dilema - eleccion - consecuencias que crecen - giro - respuesta a la pregunta del titulo - misterio nuevo y corte.
 - Guion: seguir `skills/guion.md` (preguntas abiertas, final sin aviso y apartado "Historias de Elena y Jesus"). Suscripcion solo como cartel mudo a mitad del video. Sin llamada a la accion ni moraleja al final: van en la descripcion y el comentario fijado.

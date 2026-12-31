@@ -1,10 +1,11 @@
 """Version agresiva, vertical u horizontal. Uso: python3 hacer.py CARPETA HISTORIA datos|test SEG...|full
-HISTORIA: carpeta dentro de historias/ (tom20 vertical, llamada horizontal).
+HISTORIA: carpeta dentro de historias/ (tom20 vertical, llamada horizontal) o ruta de otra carpeta.
+Otros motores (../../video-dialogo-3d/motor) lo usan con MODULOS, PREVIOS y CSS en el entorno.
 CARPETA: carpeta de trabajo con voz.f32 y tiempos.json (ver ../animacion/voz.py y tiempos.py)."""
 import sys,os,json,re,wave,base64,subprocess,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 AQUI=os.path.dirname(os.path.abspath(__file__)); D=os.path.abspath(sys.argv[1]); F,SR=30,48000
-HIST=sys.argv[2]; sys.path.insert(0,AQUI); sys.path.insert(0,f'{AQUI}/historias/{HIST}'); import historia as hist, sintes
+HIST=sys.argv[2]; HD=os.path.abspath(HIST) if os.path.exists(HIST+'/historia.py') else f'{AQUI}/historias/{HIST}'; E=os.environ.get; MODULOS=[f for f in E('MODULOS','').split(':') if f]; sys.path[:0]=[HD,AQUI]+[os.path.dirname(f) for f in MODULOS[:1]]; import historia as hist, sintes
 TOMAS,GOLPES,BPM=hist.TOMAS,hist.GOLPES,hist.BPM
 J=json.load(open(D+'/tiempos.json')); P=J['partes']; END=J['total']; n=int(END*F); M=int(END*SR)
 lim=lambda s:re.sub(r'[^a-záéíóúñü0-9]','',s.lower())
@@ -26,12 +27,12 @@ def datos():
             for q in range(round(a*F),min(n,round(z*F)+1)):
                 j=int(q/F*SR); rms=np.sqrt(np.mean(v[max(0,j-600):j+900]**2)+1e-12); op=float(np.clip((rms/ref-.05)*2.2,0,1)); x=L[min(len(L)-1,int(max(0,q/F-a)/max(z-a,.01)*len(L)))]; mouth[q]=[x,0 if x=='M' else round(max(.18 if op>.02 else 0,op),2)]
     words=[[w,a,z,i] for i,p in enumerate(P) for a,z,w in p['pal']]
-    json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM,sub=SUB),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
+    json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM,sub=SUB,quien=[p.get('quien') for p in P]),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
     tom=subprocess.run(['node',AQUI+'/../../../personajes/tom/pose.js','fuente'],capture_output=True,text=True,check=True).stdout
     h=lambda f:open(AQUI+'/'+f).read()
     # arte.js define g y T; tom.js oficial va despues y todo se ejecuta como un solo guion
-    a=h('arte.js'); k=a.index('\n',a.index('var g=')); open(D+'/film.js','w').write(f'window.ANCHO={hist.ANCHO};window.ALTO={hist.ALTO};\n'+a[:k+1]+tom+'\n'+a[k+1:]+h('motor.js')+''.join(h(f'historias/{HIST}/{f}') for f in ('arte.js','tomas.js') if os.path.exists(f'{AQUI}/historias/{HIST}/{f}')))
-    open(D+'/index.html','w').write('<meta charset=utf-8><body style="margin:0"><canvas id=c width='+str(hist.ANCHO)+' height='+str(hist.ALTO)+'></canvas><script src=film.js></script>')
+    a=h('arte.js'); k=a.index('\n',a.index('var g=')); open(D+'/film.js','w').write(f'window.ANCHO={hist.ANCHO};window.ALTO={hist.ALTO};\n'+a[:k+1]+tom+'\n'+a[k+1:]+h('motor.js')+''.join(open(f).read() for f in MODULOS+[HD+'/arte.js',HD+'/tomas.js'] if os.path.exists(f)))
+    open(D+'/index.html','w').write('<meta charset=utf-8>'+(f'<link rel=stylesheet href={E("CSS")}>' if E('CSS') else '')+'<body style="margin:0"><canvas id=c width='+str(hist.ANCHO)+' height='+str(hist.ALTO)+'></canvas>'+(f'<script src={E("PREVIOS")}></script>' if E('PREVIOS') else '')+'<script src=film.js></script>')
     print('duracion',round(END,1),'tomas',len(tomas),'golpes',len(golpes))
 def sonido(v):
     fx=np.zeros(M+3*SR); mu=np.zeros(M+3*SR); sintes.R=np.random.default_rng(4)

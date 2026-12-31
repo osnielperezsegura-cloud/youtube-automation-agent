@@ -1,0 +1,9 @@
+{"motor":"piper","pausa":0.28,"cola":0.35,"lineas":[
+{"quien":"elena","texto":"¡Jesús! Llegó un sobre. ¡Y tiene mi nombre!","lento":0.95},
+{"quien":"jesus","texto":"¿No lo vas a abrir?"},
+{"quien":"elena","texto":"¿Y si es otra cuenta? ¡No me queda ni una moneda!","lento":0.92,"pausa":0.5},
+{"quien":"jesus","texto":"Elena, ¿qué pesa más: el sobre, o el miedo?","lento":1.1,"pausa":0.55},
+{"quien":"elena","texto":"Está bien. Lo abro.","pausa":0.35},
+{"quien":"elena","texto":"Solo dice: «Gracias por la moneda».","pausa":0.3},
+{"quien":"jesus","texto":"¿Y a quién se la diste?","pausa":0.45},
+{"quien":"elena","texto":"A nadie. Todavía.","lento":1.05}]}
