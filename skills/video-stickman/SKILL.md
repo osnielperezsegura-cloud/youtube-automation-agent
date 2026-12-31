@@ -40,6 +40,10 @@ Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacio
 - El giro tiene pistas previas y el climax usa elementos ya mostrados.
 - El final recompensa la espera sin explicar de mas.
 
+## Produccion
+- Dibujos y video por codigo (`utils/stickman-art.js`), sin creditos. IA de imagenes solo si el usuario la pide (`STICKMAN_ART=ai`).
+- Lo prioritario es el guion y la narracion: no cambiar su estructura ni su gramatica al producir.
+
 ## Flujo
 1. Guion en tabla (tiempo, quien, texto, en pantalla) y pedir aprobacion.
 2. Antes de gastar creditos en imagenes o voz, decir el costo y esperar el si.

@@ -226,12 +226,12 @@ class ProductionManagementAgent {
     return process.env.VIDEO_ASPECT_RATIO === '9:16' ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 };
   }
 
-  // AI drawings by default; STICKMAN_ART=local keeps the free, simple code drawings.
+  // Drawings are made by code, at no cost. STICKMAN_ART=ai opts in to a paid image provider.
   stickmanImageGenerator() {
-    if (process.env.STICKMAN_ART === 'local') return null;
+    if (process.env.STICKMAN_ART !== 'ai') return null;
     const generator = this.aiVideoGenerator;
     if (!generator.openai && !generator.gemini) {
-      throw new Error('Stickman drawings need an OpenAI or Gemini image provider (or set STICKMAN_ART=local for simple drafts)');
+      throw new Error('Stickman drawings need an OpenAI or Gemini image provider (or unset STICKMAN_ART to draw by code)');
     }
     return (prompt, imagePath, options) => generator.generateImage(prompt, imagePath, options);
   }
@@ -250,7 +250,7 @@ class ProductionManagementAgent {
       } else {
         await renderScene(scene, thumbnailPath, size);
       }
-      return { path: thumbnailPath, originalPath: thumbnail?.path, dimensions: size, fileSize: (await fs.stat(thumbnailPath)).size, generatedWith: process.env.STICKMAN_ART === 'local' ? 'local-stickman' : 'AI' };
+      return { path: thumbnailPath, originalPath: thumbnail?.path, dimensions: size, fileSize: (await fs.stat(thumbnailPath)).size, generatedWith: process.env.STICKMAN_ART === 'ai' ? 'AI' : 'local-stickman' };
     }
 
     try {
@@ -395,7 +395,7 @@ class ProductionManagementAgent {
     const visualAssets = frames.filter((frame, index) => frame.group !== frames[index - 1]?.group).map(frame => frame.path);
     productionData.assets.video = {
       visualAssets, stickmanFrames: frames, size, duration: productionData.estimatedDuration,
-      format: 'mp4', resolution: `${size.width}x${size.height}`, fps: 30, generatedWith: process.env.STICKMAN_ART === 'local' ? 'local-stickman' : 'AI'
+      format: 'mp4', resolution: `${size.width}x${size.height}`, fps: 30, generatedWith: process.env.STICKMAN_ART === 'ai' ? 'AI' : 'local-stickman'
     };
     productionData.timeline.videoGenerated = new Date().toISOString();
     return visualAssets;
