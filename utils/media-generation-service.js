@@ -58,8 +58,10 @@ class MediaGenerationService {
 
     const clipDuration = Number(settings.clipDuration || 8);
     const maxScenes = Math.max(0, Math.floor(Number(settings.maxGeneratedSeconds || 0) / clipDuration));
+    const stickman = String(script.metadata?.strategy?.contentType || '').toLowerCase() === 'stickman';
     return prompts.slice(0, maxScenes).map((scene, index) => ({
       ...scene,
+      ...(stickman && { prompt: `Simple 2D stick-figure animation, readable silhouettes, one focal point. ${scene.prompt.replace(/Cinematic[^.]*\./g, '').trim()} No captions or on-screen text.` }),
       index,
       duration: clipDuration,
       firstFrame: visualAssets[index % Math.max(1, visualAssets.length)] || null,

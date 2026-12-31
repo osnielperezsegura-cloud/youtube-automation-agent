@@ -48,7 +48,7 @@ ${chalk.white.bold('Commands:')}
   create <topic> [options]          Generate a video right from the terminal
     --short                         Target short length (2-4 min) and auto-propose 3 vertical Shorts
     --length <short|medium|long>    Target video length
-    --style <format>                explainer | tutorial | list | review | story
+    --style <format>                explainer | tutorial | list | review | story | stickman
     --recipe <recipe-id>            Apply a built-in channel recipe (e.g. faceless-history)
     --from-url <url>                Ingest a GitHub repo, blog post, or article as the source
     --captions <style>              kinetic-pop | karaoke-bold | clean-bottom | classic-srt

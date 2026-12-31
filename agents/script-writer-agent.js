@@ -41,6 +41,26 @@ class ScriptWriterAgent {
         structure: ['hook', 'setup', 'conflict', 'journey', 'climax', 'resolution', 'lesson', 'cta'],
         tone: 'narrative',
         pacing: 'dynamic'
+      },
+      stickman: {
+        structure: ['impossible_hook', 'extraordinary_rule', 'immediate_demonstration', 'escalation', 'humor_and_obstacles', 'emotional_bond', 'mystery', 'countdown', 'climax', 'circular_ending'],
+        tone: 'narrative',
+        pacing: 'dynamic',
+        maxTokens: 3500,
+        guidance: `This is an original fictional stick-figure story. Write one section per beat, in this order:
+1. Impossible hook: something that breaks normality, understood in seconds.
+2. Extraordinary rule: a single rule, stated in one sentence.
+3. Immediate demonstration: a visible consequence before any explanation.
+4. Escalation: the same rule with new and bigger consequences.
+5. Humor and obstacles.
+6. Emotional bond: someone to lose or protect.
+7. Mystery: a clue that changes the goal and prepares the twist.
+8. Countdown: a number, deadline or destination.
+9. Climax: the original rule solves a danger or decision.
+10. Circular ending: a detail from the start returns with a new meaning.
+Narrate in second person and present tense, mixing short and long sentences, with brief dialogue and drawable verbs.
+Every "content" line is spoken aloud exactly as written: no stage directions, visual notes, greetings or recaps.
+Write in the language of the topic.`
       }
     };
   }
@@ -58,6 +78,11 @@ class ScriptWriterAgent {
         return aiScript;
       }
       
+      if (template === this.templates.stickman) {
+        // The generic templates cannot write fiction; fail instead of narrating filler.
+        throw new Error('The stickman format needs a working AI text provider');
+      }
+
       this.logger.info('Using template script generation');
       // Generate script components
       const hook = await this.generateHook(strategy);
@@ -134,16 +159,16 @@ Editorial rationale: ${strategy.planRationale || 'fit the selected topic and aud
 Channel constraints: ${strategy.channelConstraints || 'none beyond the factual-safety rules below'}
 Preferred call to action: ${strategy.callToAction || 'invite the viewer to subscribe'}
 Keywords: ${(strategy.keywords || []).join(', ')}
-Research sources: ${JSON.stringify(strategy.researchSources || [])}
+${template.guidance ? `\n${template.guidance}\n` : ''}Research sources: ${JSON.stringify(strategy.researchSources || [])}
 Avoid fabricated statistics, unsupported claims, and fake urgency. List every externally verifiable factual claim in claims. Use only exact URLs from Research sources; use an empty sourceUrls array when the supplied sources do not support a claim.`;
 
     try {
       const response = await this.aiTextService.generateText(prompt, {
-        maxTokens: 1800,
+        maxTokens: template.maxTokens || 1800,
         temperature: 0.7
       });
       const parsed = this.parseAIJsonResponse(response);
-      const sections = this.normalizeAISections(parsed.sections, strategy);
+      const sections = this.normalizeAISections(parsed.sections, strategy, template.guidance ? template.structure.length : 8);
 
       if (!parsed.title || !parsed.hook || sections.length === 0) {
         throw new Error('AI script response missing required fields');
@@ -153,12 +178,12 @@ Avoid fabricated statistics, unsupported claims, and fake urgency. List every ex
       return {
         title: String(parsed.title).slice(0, 100),
         hook: this.normalizeAIHook(parsed.hook),
-        introduction: await this.generateIntroduction(strategy),
+        introduction: template.guidance ? null : await this.generateIntroduction(strategy),
         mainContent: {
           sections,
           totalDuration: this.calculateSectionsDuration(sections)
         },
-        conclusion: await this.generateConclusion(strategy),
+        conclusion: template.guidance ? null : await this.generateConclusion(strategy),
         callToAction: this.normalizeAICTA(parsed.cta, strategy),
         duration: this.estimateDuration({ sections }),
         tone: template.tone,
@@ -205,13 +230,13 @@ Avoid fabricated statistics, unsupported claims, and fake urgency. List every ex
     };
   }
 
-  normalizeAISections(sections, strategy) {
+  normalizeAISections(sections, strategy, limit = 8) {
     if (!Array.isArray(sections)) {
       return [];
     }
 
     return sections
-      .slice(0, 8)
+      .slice(0, limit)
       .map((section, index) => {
         const rawContent = Array.isArray(section.content)
           ? section.content
@@ -690,12 +715,14 @@ Avoid fabricated statistics, unsupported claims, and fake urgency. List every ex
     fullScript += `${script.hook.text}\n\n`;
     
     // Introduction
-    fullScript += `[${script.introduction.duration}] INTRODUCTION\n`;
-    fullScript += `${script.introduction.greeting}\n`;
-    fullScript += `${script.introduction.topicIntro}\n`;
-    fullScript += `${script.introduction.valueProposition}\n`;
-    fullScript += `${script.introduction.credibility}\n\n`;
-    
+    if (script.introduction) {
+      fullScript += `[${script.introduction.duration}] INTRODUCTION\n`;
+      fullScript += `${script.introduction.greeting}\n`;
+      fullScript += `${script.introduction.topicIntro}\n`;
+      fullScript += `${script.introduction.valueProposition}\n`;
+      fullScript += `${script.introduction.credibility}\n\n`;
+    }
+
     // Main Content
     fullScript += 'MAIN CONTENT\n';
     fullScript += '─'.repeat(30) + '\n\n';
@@ -735,12 +762,14 @@ Avoid fabricated statistics, unsupported claims, and fake urgency. List every ex
     }
     
     // Conclusion
-    fullScript += `[${script.conclusion.duration}] CONCLUSION\n`;
-    script.conclusion.recap.forEach(line => {
-      fullScript += `${line}\n`;
-    });
-    fullScript += `\n${script.conclusion.finalThought}\n\n`;
-    
+    if (script.conclusion) {
+      fullScript += `[${script.conclusion.duration}] CONCLUSION\n`;
+      script.conclusion.recap.forEach(line => {
+        fullScript += `${line}\n`;
+      });
+      fullScript += `\n${script.conclusion.finalThought}\n\n`;
+    }
+
     // Call to Action
     fullScript += `[${script.callToAction.duration}] CALL TO ACTION\n`;
     fullScript += `${script.callToAction.subscribe}\n`;
