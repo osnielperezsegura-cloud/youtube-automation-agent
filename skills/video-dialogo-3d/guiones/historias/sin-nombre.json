@@ -1,0 +1,237 @@
+{
+ "estructura": "dilema",
+ "segundos": 60,
+ "titulo": "¿Negarías tu fe para que te acepten?",
+ "titulos": [
+  "¿Negarías tu fe para que te acepten?",
+  "¿Y si creer en Dios te costara tus amigos?",
+  "¿Qué harías si se rieran de lo que crees?"
+ ],
+ "secreto": "Pedro abuela amas amaba maestra Ruth orar",
+ "miniatura": {
+  "texto": "YO NO | YO SÍ",
+  "idea": "Elena asustada junto a un teléfono enorme con una cruz y un signo de pregunta.",
+  "contraste": "dos botones: rojo YO NO y verde YO SÍ"
+ },
+ "preguntas": {
+  "A": "¿Por qué le falta una letra?",
+  "B": "¿Seguirá negando su fe para encajar?",
+  "C": "¿Cuánto le costará?",
+  "D": "¿Alguien la reconoce todavía?",
+  "E": "¿Recuperará su nombre?",
+  "F": "¿Quién le enseñó a orar y perdió todo su nombre?"
+ },
+ "pregunta_titulo": "B",
+ "misterio": {
+  "pregunta": "F",
+  "respuesta": "Ruth, su maestra de la iglesia cuando era niña. Trabaja con ese grupo y lleva años ocultando su fe por miedo a perder el empleo (propuesta)."
+ },
+ "pistas": [
+  {
+   "que": "las letras de su nombre",
+   "siembra": 1,
+   "paga": 16
+  },
+  {
+   "que": "las tres negaciones de Elena",
+   "siembra": 3,
+   "paga": 12
+  }
+ ],
+ "cartel": 8,
+ "versiculo": {
+  "cita": "Isaías 43:1",
+  "texto": "te puse nombre, mío eres tú",
+  "version": "RVR1960",
+  "comprobado": true,
+  "linea": 17
+ },
+ "motor": "piper",
+ "pausa": 0.28,
+ "lineas": [
+  {
+   "paso": "gancho",
+   "quien": "elena",
+   "texto": "¡Jesús! ¡A mi nombre le falta una letra!",
+   "pantalla": "Su nombre en letras grandes: la primera E cae y se rompe. Queda LENA.",
+   "abre": [
+    "A"
+   ],
+   "cierra": []
+  },
+  {
+   "paso": "regla",
+   "quien": "jesus",
+   "texto": "¿Qué escribiste en el grupo nuevo?",
+   "pantalla": "El teléfono entra de golpe con el chat abierto.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "regla",
+   "quien": "elena",
+   "texto": "Preguntaron si creo en ti. Puse: «¿Yo? No». ¡Era para caerles bien!",
+   "pantalla": "En el chat: «¿Tú crees en Jesús?» y su respuesta: «¿Yo? No».",
+   "abre": [
+    "B"
+   ],
+   "cierra": [
+    "A"
+   ]
+  },
+  {
+   "paso": "eleccion",
+   "quien": "elena",
+   "texto": "¡Y funcionó! Ya me invitaron a cenar. ¿Qué importa una letra?",
+   "pantalla": "Llueven corazones y pulgares sobre el chat.",
+   "abre": [
+    "C"
+   ],
+   "cierra": []
+  },
+  {
+   "paso": "escalada",
+   "quien": "elena",
+   "texto": "En la cena quise orar. Me miraron. Bajé las manos. ¡Y se fue otra!",
+   "pantalla": "Tres golpes, uno por frase. Cae la L: queda ENA.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "escalada",
+   "quien": "elena",
+   "texto": "Después se rieron de ti. Y yo... me reí también.",
+   "pantalla": "Se apagan los golpes. Cae otra E, en silencio.",
+   "abre": [],
+   "cierra": [],
+   "silencio": 1.2,
+   "pausa": 1.2
+  },
+  {
+   "paso": "escalada",
+   "quien": "jesus",
+   "texto": "¿Qué queda de tu nombre?",
+   "pantalla": "Primer plano de Jesús, sin enojo.",
+   "abre": [
+    "D"
+   ],
+   "cierra": []
+  },
+  {
+   "paso": "relacion",
+   "quien": "elena",
+   "texto": "Dos letras. Voy a llamar a mi abuela.",
+   "pantalla": "Queda NA. Teléfono: «Llamando a Abuela».",
+   "abre": [],
+   "cierra": [
+    "C"
+   ]
+  },
+  {
+   "paso": "relacion",
+   "quien": "elena",
+   "texto": "Dice... «¿Quién habla?»",
+   "pantalla": "La pantalla: «Número desconocido».",
+   "abre": [
+    "E"
+   ],
+   "cierra": [
+    "D"
+   ],
+   "silencio": 1.0,
+   "pausa": 1.0
+  },
+  {
+   "paso": "humor",
+   "quien": "elena",
+   "texto": "Bueno, «Na» es corto. ¡Cabe en cualquier taza!",
+   "pantalla": "Cae una taza con «NA» escrito.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "humor",
+   "quien": "jesus",
+   "texto": "Yo te sigo llamando Elena.",
+   "pantalla": "La taza se queda quieta. Baja la música.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "climax",
+   "quien": "jesus",
+   "texto": "Pedro me negó tres veces. ¿Sabes qué le pregunté después?",
+   "pantalla": "Tres marcas de luz, una por negación.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "climax",
+   "quien": "elena",
+   "texto": "¿«Por qué lo hiciste»?",
+   "pantalla": "Primer plano de Elena, con miedo a la respuesta.",
+   "abre": [],
+   "cierra": [],
+   "silencio": 0.6,
+   "pausa": 0.6
+  },
+  {
+   "paso": "climax",
+   "quien": "jesus",
+   "texto": "No. Le pregunté si me amaba.",
+   "pantalla": "Silencio. Luz cálida.",
+   "abre": [],
+   "cierra": [],
+   "silencio": 1.4,
+   "pausa": 1.4
+  },
+  {
+   "paso": "climax",
+   "quien": "elena",
+   "texto": "Sí. Te amo. Y lo voy a escribir, aunque me saquen.",
+   "pantalla": "Escribe en el chat: «Sí creo en Él». Pulsa enviar.",
+   "abre": [],
+   "cierra": [
+    "B"
+   ],
+   "silencio": 0.5,
+   "pausa": 0.5
+  },
+  {
+   "paso": "respuesta",
+   "quien": "elena",
+   "texto": "Me sacaron del grupo. Pero... ¡mi nombre!",
+   "pantalla": "«Te eliminaron del grupo». Las letras vuelven una a una: ELENA.",
+   "abre": [],
+   "cierra": [
+    "E"
+   ]
+  },
+  {
+   "paso": "respuesta",
+   "quien": "jesus",
+   "texto": "Nunca dejé de llamarte así.",
+   "pantalla": "Tarjeta con el versículo.",
+   "abre": [],
+   "cierra": []
+  },
+  {
+   "paso": "final_abierto",
+   "quien": "elena",
+   "texto": "Espera. Alguien me escribe: «Yo también creo». ¡Pero su nombre está vacío!",
+   "pantalla": "Mensaje privado. Donde va el nombre, cinco huecos.",
+   "abre": [
+    "F"
+   ],
+   "cierra": []
+  },
+  {
+   "paso": "final_abierto",
+   "quien": "jesus",
+   "texto": "Es quien te enseñó a orar.",
+   "pantalla": "Cara de Elena. Corte seco.",
+   "abre": [],
+   "cierra": []
+  }
+ ]
+}

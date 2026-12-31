@@ -8,7 +8,7 @@ description: Estilo por defecto del usuario para todo video nuevo. Videos vertic
 ## Guion (lo primero y lo mas importante)
 Seguir `guiones/LEEME.md`: elegir una de las cinco estructuras, escribir titulo y miniatura, y pasar `guion.py revisar` antes de ensenar el guion.
 
-## Motor de imagen (usar siempre con Elena y Jesus)
+## Motor de imagen (solo si el usuario lo pide; por defecto se entrega el guion)
 Seguir `motor/LEEME.md`. Vertical u horizontal, boca sincronizada, golpes en la palabra exacta, subtitulos interactivos y cartel mudo. `render.py` y `personajes/film.py` quedan para casos simples o de referencia.
 
 ## Estilo
