@@ -4,7 +4,10 @@ import sys,os,json,subprocess,base64,importlib.util
 H0,D0=sys.argv[2],os.path.abspath(sys.argv[1]); import hacer as h, numpy as np, sintes, wave
 from concurrent.futures import ProcessPoolExecutor
 sp=importlib.util.spec_from_file_location('cfg',f'{h.AQUI}/historias/{H0}/shorts.py'); cfg=importlib.util.module_from_spec(sp); sp.loader.exec_module(cfg); SH=cfg.SHORTS
-O=D0+'/shorts'; os.makedirs(O,exist_ok=True); F,SR=30,48000
+TK=os.environ.get('RED')=='tiktok' # RED=tiktok: el cartel manda a YouTube y sube un poco; salida en shorts_tiktok/
+if TK:
+    for q in SH.values(): q['aviso'].update(txt='HISTORIA COMPLETA EN YOUTUBE',y=1470)
+O=D0+('/shorts_tiktok' if TK else '/shorts'); os.makedirs(O,exist_ok=True); F,SR=30,48000
 for n,s in SH.items():
     for a,b in s['tramos']:
         for q in h.tomas: assert not (a<q['t']<a+.1 or b-.1<q['t']<b),f"{n}: el tramo {a}-{b} deja un fotograma suelto junto a la toma {q['id']} ({q['t']:.2f})"

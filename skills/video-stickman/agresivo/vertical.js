@@ -33,7 +33,7 @@ window.short=(q)=>{let n=0;S.t.forEach((x,i)=>{if(q>=x[0])n=i});const[o,a]=S.t[n
     if(tr!=='corte'&&u<.1){v.fillStyle=`rgba(255,255,255,${.45*(1-u/.1)})`;v.fillRect(0,0,1080,1920)}}
   v.save();v.translate(540,1345);v.scale(.9,.9);v.translate(-960,0);subtitulos(t,0);v.restore();
   // aviso mudo hacia el video largo, 3 s
-  const w=q-S.aviso.t;if(w>0&&w<3){const p=pop(w)*(1-sm((w-2.7)/.3));en(470,1500,p,()=>{cel(box(-400,-58,800,116,58),'#ffffff','#d8d0ee',{dx:12,dy:-10,lw:10});cel(circ(-338,0,40),'#ff3b3b','#a80f1c',{dx:6,dy:-6,lw:7});g.fillStyle='#fff';g.fill(P('M-350 -20L-318 0L-350 20Z'));di(S.aviso.txt,44,3,43,'#1a0d20')})}
+  const w=q-S.aviso.t;if(w>0&&w<3){const p=pop(w)*(1-sm((w-2.7)/.3));en(470,S.aviso.y||1500,p,()=>{cel(box(-400,-58,800,116,58),'#ffffff','#d8d0ee',{dx:12,dy:-10,lw:10});cel(circ(-338,0,40),'#ff3b3b','#a80f1c',{dx:6,dy:-6,lw:7});g.fillStyle='#fff';g.fill(P('M-350 -20L-318 0L-350 20Z'));di(S.aviso.txt,44,3,43,'#1a0d20')})}
   const fin=S.dur-q;if(fin<.1){v.fillStyle=`rgba(0,0,0,${1-fin/.1})`;v.fillRect(0,0,1080,1920)}
   g=g0};
 }
