@@ -145,7 +145,7 @@ async function planScenes(beats, aiTextService, logger) {
     for (let start = 0; start < beats.length; start += 12) {
       const batch = beats.slice(start, start + 12);
       const prompt = `You are the storyboard artist of a stick-figure video. For each narration line, describe one drawing that shows what it says. Do not rewrite the lines.
-Return only valid JSON: {"scenes":[{"shot":"wide|close","actors":[{"who":"${WHO.join('|')}","pose":"${Object.keys(POSES).join('|')}","mood":"${MOODS.join('|')}","x":0.35,"facing":"right|left"}],"props":[{"type":"${PROPS.join('|')}","x":0.75,"size":1,"sky":false}]}]}
+Return only valid JSON: {"scenes":[{"description":"in English, what the picture shows: who, expression, action, place, key objects; thought bubbles when someone imagines something","shot":"wide|close","actors":[{"who":"${WHO.join('|')}","pose":"${Object.keys(POSES).join('|')}","mood":"${MOODS.join('|')}","x":0.35,"facing":"right|left"}],"props":[{"type":"${PROPS.join('|')}","x":0.75,"size":1,"sky":false}]}]}
 Exactly ${batch.length} scenes, same order. "hero" is the protagonist (the "you" of the narration). Vary shot, pose and position between neighbors. One clear focal point. x goes from 0 (left) to 1 (right). size goes from 0.4 to 2.5: make things bigger as the story escalates.
 Story so far: ${beats.slice(Math.max(0, start - 4), start).map(beat => beat.text).join(' ')}
 Lines:
@@ -154,7 +154,9 @@ ${batch.map((beat, index) => `${index + 1}. ${beat.text}`).join('\n')}`;
         const response = String(await aiTextService.generateText(prompt, { maxTokens: 2500, temperature: 0.4 }));
         const parsed = JSON.parse(response.match(/\{[\s\S]*\}/)[0]);
         batch.forEach((_, index) => {
-          if (parsed.scenes?.[index]) scenes[start + index] = normalizeScene(parsed.scenes[index]);
+          if (parsed.scenes?.[index]) {
+            scenes[start + index] = { ...normalizeScene(parsed.scenes[index]), description: String(parsed.scenes[index].description || '').trim().slice(0, 600) };
+          }
         });
       } catch (error) {
         logger?.warn?.(`Stickman storyboard failed for lines ${start + 1}-${start + batch.length}; using default poses: ${error.message}`);
@@ -170,13 +172,37 @@ async function renderScene(scene, outputPath, { width = 1920, height = 1080 } = 
   return outputPath;
 }
 
-async function renderStickmanFrames({ script, aiTextService, outputDir, prefix, size, logger }) {
+// The look of the AI-generated frames. Without a reference picture this text alone defines the hero.
+// STICKMAN_LOOK: "color" (full color) or "ink" (black and white with color accents).
+const CHARACTERS = 'Characters are white stick-figure people with round heads, very large expressive eyes, clear eyebrows and mouths, thin white limbs and rounded hands, wearing simple clothes.';
+const LOOKS = {
+  color: `Bright 2D cartoon illustration, thick black outlines, soft cel shading, saturated colors, detailed but softly blurred background. ${CHARACTERS}`,
+  ink: `Black and white 2D cartoon illustration, bold black ink outlines, flat white fills, simple light-gray background. Only the one to three objects that matter most to the story are in full color; everything else stays black, white and gray. ${CHARACTERS}`
+};
+const HERO = 'The protagonist has spiky white hair, a white hoodie and a black backpack.';
+
+function imagePrompt(beat, scene, hasReference) {
+  const look = LOOKS[String(process.env.STICKMAN_LOOK || 'color').toLowerCase()] || LOOKS.color;
+  return `${look} ${HERO}${hasReference ? ' Match the drawing style and the protagonist of the reference image exactly, but compose a new scene; do not copy its objects, text or layout.' : ''}
+Scene: ${scene.description || beat.text}
+It illustrates this narration (do not write it in the picture): "${beat.text}"
+One clear focal point. Only short signs or price tags the scene needs, spelled correctly in the language of the narration. No captions, subtitles, watermarks, brand names or logos.`;
+}
+
+async function renderStickmanFrames({ script, aiTextService, outputDir, prefix, size, logger, generateImage, reference }) {
   const beats = narrationBeats(script);
   const scenes = await planScenes(beats, aiTextService, logger);
   const frames = [];
   for (const [index, beat] of beats.entries()) {
     const framePath = path.join(outputDir, `${prefix}_${String(index).padStart(3, '0')}.png`);
-    await renderScene(scenes[index], framePath, size);
+    if (generateImage) {
+      // The first frame becomes the reference when none was supplied, to keep one character.
+      const anchor = reference || frames[0]?.path;
+      await generateImage(imagePrompt(beat, scenes[index], Boolean(anchor)), framePath, { references: anchor ? [anchor] : [], size });
+      await fs.writeFile(framePath, await sharp(framePath).resize(size.width, size.height, { fit: 'cover' }).png().toBuffer());
+    } else {
+      await renderScene(scenes[index], framePath, size);
+    }
     frames.push({ ...beat, path: framePath });
   }
   return frames;
@@ -191,4 +217,4 @@ function frameDurations(frames, totalSeconds) {
 
 const isStickman = script => String(script?.metadata?.strategy?.contentType || '').toLowerCase() === 'stickman';
 
-module.exports = { renderStickmanFrames, renderScene, fallbackScene, normalizeScene, narrationBeats, frameDurations, isStickman, sceneSvg };
+module.exports = { renderStickmanFrames, renderScene, fallbackScene, normalizeScene, narrationBeats, frameDurations, isStickman, sceneSvg, imagePrompt };

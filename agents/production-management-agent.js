@@ -3,7 +3,7 @@ const fs = require('fs').promises;
 const { Logger } = require('../utils/logger');
 const { AIVideoGenerator } = require('../utils/ai-video-generator');
 const { AITextService } = require('../utils/ai-text-service');
-const { renderStickmanFrames, renderScene, fallbackScene, narrationBeats, frameDurations, isStickman } = require('../utils/stickman-art');
+const { renderStickmanFrames, renderScene, fallbackScene, narrationBeats, frameDurations, isStickman, imagePrompt } = require('../utils/stickman-art');
 const { SceneRepairService } = require('../utils/scene-repair-service');
 
 class ProductionManagementAgent {
@@ -226,14 +226,31 @@ class ProductionManagementAgent {
     return process.env.VIDEO_ASPECT_RATIO === '9:16' ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 };
   }
 
+  // AI drawings by default; STICKMAN_ART=local keeps the free, simple code drawings.
+  stickmanImageGenerator() {
+    if (process.env.STICKMAN_ART === 'local') return null;
+    const generator = this.aiVideoGenerator;
+    if (!generator.openai && !generator.gemini) {
+      throw new Error('Stickman drawings need an OpenAI or Gemini image provider (or set STICKMAN_ART=local for simple drafts)');
+    }
+    return (prompt, imagePath, options) => generator.generateImage(prompt, imagePath, options);
+  }
+
   async processThumbnail(thumbnail, script) {
     if (isStickman(script)) {
       const size = { width: 1280, height: 720 };
       const thumbnailPath = path.join(this.dataRoot || path.join(__dirname, '..', 'data'), 'assets', `thumbnail_stickman_${Date.now()}.png`);
       const scene = fallbackScene(8, 10);
       scene.shot = 'close';
-      await renderScene(scene, thumbnailPath, size);
-      return { path: thumbnailPath, originalPath: thumbnail?.path, dimensions: size, fileSize: (await fs.stat(thumbnailPath)).size, generatedWith: 'local-stickman' };
+      const generateImage = this.stickmanImageGenerator();
+      if (generateImage) {
+        const reference = process.env.STICKMAN_STYLE_REFERENCE;
+        const beat = { text: script.hook?.text || script.title };
+        await generateImage(imagePrompt(beat, {}, Boolean(reference)), thumbnailPath, { references: reference ? [reference] : [], size });
+      } else {
+        await renderScene(scene, thumbnailPath, size);
+      }
+      return { path: thumbnailPath, originalPath: thumbnail?.path, dimensions: size, fileSize: (await fs.stat(thumbnailPath)).size, generatedWith: process.env.STICKMAN_ART === 'local' ? 'local-stickman' : 'AI' };
     }
 
     try {
@@ -370,13 +387,15 @@ class ProductionManagementAgent {
       outputDir: path.join(this.dataRoot || path.join(__dirname, '..', 'data'), 'assets'),
       prefix: `stickman_${productionData.id}`,
       size,
-      logger: this.logger
+      logger: this.logger,
+      generateImage: this.stickmanImageGenerator(),
+      reference: process.env.STICKMAN_STYLE_REFERENCE || null
     });
     // One key drawing per script part, matching the scenes used for review and repair.
     const visualAssets = frames.filter((frame, index) => frame.group !== frames[index - 1]?.group).map(frame => frame.path);
     productionData.assets.video = {
       visualAssets, stickmanFrames: frames, size, duration: productionData.estimatedDuration,
-      format: 'mp4', resolution: `${size.width}x${size.height}`, fps: 30, generatedWith: 'local-stickman'
+      format: 'mp4', resolution: `${size.width}x${size.height}`, fps: 30, generatedWith: process.env.STICKMAN_ART === 'local' ? 'local-stickman' : 'AI'
     };
     productionData.timeline.videoGenerated = new Date().toISOString();
     return visualAssets;

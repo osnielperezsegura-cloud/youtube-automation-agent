@@ -507,15 +507,15 @@ class AIVideoGenerator {
     }
   }
 
-  async generateImage(prompt, imagePath) {
+  async generateImage(prompt, imagePath, options = {}) {
     await fs.mkdir(path.dirname(imagePath), { recursive: true });
 
     const providers = [];
     if (this.openai) {
-      providers.push({ name: 'OpenAI', model: this.openaiImageModel(), run: () => this.generateOpenAIImage(prompt, imagePath) });
+      providers.push({ name: 'OpenAI', model: this.openaiImageModel(), run: () => this.generateOpenAIImage(prompt, imagePath, options) });
     }
     if (this.gemini) {
-      providers.push({ name: 'Gemini', model: this.geminiImageModel(), run: () => this.generateGeminiImage(prompt, imagePath) });
+      providers.push({ name: 'Gemini', model: this.geminiImageModel(), run: () => this.generateGeminiImage(prompt, imagePath, options) });
     }
     if (!providers.length) {
       throw new Error('No image generation provider configured');
@@ -549,14 +549,23 @@ class AIVideoGenerator {
     return process.env.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-image';
   }
 
-  async generateOpenAIImage(prompt, imagePath) {
-    const response = await this.openai.images.generate({
+  async generateOpenAIImage(prompt, imagePath, { references = [], size } = {}) {
+    const request = {
       model: this.openaiImageModel(),
       prompt: prompt,
       n: 1,
-      size: "1536x1024",
+      size: size && size.height > size.width ? "1024x1536" : "1536x1024",
       quality: "high",
-    });
+    };
+    let response;
+    if (references.length) {
+      const { toFile } = require('openai');
+      const image = await Promise.all(references.map(async file =>
+        toFile(await sharp(file).png().toBuffer(), 'reference.png', { type: 'image/png' })));
+      response = await this.openai.images.edit({ ...request, image });
+    } else {
+      response = await this.openai.images.generate(request);
+    }
 
     if (response.data[0].b64_json) {
       const buffer = Buffer.from(response.data[0].b64_json, 'base64');
@@ -568,16 +577,20 @@ class AIVideoGenerator {
     return imagePath;
   }
 
-  async generateGeminiImage(prompt, imagePath) {
+  async generateGeminiImage(prompt, imagePath, { references = [], size } = {}) {
     const model = this.geminiImageModel();
 
     const response = await this.gemini.models.generateContent({
       model,
-      contents: prompt,
+      contents: references.length
+        ? [{ text: prompt }, ...await Promise.all(references.map(async file => ({
+          inlineData: { mimeType: 'image/png', data: (await sharp(file).png().toBuffer()).toString('base64') }
+        })))]
+        : prompt,
       config: {
         responseModalities: ['IMAGE'],
         imageConfig: {
-          aspectRatio: '16:9',
+          aspectRatio: size && size.height > size.width ? '9:16' : '16:9',
           imageSize: '1K'
         }
       }
@@ -649,7 +662,7 @@ class AIVideoGenerator {
       if (isStickman(script) && options.stickmanFrames?.length) {
         const produced = await this.generateStickmanVideo(script, audioPath, outputPath, options);
         this.lastVideoResult = {
-          requestedProvider: 'slideshow', actualProvider: 'slideshow', model: 'local-stickman',
+          requestedProvider: 'slideshow', actualProvider: 'slideshow', model: 'local-ffmpeg',
           mode: 'stickman', generatedSeconds: 0, tasks: [], scenes: []
         };
         return produced;
@@ -805,7 +818,7 @@ class AIVideoGenerator {
     if (!(await checkFFmpeg())) throw new Error(ffmpegInstallHint());
     const duration = await this.resolveSlideshowDuration(script, audioPath);
     const durations = frameDurations(options.stickmanFrames, duration);
-    const segments = options.stickmanFrames.map((frame, index) => ({ type: 'image', path: frame.path, duration: durations[index] }));
+    const segments = options.stickmanFrames.map((frame, index) => ({ type: 'image', path: frame.path, duration: durations[index], motion: true }));
     const visualPath = outputPath.replace(/\.mp4$/i, '_visual.mp4');
     await this.renderMediaTimeline(segments, visualPath, options.size);
     await this.addAudioToVideo(visualPath, audioPath, outputPath, options);
@@ -817,13 +830,15 @@ class AIVideoGenerator {
     const args = ['-y'];
     for (const segment of segments) {
       const duration = Number(segment.duration).toFixed(2);
-      if (segment.type === 'image') args.push('-loop', '1', '-t', duration, '-framerate', '30', '-i', segment.path);
+      if (segment.motion) args.push('-i', segment.path);
+      else if (segment.type === 'image') args.push('-loop', '1', '-t', duration, '-framerate', '30', '-i', segment.path);
       // Loop short clips to fill their slot, but bound the input: an unbounded
       // -stream_loop keeps FFmpeg decoding long after trim has what it needs.
       else args.push('-stream_loop', '-1', '-t', duration, '-i', segment.path);
     }
-    const filters = segments.map((segment, index) =>
-      `[${index}:v]scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2:black,fps=30,format=yuv420p,trim=duration=${Number(segment.duration).toFixed(2)},setpts=PTS-STARTPTS[v${index}]`
+    const filters = segments.map((segment, index) => segment.motion
+      ? this.buildKenBurnsFilter(index, Number(segment.duration) * 30, width, height, index).replace(`[s${index}]`, `[v${index}]`)
+      : `[${index}:v]scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2:black,fps=30,format=yuv420p,trim=duration=${Number(segment.duration).toFixed(2)},setpts=PTS-STARTPTS[v${index}]`
     );
     filters.push(`${segments.map((_, index) => `[v${index}]`).join('')}concat=n=${segments.length}:v=1:a=0[vout]`);
     args.push('-filter_complex', filters.join(';'), '-map', '[vout]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', outputPath);
