@@ -9,3 +9,10 @@ Regla para todos los videos, en cualquier estilo y siempre que sea posible:
 - Subtitulos interactivos: grupos de hasta 3 palabras, la palabra que suena resaltada y saltando, palabras clave con color e icono. Nunca tapar caras ni pisarse entre si.
 - Graficos mejorados: fondos con color, luz y profundidad, sombras, particulas y varios planos por escena. Nada de fondos planos o vacios.
 - En momentos emotivos se baja la intensidad (menos golpes y sin bateria), sin quitar los subtitulos.
+
+Titulos y miniaturas (todos los videos):
+- Titulo: una pregunta, dilema o posibilidad que se quiera resolver, facil de imaginar («¿Y si pudieras...?»). Plantea la premisa, nunca cuenta el giro ni el final.
+- Miniatura: el conflicto principal en una sola idea visual, con contraste claro (antes/despues, poco/mucho, miedo/valor, dos cifras o dos palabras). Pocos personajes, objetos y texto; caras visibles.
+- Titulo y miniatura se complementan: no repiten la misma frase ni revelan el giro.
+- El video muestra pronto el conflicto prometido, aumenta las consecuencias y al final responde a la pregunta del titulo.
+- Es una hipotesis: comprobarla con CTR y retencion del canal.
