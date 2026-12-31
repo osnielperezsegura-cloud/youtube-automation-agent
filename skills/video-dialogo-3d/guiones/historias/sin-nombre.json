@@ -1,4 +1,5 @@
 {
+ "aprobado": true,
  "estructura": "dilema",
  "segundos": 60,
  "titulo": "¿Negarías tu fe para que te acepten?",
@@ -24,7 +25,7 @@
  "pregunta_titulo": "B",
  "misterio": {
   "pregunta": "F",
-  "respuesta": "Ruth, su maestra de la iglesia cuando era niña. Trabaja con ese grupo y lleva años ocultando su fe por miedo a perder el empleo (propuesta)."
+  "respuesta": "Ruth, su maestra de la iglesia cuando era niña. Trabaja con ese grupo y lleva años ocultando su fe por miedo a perder el empleo."
  },
  "pistas": [
   {
