@@ -434,74 +434,74 @@
  },
  {
   "date": "12-31",
-  "tag": "GUÁRDALO PARA TODO EL AÑO",
+  "tag": "ORACIÓN PARA ESTA NOCHE",
   "hook": [
-   "EMPIEZA 2027",
-   "CON ESTAS"
+   "ANTES DE QUE",
+   "ACABE EL AÑO,"
   ],
   "hi": [
-   "5",
-   "PROMESAS"
+   "ORA",
+   "ESTO"
   ],
   "chips": [
-   "lo nuevo",
-   "dirección",
-   "valor",
-   "compañía",
-   "fuerza"
+   "gracias",
+   "ayuda",
+   "bendición",
+   "sabiduría",
+   "cuidado"
   ],
   "slides": [
    {
-    "pre": "Para 2027",
-    "feeling": "LO NUEVO",
-    "icon": "estrella",
-    "tint": "#FFB347",
-    "verse": "He aquí que yo hago cosa nueva; pronto saldrá a luz.",
-    "ref": "Isaías 43:19",
-    "action": "Dale espacio a lo nuevo."
-   },
-   {
-    "pre": "Para 2027",
-    "feeling": "DIRECCIÓN",
-    "icon": "camino",
-    "tint": "#3FC1C9",
-    "verse": "Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.",
-    "ref": "Proverbios 16:3",
-    "action": "Pon tus metas en sus manos."
-   },
-   {
-    "pre": "Para 2027",
-    "feeling": "VALOR",
-    "icon": "escudo",
-    "tint": "#5B8CFF",
-    "verse": "Esfuérzate y sé valiente; no temas ni desmayes.",
-    "ref": "Josué 1:9",
-    "action": "Da el paso que has pospuesto."
-   },
-   {
-    "pre": "Para 2027",
-    "feeling": "COMPAÑÍA",
-    "icon": "luna",
-    "tint": "#9B6BFF",
-    "verse": "Y Jehová va delante de ti; él estará contigo, no te dejará, ni te desamparará.",
-    "ref": "Deuteronomio 31:8",
-    "action": "Él ya está en tu mañana."
-   },
-   {
-    "pre": "Para 2027",
-    "feeling": "FUERZA",
+    "pre": "Señor,",
+    "feeling": "GRACIAS",
     "icon": "corazonvivo",
     "tint": "#FF6B8B",
-    "verse": "Todo lo puedo en Cristo que me fortalece.",
-    "ref": "Filipenses 4:13",
-    "action": "No es con tus solas fuerzas."
+    "verse": "Bendice, alma mía, a Jehová, y no olvides ninguno de sus beneficios.",
+    "ref": "Salmos 103:2",
+    "action": "Nombra una cosa buena de este año."
+   },
+   {
+    "pre": "Señor,",
+    "feeling": "ME AYUDASTE",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "Hasta aquí nos ayudó Jehová.",
+    "ref": "1 Samuel 7:12",
+    "action": "Recuerda lo que creíste no superar."
+   },
+   {
+    "pre": "Señor,",
+    "feeling": "CORONASTE\nEL AÑO",
+    "icon": "estrella",
+    "tint": "#FFB347",
+    "verse": "Tú coronas el año con tus bienes, y tus nubes destilan grosura.",
+    "ref": "Salmos 65:11",
+    "action": "Agradece también lo pequeño."
+   },
+   {
+    "pre": "Señor,",
+    "feeling": "ENSÉÑAME",
+    "icon": "camino",
+    "tint": "#3FC1C9",
+    "verse": "Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría.",
+    "ref": "Salmos 90:12",
+    "action": "Pídele sabiduría para 2027."
+   },
+   {
+    "pre": "Señor,",
+    "feeling": "GUÁRDAME",
+    "icon": "luna",
+    "tint": "#9B6BFF",
+    "verse": "Jehová guardará tu salida y tu entrada desde ahora y para siempre.",
+    "ref": "Salmos 121:8",
+    "action": "Entrégale a los tuyos por nombre."
    }
   ],
   "end": [
-   "Feliz",
-   "Año Nuevo"
+   "Amén y",
+   "Feliz 2027"
   ],
-  "send": "a alguien con quien quieres empezar el año",
-  "caption": "Guarda estas 5 promesas para todo 2027 🙌\n\n¿Cuál es la tuya? Escríbela.\n\n#FelizAñoNuevo #PromesasDeDios #FeEnDios"
+  "send": "a quien quieres tener cerca este año",
+  "caption": "Antes de que acabe el año, haz esta oración conmigo 🙏\n\n¿Por qué le das gracias a Dios hoy? Escríbelo abajo.\n\n#FinDeAño #Gratitud #Oración"
  }
 ]

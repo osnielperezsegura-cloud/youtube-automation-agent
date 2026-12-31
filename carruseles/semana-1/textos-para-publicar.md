@@ -62,8 +62,8 @@ Los grandes de la Biblia también tuvieron días muy oscuros 🤍
 
 ## 31 de diciembre
 
-Guarda estas 5 promesas para todo 2027 🙌
+Antes de que acabe el año, haz esta oración conmigo 🙏
 
-¿Cuál es la tuya? Escríbela.
+¿Por qué le das gracias a Dios hoy? Escríbelo abajo.
 
-#FelizAñoNuevo #PromesasDeDios #FeEnDios
+#FinDeAño #Gratitud #Oración
