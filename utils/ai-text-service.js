@@ -12,6 +12,21 @@ const GEMINI_DEFAULT_MODEL = GEMINI_MODELS[0];
 // Floor for the single retry after a thinking model exhausts a small budget.
 const GEMINI_THINKING_RETRY_MIN_TOKENS = 1024;
 
+// Google's OpenAI-compatible endpoint takes the key as "Authorization: Bearer".
+// GEMINI_AUTH=bearer selects it for setups (such as a credential-injecting
+// proxy) that cannot send x-goog-api-key. It covers text only: the native
+// image, speech and video endpoints reject API keys sent this way.
+const GEMINI_BEARER_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/';
+
+function geminiUsesBearer() {
+  return String(process.env.GEMINI_AUTH || '').trim().toLowerCase() === 'bearer';
+}
+
+// Gemini 3.5+ and Gemini 4 reject or deprecate sampling parameters.
+function geminiRejectsTemperature(model) {
+  return /^gemini-(?:3\.(?:[5-9]|\d{2,})|[4-9]|\d{2,})[.-]/.test(model);
+}
+
 const PROVIDERS = {
   openai: {
     name: 'OpenAI',
@@ -98,6 +113,7 @@ class AITextService {
     this.logger = new Logger('AITextService');
     this.client = null;
     this.gemini = null;
+    this.geminiBearer = false;
     this.model = null;
     this.defaultModel = null;
     this.providerName = null;
@@ -170,6 +186,16 @@ class AITextService {
   }
 
   _initGemini(apiKey, model) {
+    if (geminiUsesBearer()) {
+      this._initOpenAICompatible(
+        { name: 'Google Gemini', baseURL: GEMINI_BEARER_BASE_URL, defaultModel: GEMINI_DEFAULT_MODEL },
+        apiKey,
+        model
+      );
+      this.geminiBearer = true;
+      return;
+    }
+
     try {
       const { GoogleGenAI } = require('@google/genai');
       this.gemini = new GoogleGenAI({ apiKey });
@@ -195,7 +221,7 @@ class AITextService {
 
     if (this.gemini) {
       const config = { maxOutputTokens: maxTokens };
-      if (!/^gemini-(?:3\.(?:[5-9]|\d{2,})|[4-9]|\d{2,})[.-]/.test(model)) config.temperature = temperature;
+      if (!geminiRejectsTemperature(model)) config.temperature = temperature;
       let response = await this.gemini.models.generateContent({
         model,
         contents: prompt,
@@ -224,6 +250,10 @@ class AITextService {
 
     if (!this.client) {
       throw new Error('No AI text provider configured');
+    }
+
+    if (this.geminiBearer) {
+      return this._generateGeminiBearer(model, prompt, maxTokens, temperature);
     }
 
     const params = {
@@ -278,6 +308,33 @@ class AITextService {
     throw lastError;
   }
 
+  async _generateGeminiBearer(model, prompt, maxTokens, temperature) {
+    const request = {
+      model,
+      messages: [{ role: 'user', content: prompt }],
+      max_completion_tokens: maxTokens,
+    };
+    if (!geminiRejectsTemperature(model)) request.temperature = temperature;
+
+    let response = await this.client.chat.completions.create(request);
+    let choice = response?.choices?.[0];
+    // Same thinking-budget retry as the native path.
+    if (!this._hasText(choice?.message?.content) && choice?.finish_reason === 'length') {
+      response = await this.client.chat.completions.create({
+        ...request,
+        max_completion_tokens: Math.max(maxTokens * 4, GEMINI_THINKING_RETRY_MIN_TOKENS),
+      });
+      choice = response?.choices?.[0];
+    }
+
+    const text = choice?.message?.content;
+    if (!this._hasText(text)) {
+      const finishReason = { length: 'MAX_TOKENS', content_filter: 'SAFETY' }[choice?.finish_reason] || choice?.finish_reason;
+      throw new Error(this._geminiEmptyResponseMessage({ candidates: [{ finishReason }] }));
+    }
+    return text;
+  }
+
   _hasText(text) {
     return typeof text === 'string' && text.trim().length > 0;
   }
@@ -323,4 +380,4 @@ class AITextService {
   }
 }
 
-module.exports = { AITextService, PROVIDERS, GEMINI_MODELS, GEMINI_DEFAULT_MODEL };
+module.exports = { AITextService, PROVIDERS, GEMINI_MODELS, GEMINI_DEFAULT_MODEL, geminiUsesBearer };

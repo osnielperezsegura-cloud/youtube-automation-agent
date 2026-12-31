@@ -23,6 +23,10 @@ Use `npm run walkthrough` to save a preset. For a custom model on a fresh instal
 | [Ollama](https://ollama.com/) | `OLLAMA_MODEL` · Default `llama3.3`<br>[`gemma4:e4b`](https://ollama.com/library/gemma4), [`qwen4:35b-a3b`](https://ollama.com/library/qwen4), [`llama4:scout`](https://ollama.com/library/llama4) |
 | Local server | `LOCAL_LLM_BASE_URL` · Default `local-model`<br>For LM Studio, vLLM or llama.cpp, set `LOCAL_LLM_MODEL` to your served ID. |
 
+### Gemini with Bearer authentication
+
+Set `GEMINI_AUTH=bearer` to send the Gemini key as `Authorization: Bearer` through Google’s OpenAI-compatible endpoint. Use it when a proxy injects the key that way; `GEMINI_API_KEY` can then hold a placeholder such as `proxy-injected`. Behind an `HTTPS_PROXY`, also export `NODE_USE_ENV_PROXY=1` before starting Node. This mode covers text only: Gemini images, narration and video are disabled, so configure another provider for those.
+
 ### Claude via OpenRouter
 
 Use the provider prefix with [Anthropic’s current family](https://platform.claude.com/docs/en/models/overview). The walkthrough includes [`anthropic/claude-fable-5.2`](https://openrouter.ai/anthropic/claude-fable-5.2) and [`anthropic/claude-sonnet-5.5`](https://openrouter.ai/anthropic/claude-sonnet-5.5). For environment-only OpenRouter setup, `AI_MODEL` also accepts [`anthropic/claude-opus-5.5`](https://openrouter.ai/anthropic/claude-opus-5.5) or [`anthropic/claude-haiku-5.5`](https://openrouter.ai/anthropic/claude-haiku-5.5).

@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const fs = require('fs').promises;
 const path = require('path');
 const axios = require('axios');
+const { geminiUsesBearer } = require('./ai-text-service');
 const Replicate = require('replicate');
 
 const DEFAULT_PROVIDER_ORDER = ['seedance', 'minimax_h3', 'google_omni', 'kling', 'wan', 'slideshow'];
@@ -216,7 +217,7 @@ class GoogleOmniProvider extends VideoProvider {
     });
     const key = options.apiKey || creds.gemini?.apiKey || process.env.GEMINI_API_KEY;
     if (options.client) this.client = options.client;
-    else if (key) {
+    else if (key && !geminiUsesBearer()) {
       const { GoogleGenAI } = require('@google/genai');
       this.client = new GoogleGenAI({ apiKey: key });
     }

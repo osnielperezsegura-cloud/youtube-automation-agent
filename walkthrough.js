@@ -10,7 +10,8 @@ const {
   AITextService,
   PROVIDERS,
   GEMINI_MODELS,
-  GEMINI_DEFAULT_MODEL
+  GEMINI_DEFAULT_MODEL,
+  geminiUsesBearer
 } = require('./utils/ai-text-service');
 const { Database } = require('./database/db');
 const { checkFFmpeg, ffmpegInstallHint } = require('./utils/ffmpeg');
@@ -617,8 +618,8 @@ class SetupWalkthrough {
     const creds = this.cm.credentials;
 
     const hasText = this.cm.hasAITextProvider();
-    const hasGemini = Boolean(creds.gemini?.apiKey || process.env.GEMINI_API_KEY);
-    const hasMedia = Boolean(creds.openai?.apiKey || process.env.OPENAI_API_KEY || hasGemini);
+    const hasGeminiMedia = !geminiUsesBearer() && Boolean(creds.gemini?.apiKey || process.env.GEMINI_API_KEY);
+    const hasMedia = Boolean(creds.openai?.apiKey || process.env.OPENAI_API_KEY || hasGeminiMedia);
     const hasFFmpeg = await checkFFmpeg();
     const hasUpload = Boolean(creds.youtube && this.cm.tokens.youtube);
     const videoProviders = new VideoProviderRegistry(creds).list();

@@ -19,6 +19,7 @@ const {
 } = require('./audio-mastering-service');
 
 const execFileAsync = promisify(execFile);
+const { geminiUsesBearer } = require('./ai-text-service');
 const DEFAULT_OPENAI_IMAGE_MODEL = 'gpt-image-2.6-flare';
 
 // Turns an image provider SDK error into one readable line that leads with the
@@ -101,7 +102,9 @@ class AIVideoGenerator {
 
     // Gemini media generation (images + native TTS) — free-tier alternative to OpenAI
     const geminiKey = resolvedCredentials.gemini?.apiKey || process.env.GEMINI_API_KEY;
-    if (geminiKey) {
+    if (geminiKey && geminiUsesBearer()) {
+      this.logger.warn('GEMINI_AUTH=bearer covers text only - Gemini images and TTS are disabled');
+    } else if (geminiKey) {
       try {
         const { GoogleGenAI } = require('@google/genai');
         this.gemini = new GoogleGenAI({ apiKey: geminiKey });

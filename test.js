@@ -49,6 +49,7 @@ class SystemTest {
       { name: 'AI Text Service Token Compatibility', test: () => this.testAITextServiceTokenParams() },
       { name: 'Placeholder Scheduling Guard', test: () => this.testPlaceholderSchedulingGuard() },
       { name: 'FFmpeg Resolution', test: () => this.testFFmpegResolution() },
+      { name: 'Gemini Bearer Authentication', test: () => this.testGeminiBearerAuth() },
       { name: 'Gemini Media Provider Selection', test: () => this.testGeminiMediaProvider() },
       { name: 'Slideshow Duration Selection', test: () => this.testSlideshowDurationSelection() },
       { name: 'Slideshow Renderer', test: () => this.testSlideshowRenderer() },
@@ -2957,6 +2958,54 @@ class SystemTest {
     }
 
     this.logger.info(`FFmpeg resolution test completed (binary: ${ffmpegPath}, available: ${available})`);
+  }
+
+  async testGeminiBearerAuth() {
+    const { AITextService } = require('./utils/ai-text-service');
+    const { AIVideoGenerator } = require('./utils/ai-video-generator');
+    const { VideoProviderRegistry } = require('./utils/video-providers');
+    const savedAuth = process.env.GEMINI_AUTH;
+    const credentials = { gemini: { apiKey: 'proxy-injected', model: 'gemini-3.8-flash' } };
+
+    try {
+      process.env.GEMINI_AUTH = 'bearer';
+      const service = new AITextService(credentials);
+      const calls = [];
+      const replies = [];
+      service.client = new (require('openai'))({
+        apiKey: service.client.apiKey,
+        baseURL: service.client.baseURL,
+        fetch: async (url, init) => {
+          calls.push({ url: String(url), auth: new globalThis.Headers(init.headers).get('authorization'), body: JSON.parse(init.body) });
+          return new globalThis.Response(JSON.stringify({ choices: [replies.shift()] }), { headers: { 'content-type': 'application/json' } });
+        }
+      });
+
+      replies.push({ finish_reason: 'length', message: {} }, { finish_reason: 'stop', message: { content: 'READY' } });
+      const text = await service.generateText('prompt', { maxTokens: 16 });
+      if (text !== 'READY' || calls.length !== 2 || calls[1].body.max_completion_tokens < 1024) {
+        throw new Error('Bearer mode did not retry an exhausted thinking budget');
+      }
+      if (calls[0].url !== 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' || calls[0].auth !== 'Bearer proxy-injected') {
+        throw new Error('Bearer mode did not use the OpenAI-compatible endpoint with Bearer auth');
+      }
+      if (calls[0].body.temperature !== undefined) throw new Error('Bearer mode sent temperature to a model that rejects it');
+
+      replies.push({ finish_reason: 'content_filter', message: {} });
+      const blocked = await service.generateText('prompt').catch(error => error.message);
+      if (!/blocked the response/.test(blocked)) throw new Error('Bearer mode hid a safety block');
+
+      const omni = () => new VideoProviderRegistry(credentials).list().find(provider => provider.id === 'google_omni').available;
+      if (new AIVideoGenerator(credentials).gemini || omni()) {
+        throw new Error('Bearer mode must not offer Gemini media, which rejects Bearer keys');
+      }
+      delete process.env.GEMINI_AUTH;
+      if (!new AITextService(credentials).gemini || !new AIVideoGenerator(credentials).gemini || !omni()) {
+        throw new Error('The default Gemini path changed');
+      }
+    } finally {
+      if (savedAuth === undefined) delete process.env.GEMINI_AUTH; else process.env.GEMINI_AUTH = savedAuth;
+    }
   }
 
   async testGeminiMediaProvider() {

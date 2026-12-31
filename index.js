@@ -26,7 +26,7 @@ const { SceneRepairService } = require('./utils/scene-repair-service');
 const { ShortsRepurposingService } = require('./utils/shorts-repurposing-service');
 const { AudienceEngagementService } = require('./utils/audience-engagement-service');
 const { GrowthExperimentService } = require('./utils/growth-experiment-service');
-const { AITextService } = require('./utils/ai-text-service');
+const { AITextService, geminiUsesBearer } = require('./utils/ai-text-service');
 const { DiscoverabilityService } = require('./utils/discoverability-service');
 const { listRecipes, applyRecipeToGeneration } = require('./utils/channel-recipes');
 const { listCaptionStyles, isValidCaptionStyle } = require('./utils/kinetic-captions-service');
@@ -416,8 +416,8 @@ class YouTubeAutomationAgent {
     const creds = this.credentials.credentials || {};
 
     const hasText = this.credentials.hasAITextProvider();
-    const hasGemini = Boolean(creds.gemini?.apiKey || process.env.GEMINI_API_KEY);
-    const hasImages = Boolean(creds.openai?.apiKey || process.env.OPENAI_API_KEY || hasGemini);
+    const hasGeminiMedia = !geminiUsesBearer() && Boolean(creds.gemini?.apiKey || process.env.GEMINI_API_KEY);
+    const hasImages = Boolean(creds.openai?.apiKey || process.env.OPENAI_API_KEY || hasGeminiMedia);
     const hasElevenLabs = Boolean(
       (creds.elevenLabs?.apiKey || process.env.ELEVENLABS_API_KEY) &&
       (creds.elevenLabs?.voiceId || process.env.ELEVENLABS_VOICE_ID)
@@ -425,7 +425,7 @@ class YouTubeAutomationAgent {
     const hasTTS = Boolean(
       creds.openai?.apiKey || process.env.OPENAI_API_KEY ||
       hasElevenLabs ||
-      hasGemini ||
+      hasGeminiMedia ||
       this.credentials.hasLocalTTSProvider()
     );
     const hasStockBRoll = Boolean(creds.pexels?.apiKey || process.env.PEXELS_API_KEY || creds.pixabay?.apiKey || process.env.PIXABAY_API_KEY);
