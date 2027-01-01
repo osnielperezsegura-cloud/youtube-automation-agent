@@ -67,3 +67,13 @@ Antes de que acabe el año, haz esta oración conmigo 🙏
 ¿Por qué le das gracias a Dios hoy? Escríbelo abajo.
 
 #FinDeAño #Gratitud #Oración
+
+---
+
+## 1 de enero
+
+Para la mujer que cargó con todo 🤍 Dios sí la vio.
+
+Etiqueta a tu mamá o a tu abuela y dile gracias.
+
+#Mamá #Abuela #FeEnDios

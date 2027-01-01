@@ -503,5 +503,77 @@
   ],
   "send": "a quien quieres tener cerca este año",
   "caption": "Antes de que acabe el año, haz esta oración conmigo 🙏\n\n¿Por qué le das gracias a Dios hoy? Escríbelo abajo.\n\n#FinDeAño #Gratitud #Oración"
+ },
+ {
+  "date": "01-01",
+  "tag": "PARA MAMÁ Y PARA ABUELA",
+  "hook": [
+   "A LA MUJER QUE",
+   "CARGÓ CON TODO:"
+  ],
+  "hi": [
+   "DIOS SÍ",
+   "TE VIO"
+  ],
+  "chips": [
+   "fuerza",
+   "constancia",
+   "consuelo",
+   "honra",
+   "sostén"
+  ],
+  "slides": [
+   {
+    "pre": "Fuiste",
+    "feeling": "FUERTE",
+    "icon": "escudo",
+    "tint": "#5B8CFF",
+    "verse": "Fuerza y honor son su vestidura; y se ríe de lo por venir.",
+    "ref": "Proverbios 31:25",
+    "action": "Aunque nadie viera lo que costó."
+   },
+   {
+    "pre": "No te rendiste",
+    "feeling": "SEMBRASTE",
+    "icon": "camino",
+    "tint": "#3FC1C9",
+    "verse": "No nos cansemos, pues, de hacer bien; porque a su tiempo segaremos, si no desmayamos.",
+    "ref": "Gálatas 6:9",
+    "action": "Lo que diste no se perdió."
+   },
+   {
+    "pre": "También mereces ser",
+    "feeling": "CONSOLADA",
+    "icon": "corazon",
+    "tint": "#9B6BFF",
+    "verse": "Como aquel a quien consuela su madre, así os consolaré yo a vosotros.",
+    "ref": "Isaías 66:13",
+    "action": "Quien cuidó a todos, deja que él te cuide."
+   },
+   {
+    "pre": "Hoy te toca ser",
+    "feeling": "HONRADA",
+    "icon": "corazonvivo",
+    "tint": "#FF6B8B",
+    "verse": "Se levantan sus hijos y la llaman bienaventurada.",
+    "ref": "Proverbios 31:28",
+    "action": "Díselo mientras puede oírlo."
+   },
+   {
+    "pre": "Y hasta las canas",
+    "feeling": "SOSTENIDA",
+    "icon": "estrella",
+    "tint": "#FFB347",
+    "verse": "Y hasta la vejez yo mismo, y hasta las canas os soportaré yo.",
+    "ref": "Isaías 46:4",
+    "action": "Él no te suelta."
+   }
+  ],
+  "end": [
+   "Gracias,",
+   "mamá"
+  ],
+  "send": "a la mujer que te sostuvo",
+  "caption": "Para la mujer que cargó con todo 🤍 Dios sí la vio.\n\nEtiqueta a tu mamá o a tu abuela y dile gracias.\n\n#Mamá #Abuela #FeEnDios"
  }
 ]
