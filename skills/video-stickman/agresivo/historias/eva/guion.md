@@ -4,7 +4,7 @@ Titulo: ¿Y si Eva NO hubiera mordido la manzana?
 Miniatura: a la izquierda jardin luminoso y Eva con la fruta intacta; a la derecha Tom medio borrado, asustado. Texto: PERFECTO… SIN TI
 Voz: es-MX-JorgeNeural. Es imaginacion: rotulo en el video y aviso en la descripcion (en Genesis 3:6 comen los dos).
 Estilo: Tom oficial. Eva y Adan, stickman blancos; el follaje del jardin siempre delante; sin desnudez.
-Citas (RVR1960, comprobadas): Gn 3:4 «No moriréis»; Gn 3:9 «¿Dónde estás tú?»; Gn 3:20 nombre de Eva. Fila 0: la prohibicion resume Gn 2:17, sin comprobar aun el texto literal. Leon y oveja: broma, no es cita.
+Citas (RVR1960, comprobadas): Gn 3:4 «No moriréis»; Gn 3:9 «¿Dónde estás tú?»; Gn 3:20 nombre de Eva. Fila 0: la prohibicion resume Gn 2:17 (comprobado). Leon y oveja: broma, no es cita.
 
 | # | Paso | Narracion | En pantalla | Abre | Cierra |
 |---|---|---|---|---|---|
