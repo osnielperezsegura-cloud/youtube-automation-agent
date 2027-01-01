@@ -20,13 +20,14 @@ golpes=[round(T(p,w,k)+o,3) for p,w,k,o in GOLPES]
 def datos():
     v=np.fromfile(D+'/voz.f32',np.float32).astype(float)[:M]; v=np.pad(v,(0,M-len(v))); VIS=dict(zip('aáeéiíyoóuúü','AAEEEEEOOUUU')); mouth=[['M',0] for _ in range(n)]
     for p in P:
+        if p.get('quien')=='N': continue            # dialogo: el narrador no mueve los labios de nadie
         i0,i1=int(p['ini']*SR),int(p['fin']*SR); ref=np.percentile(np.abs(v[i0:i1]),95)
         for a,z,w in p['pal']:
             L=[VIS.get(c,'M' if c in 'mbpfv' else '') for c in lim(w)]; L=[x for x in L if x] or ['E']
             for q in range(round(a*F),min(n,round(z*F)+1)):
                 j=int(q/F*SR); rms=np.sqrt(np.mean(v[max(0,j-600):j+900]**2)+1e-12); op=float(np.clip((rms/ref-.05)*2.2,0,1)); x=L[min(len(L)-1,int(max(0,q/F-a)/max(z-a,.01)*len(L)))]; mouth[q]=[x,0 if x=='M' else round(max(.18 if op>.02 else 0,op),2)]
     words=[[w,a,z,i] for i,p in enumerate(P) for a,z,w in p['pal']]
-    json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM,sub=SUB),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
+    json.dump(dict(tomas=tomas,golpes=golpes,mouth=mouth,words=words,END=END,bpm=BPM,sub=SUB,**(dict(quien=[p['quien'] for p in P],env=[round(float(np.clip(np.sqrt(np.mean(v[int(q/F*SR):int(q/F*SR)+1600]**2))/.16,0,1)),2) for q in range(n)]) if 'quien' in P[0] else {})),open(D+'/P.json','w'),ensure_ascii=False); sonido(v)
     guion()
     print('duracion',round(END,1),'tomas',len(tomas),'golpes',len(golpes))
 def guion():

@@ -1,4 +1,5 @@
 # Acorta los silencios largos de la voz y calcula los tiempos de cada palabra.
+# Dialogo (voz_dialogo.py): usa el silencio propio de cada parte y guarda quien habla.
 # Opcional: python3 tiempos.py PAUSA PAUSA_LARGA ENTRE COLA (centesimas, centesimas, segundos, segundos)
 import sys,json,subprocess,re,numpy as np
 A=sys.argv[1:]; PA,PL,EN,CO=(int(A[0]),int(A[1]),float(A[2]),float(A[3])) if len(A)==4 else (46,62,.38,1.6)
@@ -9,7 +10,7 @@ for i,(txt,ws) in enumerate(zip(d['textos'],d['palabras'])):
     env=np.abs(a); hop=SR//100
     rms=np.array([env[k:k+hop].mean() for k in range(0,len(a),hop)]); voz=rms>0.006
     keep=np.ones(len(rms),bool); run=0
-    maxs=PL if i in(6,8,9) else PA
+    maxs=PA if 'tras' in d else PL if i in(6,8,9) else PA
     k=0
     while k<len(voz):
         if voz[k]: k+=1; continue
@@ -29,9 +30,9 @@ for i,(txt,ws) in enumerate(zip(d['textos'],d['palabras'])):
             f=lambda x:pos[min(len(pos)-1,int(x*100))]
             pal.append([round(t0+f(s),3),round(t0+f(s+du),3),toks[q]]); q+=1
     assert q==len(toks),(i,q,len(toks))
-    dur=len(b)/SR; out.append({'ini':t0,'fin':t0+dur,'pal':pal}); pistas.append((t0,b)); t0+=dur+EN
+    dur=len(b)/SR; out.append({'ini':t0,'fin':t0+dur,'pal':pal,**({'quien':d['quien'][i],'paso':d['paso'][i]} if 'quien' in d else {})}); pistas.append((t0,b)); t0+=dur+(d['tras'][i] if 'tras' in d else EN)
 total=t0+CO
 mix=np.zeros(int(total*SR),np.float32)
-for s,b in pistas: p=int(s*SR); mix[p:p+len(b)]+=b
+for s,b in pistas: p=int(s*SR); mix[p:p+len(b)]+=b*(.11/max(1e-4,np.sqrt(np.mean(b[np.abs(b)>.01]**2))) if 'tras' in d else 1)
 mix.tofile('voz.f32'); json.dump({'total':total,'partes':out},open('tiempos.json','w'),ensure_ascii=False)
 print(round(total,1),[round(o['ini'],1) for o in out])

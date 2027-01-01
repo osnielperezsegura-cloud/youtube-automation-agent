@@ -1,4 +1,4 @@
-# Eva (horizontal, unos 6 min) - BORRADOR 10, sin aprobar
+# Eva (horizontal, unos 6 min) - APROBADO por el usuario (borrador 10)
 
 Serie: `skills/que-pasaria.md`. N = narrador (solo voz). T = Tom.
 Titulo: ¿Y si Eva NO hubiera mordido la manzana?
@@ -24,7 +24,7 @@ Duracion: el usuario acepta 5:46 o mas si hace falta.
 Citas (RVR1960): Gn 2:16-17; «No moriréis» Gn 3:4; lo que insinua la serpiente resume Gn 3:5; comen los dos, Gn 3:6; Gn 3:21 (los viste) va antes de Gn 3:23 (salen). Leon y oveja: broma.
 Imaginado y dicho como tal: la ciudad, que Adan muerda despues, «para el frío», y por que estaba el arbol (interpretacion).
 Descripcion: aclarar que el nombre Eva aparece en Gn 3:20, que existe tambien el arbol de la vida (Gn 2:9; 3:22), y que solo ese arbol estaba prohibido.
-Misterio (propuesta, SIN CONFIRMAR por el usuario): el narrador es el propio Tom, ya anciano. Pistas: sabe su nombre, la servilleta, «vas a volver», le tiembla la voz. La sombra no debe delatarlo. Cuando se confirme, anotarlo en `skills/misterios.md` antes de grabar.
+Misterio (confirmado por el usuario): el narrador es el propio Tom, ya anciano. Pistas: sabe su nombre, la servilleta, «vas a volver», le tiembla la voz. La sombra no debe delatarlo. Anotado en `skills/misterios.md`.
 
 Cambios del 9 al 10 (segunda ronda, 8 agentes): se dice por que vuelve Tom (el mundo imaginado se acaba); «creer a la serpiente y desobedecer»; el arbol lo puso Dios (Gn 2:9); sin hospital; Adan con canas; fuera «solo una mas».
 Cambios del 8 al 9 (revision de 13 agentes): Adan muerde en la plaza y eso rompe el mundo; la jaula pasa en pantalla en vez de explicarse; ropa antes de salir; fichas con dibujo; abuela joven en las fotos; «se le cayó»; «vas a volver» para que el niño no se asuste.
