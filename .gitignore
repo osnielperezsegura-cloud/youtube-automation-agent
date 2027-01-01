@@ -100,3 +100,6 @@ data/workspaces/
 .claude/worktrees/
 
 __pycache__/
+
+# Graphify (se regenera con: graphify update .)
+graphify-out/
