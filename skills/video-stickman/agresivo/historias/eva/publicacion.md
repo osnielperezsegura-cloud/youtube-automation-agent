@@ -5,8 +5,10 @@ Principal: ¿Y si Eva NO hubiera mordido la manzana?
 Alternativas: ¿Cómo sería HOY el mundo si Eva hubiera dicho que no? / ¿Y si nadie hubiera tocado el árbol prohibido?
 
 ## Miniatura
-A (principal): Eva con la manzana entera y «NO»; Tom con la cara entera y el cuerpo deshaciendose, y «¿Y YO?».
+A (principal): Eva con la manzana entera y «NO»; Tom asustado sobre el suelo roto, y «¿Y YO?».
 B (reserva): Tom, la manzana enorme y «SIN MORDER».
+
+Regla del usuario: no mostrar que Tom se borra ni a la abuela en el inicio ni en la miniatura.
 
 ## Descripcion
 Eva tiene la fruta en la mano… y dice que no.

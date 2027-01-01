@@ -5,7 +5,7 @@ window.mini=(k)=>{T=1;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none
  const t=1,raja=()=>{stroke('M1040 -20L880 1100',34,INK);stroke('M1040 -20L880 1100',16,'#fff')};
  if(k==='A'){ // Eva dice que no / Tom se borra
   mitad(0,()=>{g.drawImage(fon('jar'),0,0);rayos(560,330,'rgba(255,245,190,.5)','rgba(255,245,190,0)');PE(t,'eva',330,1380,1.6,{mood:'smile',lx:1,cierra:0,R:[250,-400,'open']},'#fff0c0',1);fruta(770,555,1.7,{luz:1})});
-  mitad(1,()=>{g.drawImage(fon('ciu4'),0,0);osc(.45,'40,14,80');grietas(820);glow(1420,560,700,'rgba(190,130,255,.9)',.8);const v=layer(()=>{TO(t,1420,1450,1.62,'miedo',{mood:'wow',lx:-.6},1,'#e0c0ff',1);const q=g.createLinearGradient(0,760,0,1060);q.addColorStop(0,'rgba(0,0,0,1)');q.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='destination-in';g.fillStyle=q;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'});g.drawImage(v,0,0);for(let i=0;i<46;i++){g.fillStyle=i%3?'#e0c0ff':'#fff';const z=7+17*rnd(i);g.fillRect(1160+540*rnd(i+5),850+210*rnd(i+9),z,z)}});raja();
+  mitad(1,()=>{g.drawImage(fon('ciu4'),0,0);osc(.45,'40,14,80');grietas(820);glow(1420,560,700,'rgba(190,130,255,.9)',.8);TO(t,1420,1440,1.62,'miedo',{mood:'wow',lx:-.7},1,'#e0c0ff',1)});raja();
   gran('NO',690,160,250,'#8dff5a',-.04);gran('¿Y YO?',1440,118,180,'#ffd814',.03)}
  if(k==='B'){ // la manzana entera y el mundo roto
   g.drawImage(fon('ciu4'),0,0);osc(.42,'40,14,80');grietas(800);glow(1330,520,900,'rgba(255,200,90,.95)',.95);rayos(1330,520,'rgba(255,230,140,.35)','rgba(255,230,140,0)');fruta(1330,560,4.3,{luz:1});TO(t,430,1330,1.72,'miedo',{mood:'wow',lx:1},1,'#ffd890',1);gran('SIN MORDER',1180,130,190,'#fff',-.02)}
