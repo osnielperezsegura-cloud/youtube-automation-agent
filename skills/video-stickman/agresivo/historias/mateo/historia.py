@@ -47,7 +47,7 @@ def sonido(H,S):
         return o*.4
     def toc(): u=tt(.22); return np.sin(2*np.pi*(150*u-120*u*u))*np.exp(-u*26)+ruido(.22,300,2200)*np.exp(-u*60)*.6
     A=dict(Am=(110,220,261.6,329.6),F=(87.3,174.6,220,261.6),C=(130.8,196,261.6,329.6),G=(98,196,246.9,293.7),Em=(82.4,164.8,196,246.9),Dm=(73.4,146.8,220,293.7))
-    fin_=pal(14,'puerta')[1]
+    fin_=END-2.3
     quieto=[(X['m1g'],X['m1h']),(X['m2d'],X['m2e']),(X['m2i'],X['m2j']),(X['m3h'],X['m3i']),(X['m4h'],X['m5a']),(X['m5c'],X['m5d']),(X['m6d'],X['m6g']),(X['m7a'],X['m8d']),(X['m8j'],X['m10a']),(X['m10c'],X['m10d']),(X['m11a'],X['m12f']),(X['m12h'],X['m14c']),(X['m14d'],X['m14g']),(X['m14h'],X['m15b']),(X['m15d'],END)]
     b=60/BPM; k=0; t=0; pro=['Am','F','C','G']; prisa=[(X['m4c'],X['m4d']),(X['m10d'],X['m11a'])]
     while t<END-1:
@@ -92,4 +92,12 @@ def sonido(H,S):
     for a,z,s in((X['m1g'],X['m1h'],.7),(X['m7b'],X['m7c'],.75),(X['m8j'],X['m9d'],.8),(X['m15f'],X['m15h'],.62)):
         q=a
         while q<z: pon(fx,q,latido(),.5); pon(fx,q+.17,latido(),.32); q+=s
+    # ganchos: trueno, cristal y latidos
+    def trueno(): u=tt(2.2); return (ruido(2.2,30,260)*3+ruido(2.2,200,2500)*.5*np.exp(-u*9))*np.exp(-u*1.9)*np.minimum(1,u*60)
+    def cristal(): u=tt(.9); return ruido(.9,2500,14000)*np.exp(-u*14)+sum(np.sin(2*np.pi*f*u)*np.exp(-u*(9+i*3))*.16 for i,f in enumerate((3120,4270,5330,6810)))
+    pon(fx,.92,trueno(),.55)
+    for i in range(3): pon(fx,T(0,'tres')-.1+i*.2,impacto(),.5)
+    for q in(T(0,'nunca'),T(2,'repuesto'),T(3,'rompiste'),T(8,'eras')): pon(fx,q,cristal(),.42)
+    pon(fx,T(0,'siempre'),motor(.5)*.3,.3); pon(fx,T(0,'nunca'),impacto(),.9)
+    for o in(.25,.6,.95): pon(fx,fin_+o,cristal(),.4)
     for i,o in enumerate((.25,.6,.95)): pon(fx,fin_+o,toc(),1.1+.2*i); pon(fx,fin_+o,impacto(),.3+.15*i)
