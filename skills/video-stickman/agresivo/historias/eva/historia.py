@@ -81,8 +81,8 @@ TOMAS=_("""0 mano,-,1,corte,0 jard,una,1,zoom,0 serp0,si,1,latigo,0 muerte,entra
 75 cansa,-,1,corte,1 casi,de,1,corte,1
 76 adanno,-,1,latigo,0
 77 muerde,-,1,corte,0
-78 rompe9,-,1,glitch,0 quitalo,quítalo,1,zoom,0 quitaA,quita,1,latigo,0
-79 pense,-,1,corte,0 rebob,volvamos,1,glitch,0 loquito,lo,2,zoom,0
+78 rompe9,-,1,zoom,0 quitalo,quítalo,1,zoom,0 quitaA,quita,1,latigo,0
+79 pense,-,1,corte,0 rebob,volvamos,1,corte,0 loquito,lo,2,zoom,0
 80 funciona,-,1,barras,0
 81 equiv,-,1,latigo,0
 82 bien,-,1,zoom,0
@@ -100,12 +100,12 @@ TOMAS=_("""0 mano,-,1,corte,0 jard,una,1,zoom,0 serp0,si,1,latigo,0 muerte,entra
 94 masb,-,1,iris,1 ropa,antes,1,corte,1 frio,yo,1,corte,1
 95 cuido,-,1,corte,1
 96 otravez,-,1,glitch,0
-97 havuelto,-,1,zoom,0 yamord,y,1,latigo,0 seacaba,este,1,glitch,0
+97 sinjaula,-,1,corte,0 havuelto,el,1,zoom,0 yamord,y,1,latigo,0 seacaba,este,1,zoom,0
 98 yyo10,-,1,zoom,0
 99 puertaz,-,1,latigo,0 corre,corre,1,zoom,0
 100 abu10,-,1,iris,1
 101 nosabe,-,1,corte,1 temblar,pero,1,corte,1 plato,le,1,corte,1 comiste,y,1,corte,1
-102 todosd,-,1,corte,1
+102 todosd,-,1,corte,1 gracias,gracias,1,corte,1
 103 launa,-,1,corte,1 dinos,con,1,corte,1
 104 helvuelto,-,1,corte,1
 105 rica,-,1,corte,1
