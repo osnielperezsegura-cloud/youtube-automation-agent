@@ -55,6 +55,7 @@ Premisa, regla, protagonista, obstaculo, primera consecuencia, escalada, relacio
   - Para otra historia, copiar una carpeta y cambiarla: `tom20` es vertical y `llamada` es horizontal.
   - Horizontal: Tom a un lado y los titulos u objetos al otro, porque un titulo centrado arriba le tapa la cara. Subtitulos en y 955: la barbilla debe quedar por encima de y 880. En sustos, boca abierta (con `wow` y boca cerrada parece que sonrie).
   - Orden, en una carpeta fuera del repo (A = `animacion/`, G = `agresivo/`): `python3 $A/voz.py`, `python3 $A/tiempos.py 30 42 .22 2.9`, `python3 $G/hacer.py . HISTORIA datos`, `python3 $G/hacer.py . HISTORIA test` (hoja de revision; acepta segundos) y `python3 $G/hacer.py . HISTORIA full` (`agresivo.mp4`).
+  - Dos voces (narrador y Tom), ejemplo `historias/eva`: en vez de `voz.py`, `python3 $A/voz_dialogo.py GUION.md CALMAS PARTE:SEGUNDOS,...` lee la tabla del guion (N narrador, T Tom) y despues `tiempos.py`. Cada replica es una parte. Solo Tom mueve los labios; subtitulo dorado para el narrador y celeste para Tom; `ON()` de `eva/tomas.js` dibuja la onda del narrador.
   - Requisitos: node, ffmpeg, Playwright para Python y las fuentes Lilita One y Permanent Marker (Google Fonts).
 - Version anterior, mas simple: `animacion/` (ejemplo completo: Tom y los 20 dolares, vertical 1080x1920).
   - `stick.py`: munecos y objetos reutilizables (Tom, anciano, zapatos, billete, charco, carteles, tienda con persiana, autobus, reloj, lluvia, nubes).

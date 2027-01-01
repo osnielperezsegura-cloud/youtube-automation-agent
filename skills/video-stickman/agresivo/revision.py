@@ -16,7 +16,7 @@ if not os.path.exists(W+'/P.json'): open(R+'/datos.txt','w').write('\n'.join(cab
 P=json.load(open(W+'/P.json')); w=P['words']; mm=lambda t:f'{int(t//60)}:{t%60:04.1f}'; o=['GUION (bloque | inicio | frase)']; f=[]
 for i,x in enumerate(w):
     f.append(x)
-    if x[0].rstrip('»').endswith(('.','?','!',':')) or i==len(w)-1 or w[i+1][3]!=x[3]: o.append(f"{x[3]} | {mm(f[0][1])} | "+' '.join(q[0] for q in f)); f=[]
+    if x[0].rstrip('»').endswith(('.','?','!',':')) or i==len(w)-1 or w[i+1][3]!=x[3]: o.append(f"{x[3]} | {mm(f[0][1])} | "+({'N':'NARRADOR: ','T':'TOM: '}.get(P['quien'][x[3]],'') if 'quien' in P else '')+' '.join(q[0] for q in f)); f=[]
 t=[a['t'] for a in P['tomas']]+[P['END']]; o.append('\nRITMO CADA 10 s')
 for a in range(0,int(P['END']),10):
     b=min(a+10,P['END']); h=sum(max(0,min(x[2],b)-max(x[1],a)) for x in w)
