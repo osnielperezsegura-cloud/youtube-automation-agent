@@ -25,6 +25,14 @@ Ejemplo de cadena:
 | Climax | Que le queda a Tom? | En que lo gasta y si Julio llega |
 | Final abierto | Quien puso la misma estrella en otro billete? (se resuelve en otro video) | Que le queda: la estrella y la sonrisa |
 
+## Magnetismo y porques (regla fija, pedida por el usuario tras el guion de Eva)
+- Dar informacion no retiene: cada dato responde a una duda que el espectador ya tiene. Si nadie se lo preguntaba, primero se crea la duda o se quita el dato.
+- Explicar el porque de cada cosa importante, pero abrir la curiosidad siguiente antes de dar la respuesta.
+- Un iman para todo el video: en los primeros 30 s se promete un misterio personal y visible. En la mitad NO se responde: se refuerza con un dato nuevo que aumenta las ganas de saberlo. Se responde al final, justo antes del misterio que corta. Cuidado: a mitad del video tiene que pasar algo nuevo, no solo repetir la promesa.
+- Un plazo que se ve avanzar (el sol, un reloj, algo que se borra) y que empeora en cada paso.
+- El protagonista descubre los porques porque los necesita para salvarse; no los recita el narrador.
+- El peligro sigue vivo hasta el ultimo climax: si se resuelve antes, el resto sobra.
+
 ## Final sin aviso (regla fija)
 El espectador no debe notar que el video se acaba.
 - Orden: climax, respuesta a la pregunta del titulo, hecho nuevo que abre otro misterio, corte.
