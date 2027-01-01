@@ -45,7 +45,13 @@ def sonido(v):
     v=v/np.abs(v).max(); e=np.convolve(np.abs(v),np.ones(SR//6)/(SR//6),'same'); duck=np.clip(e/.05,0,1); m=v*.95+fx[:M]*(1-.35*duck)*.62+mu[:M]*(1-.6*duck)*.42
     m*=np.minimum(1,(M-np.arange(M))/(.6*SR)); m=np.tanh(m*1.05); m*=.93/np.abs(m).max()
     with wave.open(D+'/bruto.wav','wb') as w: w.setparams((1,2,SR,0,'NONE','')); w.writeframes((m*32767).astype('<i2').tobytes())
-    subprocess.run(['ffmpeg','-v','error','-y','-i',D+'/bruto.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-ac','2',D+'/audio.wav'],check=True)
+    N='loudnorm=I=-14:TP=-1.5:LRA=9'; x=''
+    for k in range(3):                           # loudnorm se queda corto: se mide y se sube lo que falte, con limitador
+        subprocess.run(['ffmpeg','-v','error','-y','-i',D+'/bruto.wav','-af',N+x,'-ar','48000','-ac','2',D+'/audio.wav'],check=True)
+        em=subprocess.run(['ffmpeg','-hide_banner','-i',D+'/audio.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+        f=-14-float(re.findall(r'I:\s+(-?[\d.]+) LUFS',em)[-1]); G=f+(G if k else 0)
+        if abs(f)<.3: break
+        x=f',volume={G:.2f}dB,alimiter=limit=0.82:level=false'
 def abre(p):
     x='/opt/pw-browsers/chromium'; br=p.chromium.launch(executable_path=x) if os.path.exists(x) else p.chromium.launch(); pg=br.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto('file://'+D+'/index.html'); assert not errs,errs; pg.evaluate('P=>load(P)',json.load(open(D+'/P.json'))); return br,pg
 def cuadro(pg,t): return base64.b64decode(pg.evaluate('t=>{draw(t);return c.toDataURL("image/jpeg",.93)}',t).split(',')[1])

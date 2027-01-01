@@ -28,7 +28,7 @@ TOMAS=_("""0 mano,-,1,corte,0 jard,una,1,zoom,0 serp0,si,1,latigo,0 muerte,entra
 22 quedijo,-,1,latigoV,0
 23 nomor,-,1,zoom,0 esconde,y,1,latigo,0
 24 mentia,-,1,zoom,0
-25 eso,-,1,barras,0 ficA,no,2,latigo,0 ficB,miento,1,latigo,0 ficC,y,2,zoom,0
+25 eso,-,1,barras,0 ficA,no,2,latigo,0 ficB,miento,1,corte,0 ficC,y,2,corte,0
 26 todoeso,-,1,latigo,0
 27 piensa,-,1,zoom,0
 28 silba,-,1,latigo,0
@@ -130,7 +130,7 @@ GOLPES=_g("""0 morder muerde muerte no
 20 ladrones
 21 fruta serpiente dios
 23 moriréis
-25 creo escondo miento robo candado
+25 candado
 27 mentiste
 29 empatados
 30 cárceles guerras
