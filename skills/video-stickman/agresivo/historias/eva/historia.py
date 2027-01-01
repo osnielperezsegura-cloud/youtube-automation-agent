@@ -191,7 +191,7 @@ def sonido(H,S):
     for q in golpes: pon(fx,q,impacto(),.26); pon(fx,q-.2,whoosh(.24),.12)
     pon(fx,X['cae']-.05,silbido(1500,380,.4),.14); pon(fx,X['cae']+.34,splash(),.3); pon(fx,X['cae']+.34,impacto(),.6)
     pon(fx,T(1,'muerte'),impacto(),.9)
-    z=X['pre1']; pon(fx,0,riser(z),.5); pon(fx,0,temblor(z),.35); pon(fx,z,impacto(),1.); pon(fx,z,snare(),.5)
+    z=X['pre1']; pon(fx,0,riser(z),.5); pon(fx,0,temblor(z),.35); pon(fx,z,crujido(),1.1); pon(fx,z,impacto(),1.); pon(fx,z,snare(),.5)
     d=.6; u=tt(d); q=X['mano']-.64; pon(fx,q,silbido(420,1900,d),.1); pon(fx,q,ruido(d,900,7000)*np.abs(np.sin(u*52)),.16); pon(fx,X['mano'],impacto(),.5)
     for i in('biblia','puso','masb','enfer','pierna','llevo','boda'): pon(fx,X[i],papel(),.32)
     pon(fx,X['cae2']+.9,madera(),.4); pon(fx,X['cambia']-.9,riser(.9),.26)
