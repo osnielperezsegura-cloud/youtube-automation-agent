@@ -8,7 +8,9 @@ Alternativas: ¿Cómo sería HOY el mundo si Eva hubiera dicho que no? / ¿Y si 
 A (principal): Eva con la manzana entera y «NO»; Tom asustado sobre el suelo roto, y «¿Y YO?».
 B (reserva): Tom, la manzana enorme y «SIN MORDER».
 
-Regla del usuario: no mostrar que Tom se borra ni a la abuela en el inicio ni en la miniatura.
+**Miniatura elegida por el usuario: `miniatura_final.jpg`** (Eva con la manzana «NO» / Tom deshaciendose en cubos «¿Y YO?»). Las de `miniatura.js` quedan de reserva.
+
+Regla del usuario para el inicio del video: no mostrar que Tom se borra ni adelantar a la abuela.
 
 ## Descripcion
 Eva tiene la fruta en la mano… y dice que no.
