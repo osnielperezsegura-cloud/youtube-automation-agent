@@ -66,3 +66,9 @@ Las ocho personas harian clic. Se fue la impaciente (1:38) y se durmio el dormil
 - La carta compite con la cita (3:42): cinco de ocho.
 - Recuerdos con el mismo molde: tres de ocho.
 - Gusto a caracteres opuestos: «Que el no se entere», Ramona dormida, don Anselmo, «lo abrazo igual», «Ya no te tiembla la voz» y el corte en «Mateo».
+
+## Publico de prueba: «¿Volverias a casa despues de 5 años?» (primera version, antes de corregir)
+Las ocho personas harian clic y lo vieron entero. Lo mejor para siete de ocho: el viejo sin voz que toca el timbre (3:43-3:53). Hipotesis, sin datos reales.
+- Casi se van: impaciente en 2:11 (plato quieto), grunon en 2:37 y distraido en 2:30 (no se entendia si Tom conoce a Mateo); el dormilon cabecea en 1:24 y 4:08.
+- Corregido: nombre del plato en pantalla 3 s, «el de la bici / el del cuaderno», «hace 1 semana», letra medio borrada, abrazo de cerca, sombra del comprador, pausa de 1,2 s tras la frase de Dios, sin efectos rotos sobre la cara del viejo.
+- Regla nueva: al reutilizar una historia, revisar iconos y valores por defecto (salia un cuaderno que decia TOM) y que los recuerdos no muestren objetos del presente (cajas de mudanza).

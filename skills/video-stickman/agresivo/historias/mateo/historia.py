@@ -9,8 +9,8 @@ m3a,-,1,giro,0 m3b,el,1,iris,0 m3c,y,1,latigo,0 m3d,tú,1,zoom,0 m3e,hasta,1,bar
 m4a,-,1,barras,0 m4b,te,1,zoom,0 m4c,y,1,latigo,0 m4d,a,1,iris,0 m4e,cerraste,1,zoom,0 m4f,pero,1,latigo,0 m4g,traía,1,giro,0 m4h,te,2,corte,1 m4i,habrías,1,corte,1 m4j,esa,2,latigo,1
 m5a,-,1,latigoV,0 m5b,un,3,zoom,0 m5c,la,1,iris,1 m5d,y,1,latigo,0 m5e,nunca,1,zoom,0 m5f,por,1,glitch,0
 m6a,-,1,iris,0 m6b,y,1,glitch,0 m6c,es,1,zoom,0 m6d,pasas,1,latigo,0 m6e,abre,1,zoom,0 m6f,no,1,corte,0 m6g,ramona,3,glitch,0 m6h,se,1,barras,0 m6i,te,2,latigo,0
-m7a,-,1,corte,1 m7b,dejas,1,corte,1 m7c,mueve,1,corte,1 m7d,él,1,corte,1 m7e,está,2,zoom,1 m7f,lo,1,corte,1 m7g,y,1,iris,1 m7h,mateo,1,zoom,0
-m8a,-,1,corte,1 m8b,subes,1,zoom,1 m8c,levantas,1,corte,1 m8d,y,1,glitch,0 m8e,es,2,zoom,0 m8f,tú,1,latigo,0 m8g,mi,1,barras,0 m8h,y,3,iris,0 m8i,con,1,latigo,0 m8j,podrías,1,corte,1
+m7a,-,1,corte,1 m7b,dejas,1,corte,1 m7c,mueve,1,corte,1 m7d,él,1,corte,1 m7e,está,2,zoom,1 m7f,lo,1,corte,1 m7g,y,1,iris,1 m7h,mateo,1,corte,1
+m8a,ensayando,1,corte,1 m8b,subes,1,zoom,1 m8c,levantas,1,corte,1 m8d,y,1,glitch,0 m8e,es,2,zoom,0 m8f,tú,1,latigo,0 m8g,mi,1,barras,0 m8h,y,3,iris,0 m8i,con,1,latigo,0 m8j,podrías,1,corte,1
 m9a,-,1,corte,1 m9b,tom,1,corte,1 m9c,y,1,corte,1 m9d,eras,1,zoom,0 m9e,esa,1,iris,1 m9f,antes,1,corte,1 m9g,quieres,1,corte,1 m9h,dejas,1,corte,1 m9i,y,2,corte,1
 m10a,-,1,latigo,0 m10b,y,1,zoom,0 m10c,se,1,corte,1 m10d,das,1,latigo,0 m10e,el,2,zoom,0 m10f,y,2,glitch,0 m10g,corres,1,latigo,0 m10h,caes,1,zoom,0
 m11a,-,1,corte,1 m11b,pero,1,iris,1 m11c,fue,1,corte,1 m11d,nunca,1,zoom,1 m11e,cada,1,corte,1 m11f,cada,2,latigo,1 m11g,más,1,zoom,1
@@ -20,7 +20,7 @@ m14a,-,1,iris,1 m14b,alrededor,1,latigo,1 m14c,mañana,1,zoom,0 m14d,miras,1,cor
 m15a,-,1,latigo,1 m15b,el,2,zoom,0 m15c,tom,1,latigo,0 m15d,el,3,corte,1 m15e,le,1,zoom,0 m15f,tom,2,corte,1 m15g,ese,1,zoom,0 m15h,y,2,corte,0""")
 _g=lambda s:[(int(p),*(lambda a:(a[0],int(a[1]) if len(a)>1 else 1))(w.split(':')),0) for l in s.strip().split('\n') for p,ws in [l.split(' ',1)] for w in ws.split()]
 GOLPES=_g("""0 dos tres platos cinco ocho siempre nunca
-1 mateo no otro mesa domingos puerta razón
+1 mateo otro mesa domingos razón
 2 timbre no cuentos helados sábado silla tom gritaste repuesto
 3 rompiste timbre corriste tres puños pelear frío
 4 mes cuaderno pegada nunca vuelvas
