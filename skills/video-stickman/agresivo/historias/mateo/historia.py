@@ -71,7 +71,7 @@ def sonido(H,S):
     pon(fx,T(0,'dos'),impacto(),.9)
     for i in range(4): pon(fx,X['m1f']+.2+i*.14,impacto(),.45); pon(fx,X['m2f']+i*.13,pop(),.35)
     for i in range(3): pon(fx,T(0,'tres')+i*.22,pling(1047*(1+.12*i),1.),.2)
-    pon(fx,X['m3a']+.1,ring(),.32)
+    pon(fx,T(2,'timbre')+.5,ring(),.26)  # tras la palabra, para no taparla
     for w in(X['m3b']+.6,X['m3g']+.4,X['m2f']+.9): pon(fx,w,cacareo(560),.18)
     pon(fx,T(3,'rompiste'),ruido(.6,900,9000)*np.exp(-tt(.6)*8),.7); pon(fx,T(3,'rompiste')+.1,ring(),.2)
     for i in range(3): pon(fx,T(3,'llamó')+i*.2,toc(),.6)
@@ -86,8 +86,8 @@ def sonido(H,S):
     pon(fx,T(7,'escalón'),pasoS(),.8); pon(fx,T(7,'otro'),pasoS(),.8); pon(fx,T(7,'abre')-.2,motor(.5)*np.linspace(.2,1,24000)[::-1]*.4,.2)
     pon(fx,T(9,'charco')+.1,splash(),.6); pon(fx,T(9,'charco')+.1,impacto(),.4)
     pon(fx,X['m8d']-1.1,riser(1.),.24); pon(fx,X['m9d']-1,riser(.95),.16); pon(fx,X['m15h']-1.2,riser(1.15),.4)
-    for f in(523,659,784,1047): pon(fx,T(6,'mateo'),pling(f,2.6),.15); pon(fx,T(10,'repuesto'),pling(f,2.4),.12); pon(fx,X['m13b']+.1,pling(f*1.122,2.8),.15); pon(fx,T(13,'mesa'),pling(f,2.6),.13)
-    pon(fx,T(11,'timbre'),ring(),.4); pon(fx,T(11,'timbre',2),ring(),.5); pon(fx,T(11,'otra'),ring(),.55); pon(fx,T(11,'otra',2),ring(),.6)
+    for f in(523,659,784,1047): pon(fx,T(6,'mateo'),pling(f,2.6),.15); pon(fx,T(10,'repuesto'),pling(f,2.4),.12); pon(fx,X['m13b']+.1,pling(f*1.122,2.8),.15); pon(fx,T(13,'mesa')+.45,pling(f,2.6),.13)
+    pon(fx,T(11,'timbre')+.5,ring(),.4); pon(fx,T(11,'timbre',2)+.5,ring(),.5); pon(fx,T(11,'otra'),ring(),.55); pon(fx,T(11,'otra',2),ring(),.6)
     for w in(X['m12g']+.3,X['m12g']+.9): pon(fx,w,ring(),.35)
     for a,z,s in((X['m1g'],X['m1h'],.7),(X['m7b'],X['m7c'],.75),(X['m8j'],X['m9d'],.8),(X['m15f'],X['m15h'],.62)):
         q=a
