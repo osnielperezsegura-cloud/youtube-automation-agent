@@ -27,6 +27,7 @@ Guiones con historia (Tom/Stickman y Elena y Jesus, desde el siguiente a «La ll
 
 Revision con agentes (todos los videos, largos y shorts, de cualquier estilo): seguir `skills/revision-retencion.md`.
 - El usuario lo pidio como rutina fija: lanzar los agentes en cada paso (idea, guion, escenas, video terminado, titulo y miniatura) sin volver a preguntarlo.
+- Publico de 5 a 80 años: el agente `publico-nino` y el agente `publico-abuelo` tienen que poder contar que paso y por que. Palabras sencillas e idea clave tambien en imagen, sin tono infantil.
 - No publicar con errores comprobados ni con un riesgo alto senalado por dos agentes o mas: corregir y volver a revisar.
 - Publicar solo despues de ensenar el resumen de la revision y de que el usuario diga que si.
 - A las 48 h y a los 7 dias, comparar con la retencion real y corregir las reglas.

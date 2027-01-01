@@ -6,15 +6,15 @@ El usuario lo pidio como rutina fija: lanzar los agentes en cada paso sin volver
 | Paso | Quien revisa | Que decide |
 |---|---|---|
 | 1. Idea y titulo | Impaciente, grunon, guionista | Si la pregunta da curiosidad y si se puede cumplir |
-| 2. Guion (antes de la voz) | Impaciente, dormilon, esceptico, creyente, guionista, verificador | Donde se irian, que se repite, citas biblicas y datos exactos |
+| 2. Guion (antes de la voz) | Impaciente, dormilon, esceptico, creyente, nino, abuelo, guionista, verificador | Donde se irian, que se repite, citas biblicas y datos exactos |
 | 3. Voz | Medicion automatica y oido del usuario | Texto exacto palabra por palabra, pausas, volumen |
 | 4. Escenas (antes de crear el video entero) | Editor, control de calidad | Encuadres, caras tapadas, textos cortados o mal escritos, variedad |
-| 5. Video terminado | Las ocho personas, editor, guionista, control de calidad, verificador | Si se publica o se corrige |
+| 5. Video terminado | Las diez personas, editor, guionista, control de calidad, verificador | Si se publica o se corrige |
 | 6. Titulo, miniatura y descripcion | Impaciente, optimista, grunon, control de calidad | Si se entiende en pequeno, si no revela el giro, ortografia |
 | 7. Despues de publicar | Datos reales a las 48 h y a los 7 dias | En que acertaron y que regla cambia |
 
 ## Papeles
-- Publico de prueba: ocho personas con caracter y estado de animo distintos, en `.claude/agents/publico-*.md`: impaciente, dormilon, optimista, grunon, distraido (sin sonido), emotiva, esceptico (no creyente) y creyente.
+- Publico de prueba: diez personas con caracter, edad y estado de animo distintos, en `.claude/agents/publico-*.md`: impaciente, dormilon, optimista, grunon, distraido (sin sonido), emotiva, esceptico (no creyente), creyente, nino (5 años, no sabe leer) y abuelo (80 años).
 - Editor: ritmo, tomas largas, encuadres repetidos, momentos planos o cargados, legibilidad en movil.
 - Guionista: que pregunta esta abierta en cada momento, donde se adivina, que esta en juego. Compara con `guion.md`.
 - Control de calidad: ortografia en pantalla, caras tapadas, textos cortados, diseno de personajes, negros o congelados.
@@ -29,6 +29,7 @@ Como leer al publico: que cada uno se queje de lo suyo es normal. No intentar co
 
 ## Que impide publicar
 - Cualquier error comprobado: falta de ortografia, cita biblica o dato incorrecto, cara tapada, texto cortado, voz desfasada, negro o congelado no buscado, personaje cambiado.
+- El nino o el abuelo no pueden contar que paso y por que (regla del usuario: los dos tienen que entenderlo). Se aclara con imagen y palabras sencillas, sin tono infantil.
 - Un riesgo de abandono alto que senalen dos agentes o mas.
 
 Antes de corregir se comprueba el aviso: los agentes tambien se equivocan. Se corrige y se vuelve a revisar solo lo cambiado, hasta dos rondas. Si algo sigue sin resolverse, se le explica al usuario y decide el usuario.
