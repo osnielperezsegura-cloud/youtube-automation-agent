@@ -25,6 +25,8 @@ Guiones con historia (Tom/Stickman y Elena y Jesus, desde el siguiente a «La ll
 - La suscripcion va solo como cartel mudo en pantalla (3 s, a mitad del video tras una sorpresa, en una esquina); nunca hablada ni al final.
 - Cada video se entiende sin haber visto los otros. La pregunta al espectador va en la descripcion y el comentario fijado.
 
+Serie «¿Y si no hubiera pasado?» (hechos de la vida y de la Biblia, Stickman; el narrador cuenta y Tom lo interrumpe con preguntas incomodas): seguir `skills/que-pasaria.md`.
+
 Revision con agentes (todos los videos, largos y shorts, de cualquier estilo): seguir `skills/revision-retencion.md`.
 - El usuario lo pidio como rutina fija: lanzar los agentes en cada paso (idea, guion, escenas, video terminado, titulo y miniatura) sin volver a preguntarlo.
 - Publico de 5 a 80 años: el agente `publico-nino` y el agente `publico-abuelo` tienen que poder contar que paso y por que. Palabras sencillas e idea clave tambien en imagen, sin tono infantil.
